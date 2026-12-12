@@ -1,0 +1,18 @@
+const fs=require('fs'),assert=require('assert'),vm=require('vm')
+const read=n=>fs.readFileSync('dist/'+n,'utf8'), elements={}
+const ctx={document:{getElementById:id=>elements[id]??={children:[],hidden:true,value:'',replaceChildren(){this.innerHTML=''}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
+vm.createContext(ctx)
+vm.runInContext(read('catalog.js')+';this.rows=catalog;'+read('app.js'),ctx)
+assert.equal(new Set(ctx.rows.map(x=>x[0])).size,112)
+for(let [id,t,c,s,stamp] of ctx.rows){
+ assert(stamp)
+ elements.q.value=id;ctx.filter();assert.equal(elements.count.textContent,'1 集')
+ ctx.location.hash='#'+id;ctx.route();assert(elements.view.innerHTML.includes(t))
+ if(s){assert(!fs.existsSync('dist/'+id+'.mp4'));continue}
+ for(let ext of ['mp4','jpg','js'])assert(fs.statSync('dist/'+id+'.'+ext).size>1000)
+ let html=Buffer.from(read(id+'.js').split("'")[1],'base64').toString()
+ assert(html.includes('Content-Security-Policy'))
+ for(let m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
+}
+elements.q.value='波浪';ctx.filter();assert(elements.cards.innerHTML.includes('K023'))
+console.log('112 routes OK')

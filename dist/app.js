@@ -1,0 +1,47 @@
+const $=id=>document.getElementById(id),libs={},version=r=>r[5]?'節選版':r[3]?'簡介版':'完整版'
+let cat='全部',lastY=0
+const categories=['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊','電磁與科技']
+$('cats').innerHTML=categories.map(x=>'<button>'+x+'</button>').join('')
+$('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;filter()}}
+function art(id){
+ const n=+id.slice(-3)
+ return '<svg viewBox="0 0 300 180" fill="none" stroke="'+['#136b64','#c46936','#435e92'][n%3]+'">'+Array.from({length:18},(_,i)=>'<ellipse cx="150" cy="90" rx="'+(48+i*3)+'" ry="'+(24+n%20)+'" transform="rotate('+(i*(3+n%6)+n*7)+' 150 90)" opacity=".65"/>').join('')+'</svg>'
+}
+function filter(){
+ const q=$('q').value.normalize('NFKC').toUpperCase().replace(/[ #第集]/g,''),m=q.match(/^(EW|K)?0*(\d+)$/)
+ for(const b of $('cats').children){b.className=b.textContent===cat?'active':'';b.setAttribute('aria-pressed',b.className==='active')}
+ const list=catalog.filter(r=>(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>Number(!!a[3])-Number(!!b[3]))
+ $('count').textContent=list.length+' 集'
+ $('empty').hidden=!!list.length
+ $('cards').innerHTML=list.map(r=>{const [id,t,c,s]=r;return `<a class="card" href="#${id}"><div class="art ${s?'paper':''}">${s?art(id):'<img loading="lazy" src="'+id+'.jpg" alt="">'}<b>${id}</b><i>${s?version(r):'▶ 影片'}</i></div><div class="info"><small>${c}</small><strong>${t}</strong></div></a>`}).join('')
+}
+$('q').oninput=$('kind').onchange=filter
+$('reset').onclick=()=>{$('q').value='';$('kind').selectedIndex=0;cat='全部';filter()}
+$('lucky').onclick=()=>{const pool=catalog.filter(x=>!x[3]&&location.hash!=='#'+x[0]);location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
+const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
+function script(name){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}
+function lesson(s){
+ const f=$('frame')
+ if(!f||!document.currentScript.src.endsWith(f.dataset.id+'.js'))return
+ f.srcdoc=decode(s).replace(/<!--(chart|lucide|tailwind)-->/g,(_,k)=>'<script>'+decode(libs[k]).replace(/<\/script/gi,'<\\/script')+'</script>')
+}
+async function route(){
+ const [key,mode]=location.hash.slice(1).toUpperCase().split('/'),r=catalog.find(a=>a[0]===key),v=$('view')
+ if(!$('home').hidden&&r)lastY=scrollY
+ $('home').hidden=!!r;v.hidden=!r;v.replaceChildren();document.body.className=''
+ document.title=(r?r[1]+' · ':'')+'知識放映室'
+ if(!r){scrollTo(0,lastY);return}
+ scrollTo(0,0)
+ const [id,t,c,s,date,excerpt]=r
+ const share='<button id="share">複製單集連結</button><input hidden readonly id="url" aria-label="單集網址">'
+ if(!s&&mode==='READ'){
+ document.body.className='reading'
+ v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b><a class="btn" href="#home">全集</a></div><iframe id="frame" data-id="${id}" sandbox="allow-scripts" referrerpolicy="no-referrer" title="${t}"></iframe>`
+ try{await Promise.all(['chart','tailwind','lucide'].filter(x=>!libs[x]).map(script));await script(id)}catch{if($('frame'))$('frame').srcdoc='<p>載入失敗，請重新整理。</p>'}
+ return
+ }
+ const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">原始時段　${date.replace('--',' ')} 時</div>`
+ v.innerHTML=`<div class="actions"><a href="#home">☷　回到全集</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${id}.jpg" src="${id}.mp4"></video><div>${intro}<div class="actions"><a class="btn primary" href="#${id}/read">開啟完整互動圖解</a>${share}</div></div></div>`)
+ $('share').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(location.href);b.textContent='已複製連結'}catch{const u=$('url');u.hidden=false;u.value=location.href;u.select();b.textContent='請複製下方網址'}}
+}
+history.scrollRestoration='manual';onhashchange=route;filter();route()
