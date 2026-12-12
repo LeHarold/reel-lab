@@ -23,7 +23,7 @@ function script(name){return new Promise((resolve,reject)=>{const s=document.cre
 function lesson(s){
  const f=$('frame')
  if(!f||!document.currentScript.src.endsWith(f.dataset.id+'.js'))return
- f.srcdoc=decode(s).replace(/<!--(chart|lucide|tailwind)-->/g,(_,k)=>'<script>'+decode(libs[k]).replace(/<\/script/gi,'<\\/script')+'</script>')
+ f.srcdoc=decode(s).replace('</head>',`<script>document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView()}})</script></head>`).replace(/<!--(chart|lucide|tailwind)-->/g,(_,k)=>'<script>'+decode(libs[k]).replace(/<\/script/gi,'<\\/script')+'</script>')
 }
 async function route(){
  const [key,mode]=location.hash.slice(1).toUpperCase().split('/'),r=catalog.find(a=>a[0]===key),v=$('view')

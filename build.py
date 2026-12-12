@@ -20,7 +20,7 @@ for key,(title,h) in approved.items():
  z=zipfile.ZipFile(lookup[h])
  def get(ext):return next(z.read(n) for n in z.namelist() if n.endswith(ext))
  v=d/(key+'.mp4')
- v.write_bytes(get('.mp4'))
+ subprocess.run([ff,'-loglevel','error','-y','-i','pipe:0','-c','copy','-movflags','+faststart',str(v)],input=get('.mp4'),check=True)
  im=d/(key+'.jpg')
  if not im.exists():
   subprocess.run([ff,'-loglevel','error','-ss','1.8','-i',str(v),'-frames:v','1','-vf','scale=432:-2','-q:v','3',str(im)],check=True)
