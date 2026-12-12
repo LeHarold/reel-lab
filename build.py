@@ -5,7 +5,7 @@ src=Path.home()/'Downloads'/'新增資料夾'/'random_topics_54_episodes_individ
 import subprocess,sys,shutil,base64
 from PIL import Image
 ff=shutil.which('ffmpeg') or str(next(Path('../reel-tools/imageio_ffmpeg/binaries').glob('*.exe')))
-d=Path('dist')
+d=Path('dist/client')
 files=sorted(src.glob('*.zip'))
 lock=Path('approved.json')
 if not lock.exists():

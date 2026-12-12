@@ -13,7 +13,9 @@ function filter(){
  const list=catalog.filter(r=>r[0].startsWith(series)&&(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>Number(!!a[3])-Number(!!b[3]))
  $('count').textContent=list.length+' 集'
  $('empty').hidden=!!list.length
- $('cards').innerHTML=list.map(r=>{const [id,t,c,s]=r;return `<a class="card" href="#${id}"><div class="art ${s?'paper':''}">${s?art(id):'<img loading="lazy" src="'+id+'.jpg" alt="">'}<b>${id}</b><i>${s?version(r):'▶ 影片'}</i></div><div class="info"><small>${c}</small><strong>${t}</strong></div></a>`}).join('')
+ $('cards').innerHTML=list.map(r=>{const [id,t,c,s]=r
+ const cover=r[6]?(r[6].poster?'/api/v1/episodes/'+id+'/poster':''):id+'.jpg'
+ return `<a class="card" href="#${id}"><div class="art ${s?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}<b>${id}</b><i>${s?version(r):'▶ 影片'}</i></div><div class="info"><small>${c}</small><strong>${t}</strong></div></a>`}).join('')
 }
 $('q').oninput=$('kind').onchange=filter
 $('reset').onclick=()=>{$('q').value='';$('kind').selectedIndex=0;cat='全部';filter()}
@@ -43,16 +45,38 @@ async function route(){
  document.title=(r?r[1]:name)+' · '+'知識放映室'
  if(!r){scrollTo(0,lastY);return}
  scrollTo(0,0)
- const [id,t,c,s,date,excerpt]=r
+ const [id,t,c,s,date,excerpt,live]=r
+ const api='/api/v1/episodes/'+id
+ const poster=live?(live.poster?api+'/poster':''):id+'.jpg'
+ const movie=live?api+'/video':id+'.mp4'
  const share='<button id="share">複製單集連結</button><input hidden readonly id="url" aria-label="單集網址">'
  if(!s&&mode==='READ'){
  document.body.className='reading'
  v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b><a class="btn" href="#${series}">${name}</a></div><iframe id="frame" data-id="${id}" sandbox="allow-scripts" referrerpolicy="no-referrer" title="${t}"></iframe>`
+ if(live){
+  const frame=$('frame')
+  try{
+   const res=await fetch(api+'/html')
+   if(!res.ok)throw Error()
+   const html=await res.text()
+   frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width,initial-scale=1">'+html
+  }catch{frame.srcdoc='<p>圖解載入失敗，請重新整理。</p>'}
+  return
+ }
  try{await Promise.all(['chart','tailwind','lucide'].filter(x=>!libs[x]).map(script));await script(id)}catch{if($('frame'))$('frame').srcdoc='<p>載入失敗，請重新整理。</p>'}
  return
  }
- const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">原始時段　${date.replace('--',' ')} 時</div>`
- v.innerHTML=`<div class="actions"><a href="#${series}">☷　回到${name}</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${id}.jpg" src="${id}.mp4"></video><div>${intro}<div class="actions"><a class="btn primary" href="#${id}/read">開啟完整互動圖解</a>${share}</div></div></div>`)
+ const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">${live?"上架時間":"原始時段"}　${date.replace('--',' ')} 時</div>`
+ v.innerHTML=`<div class="actions"><a href="#${series}">☷　回到${name}</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${poster}" src="${movie}"></video><div>${intro}<div class="actions"><a class="btn primary" href="#${id}/read">開啟完整互動圖解</a>${share}</div></div></div>`)
  $('share').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(location.href);b.textContent='已複製連結'}catch{const u=$('url');u.hidden=false;u.value=location.href;u.select();b.textContent='請複製下方網址'}}
 }
 history.scrollRestoration='manual';onhashchange=route;$('ewHero').insertAdjacentHTML('beforeend',art('EW058'));route()
+
+if(typeof fetch==='function'&&location.protocol!=='file:'){
+ fetch('/api/v1/episodes',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{
+  if(!rows.length)return
+  catalog.unshift(...rows)
+  filter()
+  if(rows.some(r=>location.hash.toUpperCase().split('/')[0]==='#'+r[0]))route()
+ }).catch(()=>{const note=document.createElement('p');note.textContent='暫時無法取得新集數，仍可瀏覽原有內容。';$('home').prepend(note)})
+}
