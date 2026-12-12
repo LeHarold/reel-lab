@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id),libs={},version=r=>r[5]?'節選版':r[3]?'簡介版':'完整版'
-let cat='全部',lastY=0
-const categories=['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊','電磁與科技']
+let series='',cat='全部',lastY=0
+const categories=['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊']
 $('cats').innerHTML=categories.map(x=>'<button>'+x+'</button>').join('')
 $('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;filter()}}
 function art(id){
@@ -10,14 +10,14 @@ function art(id){
 function filter(){
  const q=$('q').value.normalize('NFKC').toUpperCase().replace(/[ #第集]/g,''),m=q.match(/^(EW|K)?0*(\d+)$/)
  for(const b of $('cats').children){b.className=b.textContent===cat?'active':'';b.setAttribute('aria-pressed',b.className==='active')}
- const list=catalog.filter(r=>(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>Number(!!a[3])-Number(!!b[3]))
+ const list=catalog.filter(r=>r[0].startsWith(series)&&(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>Number(!!a[3])-Number(!!b[3]))
  $('count').textContent=list.length+' 集'
  $('empty').hidden=!!list.length
  $('cards').innerHTML=list.map(r=>{const [id,t,c,s]=r;return `<a class="card" href="#${id}"><div class="art ${s?'paper':''}">${s?art(id):'<img loading="lazy" src="'+id+'.jpg" alt="">'}<b>${id}</b><i>${s?version(r):'▶ 影片'}</i></div><div class="info"><small>${c}</small><strong>${t}</strong></div></a>`}).join('')
 }
 $('q').oninput=$('kind').onchange=filter
 $('reset').onclick=()=>{$('q').value='';$('kind').selectedIndex=0;cat='全部';filter()}
-$('lucky').onclick=()=>{const pool=catalog.filter(x=>!x[3]&&location.hash!=='#'+x[0]);location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
+$('lucky').onclick=()=>{const pool=catalog.filter(x=>x[0].startsWith(series)&&(series==='EW'||!x[3])&&location.hash!=='#'+x[0]);location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
 const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
 function script(name){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}
 function lesson(s){
@@ -27,21 +27,32 @@ function lesson(s){
 }
 async function route(){
  const [key,mode]=location.hash.slice(1).toUpperCase().split('/'),r=catalog.find(a=>a[0]===key),v=$('view')
- if(!$('home').hidden&&r)lastY=scrollY
+ const ew=r?r[0].startsWith('EW'):key==='EW'
+ const next=ew?'EW':'K',name=ew?'電磁與科技':'綜合科普'
+ if(series!==next){
+  series=next;lastY=0;cat='全部'
+  $('q').value='';$('kind').selectedIndex=0
+  $('tabK').className=ew?'':'active';$('tabEW').className=ew?'active':''
+  $('kHero').hidden=ew;$('ewHero').hidden=!ew
+  $('cats').hidden=$('kind').hidden=ew
+  $('q').placeholder=ew?'搜尋電磁主題或 EW 編號':'搜尋科普主題或 K 編號'
+  $('label').textContent=name
+  filter()
+ }else if(!$('home').hidden&&r)lastY=scrollY
  $('home').hidden=!!r;v.hidden=!r;v.replaceChildren();document.body.className=''
- document.title=(r?r[1]+' · ':'')+'知識放映室'
+ document.title=(r?r[1]:name)+' · '+'知識放映室'
  if(!r){scrollTo(0,lastY);return}
  scrollTo(0,0)
  const [id,t,c,s,date,excerpt]=r
  const share='<button id="share">複製單集連結</button><input hidden readonly id="url" aria-label="單集網址">'
  if(!s&&mode==='READ'){
  document.body.className='reading'
- v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b><a class="btn" href="#home">全集</a></div><iframe id="frame" data-id="${id}" sandbox="allow-scripts" referrerpolicy="no-referrer" title="${t}"></iframe>`
+ v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b><a class="btn" href="#${series}">${name}</a></div><iframe id="frame" data-id="${id}" sandbox="allow-scripts" referrerpolicy="no-referrer" title="${t}"></iframe>`
  try{await Promise.all(['chart','tailwind','lucide'].filter(x=>!libs[x]).map(script));await script(id)}catch{if($('frame'))$('frame').srcdoc='<p>載入失敗，請重新整理。</p>'}
  return
  }
  const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">原始時段　${date.replace('--',' ')} 時</div>`
- v.innerHTML=`<div class="actions"><a href="#home">☷　回到全集</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${id}.jpg" src="${id}.mp4"></video><div>${intro}<div class="actions"><a class="btn primary" href="#${id}/read">開啟完整互動圖解</a>${share}</div></div></div>`)
+ v.innerHTML=`<div class="actions"><a href="#${series}">☷　回到${name}</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${id}.jpg" src="${id}.mp4"></video><div>${intro}<div class="actions"><a class="btn primary" href="#${id}/read">開啟完整互動圖解</a>${share}</div></div></div>`)
  $('share').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(location.href);b.textContent='已複製連結'}catch{const u=$('url');u.hidden=false;u.value=location.href;u.select();b.textContent='請複製下方網址'}}
 }
-history.scrollRestoration='manual';onhashchange=route;filter();route()
+history.scrollRestoration='manual';onhashchange=route;$('ewHero').insertAdjacentHTML('beforeend',art('EW058'));route()
