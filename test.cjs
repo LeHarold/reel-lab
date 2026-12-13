@@ -27,11 +27,21 @@ for(let [id,t,c,s,stamp] of ctx.rows){
   assert(!elements.frame?.src)
   continue
  }
- if(s){assert(!fs.existsSync('dist/client/'+id+'.mp4'));continue}
+ assert(!s)
+ assert(elements.view.innerHTML.includes(id+'.mp4'))
+ assert(elements.view.innerHTML.includes('#'+id+'/read'))
  for(let ext of ['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
- let html=Buffer.from(read(id+'.js').split("'")[1],'base64').toString()
+ const jsSrc=read(id+'.js')
+ let html=''; new vm.Script(jsSrc).runInNewContext({lesson:(v,raw)=>{html=raw?v:Buffer.from(v,'base64').toString('utf8')}})
  assert(html.includes('Content-Security-Policy'))
- for(let m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
+ const isRaw=jsSrc.endsWith(',1)')
+ if(isRaw){
+  assert(!/<script\b[^>]*\bsrc\s*=/i.test(html))
+  assert(!/fonts\.g(?:oogleapis|static)\.com/i.test(html))
+  for(let m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1])
+ }else{
+  for(let m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
+ }
 }
 for(const [hash,n] of [['#K',54],['#EW',58],['#home',54]]){
  ctx.location.hash=hash;ctx.route();assert.equal(elements.count.textContent,n+' 集')

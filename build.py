@@ -124,7 +124,40 @@ def sanitize_html(raw_html, optimize_img=False, max_w=1600, ff_path=None):
     return text
 
 
-def build_k_episodes(src, d, times, ff_path):
+def remux_mp4_and_poster(mp4_bytes, v_path, im_path, ff_path, overwrite_poster=True):
+    v_tmp = v_path.with_name(v_path.stem + '.tmp.mp4')
+    v_tmp.write_bytes(mp4_bytes)
+    try:
+        subprocess.run(
+            [ff_path, '-loglevel', 'error', '-y', '-i', str(v_tmp), '-c', 'copy', '-movflags', '+faststart', str(v_path)],
+            check=True,
+        )
+    finally:
+        v_tmp.unlink(missing_ok=True)
+
+    if overwrite_poster or not im_path.exists():
+        for ss in ('1.8', '0.5'):
+            res = subprocess.run(
+                [ff_path, '-loglevel', 'error', '-y', '-ss', ss, '-i', str(v_path), '-frames:v', '1', '-vf', 'scale=432:-2', '-q:v', '3', str(im_path)],
+                capture_output=True,
+            )
+            if res.returncode == 0 and im_path.exists() and im_path.stat().st_size > 1000:
+                break
+        assert im_path.exists() and im_path.stat().st_size > 1000, f'Poster generation failed for {v_path.stem}'
+
+
+def write_lesson_js(raw_html, out_path, optimize_img=False, max_w=1600, ff_path=None):
+    sanitized = sanitize_html(raw_html, optimize_img=optimize_img, max_w=max_w, ff_path=ff_path)
+    payload = (
+        json.dumps(sanitized, ensure_ascii=False)
+        .replace('</', '<\\/')
+        .replace('\u2028', '\\u2028')
+        .replace('\u2029', '\\u2029')
+    )
+    out_path.write_text(f'lesson({payload},1)', 'utf8')
+
+
+def build_k_episodes(src, d, times, ff_path, optimize_img=True, max_w=1600, missing_only=False):
     files = sorted(src.glob('*.zip'))
     lock = Path('approved.json')
     if not lock.exists():
@@ -147,32 +180,26 @@ def build_k_episodes(src, d, times, ff_path):
         )
     approved = json.loads(lock.read_text('utf8'))
     lookup = {hashlib.sha256(p.read_bytes()).hexdigest(): p for p in files}
-    sheet = Image.new('RGB', (960, 1080)) if Image is not None else None
+    sheet = Image.new('RGB', (960, 1080)) if (Image is not None and not missing_only) else None
     j = 0
     for key, (title, h) in approved.items():
         if not h:
             continue
+        v = d / (key + '.mp4')
+        im = d / (key + '.jpg')
+        js = d / (key + '.js')
+        if missing_only and v.exists() and im.exists() and js.exists():
+            j += 1
+            continue
         with zipfile.ZipFile(lookup[h]) as z:
-            v = d / (key + '.mp4')
-            subprocess.run(
-                [ff_path, '-loglevel', 'error', '-y', '-i', 'pipe:0', '-c', 'copy', '-movflags', '+faststart', str(v)],
-                input=read_zip_entry(z, '.mp4'),
-                check=True,
-            )
-            im = d / (key + '.jpg')
-            if not im.exists():
-                subprocess.run(
-                    [ff_path, '-loglevel', 'error', '-ss', '1.8', '-i', str(v), '-frames:v', '1', '-vf', 'scale=432:-2', '-q:v', '3', str(im)],
-                    check=True,
-                )
+            remux_mp4_and_poster(read_zip_entry(z, '.mp4'), v, im, ff_path, overwrite_poster=missing_only)
             if sheet is not None:
                 a = Image.open(im)
                 a.thumbnail((120, 216))
                 sheet.paste(a, (j % 8 * 120, j // 8 * 216))
             j += 1
             raw_html = read_zip_entry(z, '.html').decode('utf8')
-            sanitized = sanitize_html(raw_html)
-            (d / (key + '.js')).write_text("lesson('" + base64.b64encode(sanitized.encode()).decode() + "')", 'utf8')
+            write_lesson_js(raw_html, js, optimize_img=optimize_img, max_w=max_w, ff_path=ff_path)
     if sheet is not None:
         sheet.save('../check.jpg')
 
@@ -184,7 +211,7 @@ def build_k_episodes(src, d, times, ff_path):
     for row, stamp in zip(rows, times[:54]):
         row.append(stamp)
     for i, p in enumerate(files, 1):
-        if i not in EXCERPT_PICKS:
+        if i not in EXCERPT_PICKS or approved[f'K{i:03}'][1]:
             continue
         with zipfile.ZipFile(p) as z:
             t = read_zip_entry(z, '.html').decode('utf8')
@@ -233,35 +260,8 @@ def process_ew_episode(item, d, by_hash, ff_path, optimize_img, max_w):
         mp4_bytes = read_zip_entry(zf, '.mp4')
         raw_html = read_zip_entry(zf, '.html').decode('utf8')
 
-    v = d / f'{key}.mp4'
-    v_tmp = d / f'{key}.tmp.mp4'
-    v_tmp.write_bytes(mp4_bytes)
-    try:
-        subprocess.run(
-            [ff_path, '-loglevel', 'error', '-y', '-i', str(v_tmp), '-c', 'copy', '-movflags', '+faststart', str(v)],
-            check=True,
-        )
-    finally:
-        v_tmp.unlink(missing_ok=True)
-
-    im = d / f'{key}.jpg'
-    for ss in ('1.8', '0.5'):
-        res = subprocess.run(
-            [ff_path, '-loglevel', 'error', '-y', '-ss', ss, '-i', str(v), '-frames:v', '1', '-vf', 'scale=432:-2', '-q:v', '3', str(im)],
-            capture_output=True,
-        )
-        if res.returncode == 0 and im.exists() and im.stat().st_size > 1000:
-            break
-    assert im.exists() and im.stat().st_size > 1000, f'Poster generation failed for {key}'
-
-    sanitized = sanitize_html(raw_html, optimize_img=optimize_img, max_w=max_w, ff_path=ff_path)
-    payload = (
-        json.dumps(sanitized, ensure_ascii=False)
-        .replace('</', '<\\/')
-        .replace('\u2028', '\\u2028')
-        .replace('\u2029', '\\u2029')
-    )
-    (d / f'{key}.js').write_text(f'lesson({payload},1)', 'utf8')
+    remux_mp4_and_poster(mp4_bytes, d / f'{key}.mp4', d / f'{key}.jpg', ff_path, overwrite_poster=True)
+    write_lesson_js(raw_html, d / f'{key}.js', optimize_img=optimize_img, max_w=max_w, ff_path=ff_path)
 
     stale_html = d / f'{key}.html'
     if stale_html.exists():
@@ -280,7 +280,8 @@ def ensure_vendor_libs(d, force=False):
 def main():
     parser = argparse.ArgumentParser(description='Build 知識放映室 static assets')
     parser.add_argument('--ew-only', action='store_true', help='Skip #K media rebuild and preserve K rows')
-    parser.add_argument('--raw-images', action='store_true', help='Keep uncompressed embedded 2K JPEGs in EW HTML')
+    parser.add_argument('--k-missing', action='store_true', help='Only build missing #K episodes and preserve EW')
+    parser.add_argument('--raw-images', action='store_true', help='Keep uncompressed embedded 2K JPEGs in HTML')
     parser.add_argument('--max-img-width', type=int, default=1600, help='Max width for large inline JPEGs (default: 1600)')
     args = parser.parse_args()
 
@@ -298,27 +299,33 @@ def main():
     times = json.loads(stamps_path.read_text('utf8'))
     assert len(times) == 112
 
+    existing = json.loads((d / 'catalog.js').read_text('utf8').split('=', 1)[1]) if (d / 'catalog.js').exists() else []
     if args.ew_only:
-        existing = json.loads((d / 'catalog.js').read_text('utf8').split('=', 1)[1])
         k_rows = existing[:54]
         assert len(k_rows) == 54 and all(r[0].startswith('K') for r in k_rows)
     else:
-        k_rows = build_k_episodes(src, d, times, ff_path)
-
-    ensure_vendor_libs(d, force=not args.ew_only)
-
-    sources, by_hash = load_or_create_ew_sources(ew_dir, times[54:])
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        list(
-            pool.map(
-                lambda item: process_ew_episode(
-                    item, d, by_hash, ff_path, optimize_img=not args.raw_images, max_w=args.max_img_width
-                ),
-                sources.items(),
-            )
+        k_rows = build_k_episodes(
+            src, d, times, ff_path, optimize_img=not args.raw_images, max_w=args.max_img_width, missing_only=args.k_missing
         )
 
-    ew_rows = [[key, sources[key]['title'], '電磁與科技', '', sources[key]['stamp']] for key in sorted(sources)]
+    ensure_vendor_libs(d, force=not args.ew_only and not args.k_missing)
+
+    if args.k_missing:
+        ew_rows = existing[54:]
+        assert len(ew_rows) == 58 and all(r[0].startswith('EW') for r in ew_rows)
+    else:
+        sources, by_hash = load_or_create_ew_sources(ew_dir, times[54:])
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(
+                pool.map(
+                    lambda item: process_ew_episode(
+                        item, d, by_hash, ff_path, optimize_img=not args.raw_images, max_w=args.max_img_width
+                    ),
+                    sources.items(),
+                )
+            )
+        ew_rows = [[key, sources[key]['title'], '電磁與科技', '', sources[key]['stamp']] for key in sorted(sources)]
+
     (d / 'catalog.js').write_text('const catalog=' + json.dumps(k_rows + ew_rows, ensure_ascii=False), 'utf8')
     print(f'Built {len(k_rows)} K + {len(ew_rows)} EW episodes')
 
