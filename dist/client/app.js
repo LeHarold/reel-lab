@@ -1,5 +1,5 @@
-const $=id=>document.getElementById(id),libs={},remix=r=>r[5]==='remix',version=r=>remix(r)?'科普改編版':r[5]?'節選版':r[3]?'簡介版':'完整版'
-let series='',cat='全部',lastY=0
+const $=id=>document.getElementById(id),libs={},remix=r=>r[5]==='remix',version=r=>remix(r)?'科普改編版':r[5]?'節選版':r[3]?'簡介版':'完整版',fmtDate=d=>d?d.replace('--',' ')+'時':'',epNum=id=>+id.slice(-3)
+let series='',cat='全部',lastY=0,layout='grid'
 const categories=['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊']
 $('cats').innerHTML=categories.map(x=>'<button>'+x+'</button>').join('')
 $('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;filter()}}
@@ -8,17 +8,24 @@ function art(id){
  return '<svg viewBox="0 0 300 180" fill="none" stroke="'+['#136b64','#c46936','#435e92'][n%3]+'">'+Array.from({length:18},(_,i)=>'<ellipse cx="150" cy="90" rx="'+(48+i*3)+'" ry="'+(24+n%20)+'" transform="rotate('+(i*(3+n%6)+n*7)+' 150 90)" opacity=".65"/>').join('')+'</svg>'
 }
 function filter(){
- const q=$('q').value.normalize('NFKC').toUpperCase().replace(/[ #第集]/g,''),m=q.match(/^(EW|K)?0*(\d+)$/)
+ const q=$('q').value.normalize('NFKC').toUpperCase().replace(/[ #第集]/g,''),m=q.match(/^(EW|K)?0*(\d+)$/),sortBy=($('sort')&&$('sort').value)||'id-asc'
  for(const b of $('cats').children){b.className=b.textContent===cat?'active':'';b.setAttribute('aria-pressed',b.className==='active')}
- const list=catalog.filter(r=>r[0].startsWith(series)&&(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>Number(!!a[3]&&!remix(a))-Number(!!b[3]&&!remix(b)))
+ const list=catalog.filter(r=>r[0].startsWith(series)&&(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>{
+  if(sortBy==='date-desc')return (b[4]||'').localeCompare(a[4]||'')||epNum(b[0])-epNum(a[0])
+  if(sortBy==='date-asc')return (a[4]||'').localeCompare(b[4]||'')||epNum(a[0])-epNum(b[0])
+  if(sortBy==='id-desc')return epNum(b[0])-epNum(a[0])
+  return epNum(a[0])-epNum(b[0])
+ })
  $('count').textContent=list.length+' 集'
  $('empty').hidden=!!list.length
- $('cards').innerHTML=list.map(r=>{const [id,t,c]=r,s=!remix(r)&&r[3]
+ $('cards').className=layout==='list'?'grid list':'grid'
+ $('cards').innerHTML=list.map(r=>{const [id,t,c,desc,date]=r,s=!remix(r)&&desc,isEW=id.startsWith('EW'),badge=s?version(r):remix(r)?'▶ 科普改編版':'▶ 影片'
  const cover=r[6]?(r[6].poster?'/api/v1/episodes/'+id+'/poster':''):id+'.jpg'
- return `<a class="card" href="#${id}"><div class="art ${s?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}<b>${id}</b><i>${s?version(r):remix(r)?'▶ 科普改編版':'▶ 影片'}</i></div><div class="info"><small>${c}</small><strong>${t}</strong></div></a>`}).join('')
+ return `<a class="card${isEW?' ew':''}" href="#${id}"><div class="art ${s?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}${isEW?'':'<b>'+id+'</b>'}<i>${badge}</i></div><div class="info"><div class="meta"><span class="ep-id">${id}</span><time class="ep-date">${fmtDate(date)}</time><small>${c}</small><span class="ep-badge">${badge}</span></div><strong>${t}</strong></div></a>`}).join('')
 }
-$('q').oninput=$('kind').onchange=filter
-$('reset').onclick=()=>{$('q').value='';$('kind').selectedIndex=0;cat='全部';filter()}
+$('q').oninput=$('kind').onchange=$('sort').onchange=filter
+$('layout').onclick=()=>{layout=layout==='list'?'grid':'list';$('cards').className=layout==='list'?'grid list':'grid';$('layout').textContent=layout==='list'?'⊞ 卡片':'☰ 清單'}
+$('reset').onclick=()=>{$('q').value='';$('kind').selectedIndex=0;$('sort').value='id-asc';cat='全部';filter()}
 $('lucky').onclick=()=>{const pool=catalog.filter(x=>x[0].startsWith(series)&&(series==='EW'||!x[3])&&location.hash!=='#'+x[0]);location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
 const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
 function script(name){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}

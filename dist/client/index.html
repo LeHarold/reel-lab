@@ -12,12 +12,29 @@
 #ewHero svg{position:absolute;right:1%;width:45%;z-index:-1}
 #ewHero .btn{background:#324e7c;color:white}
 #ewHero .tag{color:#324e7c}
-@media(max-width:680px){.series a{font-size:.9rem}#ewHero svg{right:-5%}}
+@media(max-width:680px){.series a{font-size:.9rem}#ewHero svg{right:-5%}.find input{flex:1 1 100%}.find select,.find button{flex:1 1 auto;padding:9px 10px}}
+.find{flex-wrap:wrap}
+.card.ew .art{aspect-ratio:9/16;background:#eef3f7}
+.card.ew .art img{position:static;transform:none;width:100%;height:100%;object-fit:contain;display:block;mix-blend-mode:normal}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ep-id{font:700 .78rem/1.35 system-ui;background:#183039;color:#fff;border-radius:6px;padding:2px 7px}
+.card.ew .ep-id{background:#324e7c}
+.ep-date{font-size:.8rem;color:#526869;font-variant-numeric:tabular-nums}
+.meta small{margin-left:auto}
+.ep-badge{display:none}
+.grid.list{grid-template-columns:1fr;gap:12px}
+.grid.list .card{display:flex;align-items:center;gap:14px;padding:10px 14px}
+.grid.list .art{width:110px;flex:0 0 110px;aspect-ratio:1.5;border-radius:10px}
+.grid.list .card.ew .art{width:64px;flex:0 0 64px;aspect-ratio:9/16}
+.grid.list .art b,.grid.list .art i{display:none}
+.grid.list .info{padding:0;flex:1;min-width:0}
+.grid.list .info strong{font-size:1.05rem;margin-top:4px}
+.grid.list .ep-badge{display:inline-block;font:700 .76rem/1.3 system-ui;padding:2px 8px;border-radius:20px;background:#eef4f2;color:#163b38}
 </style>
 <header><a class="logo" href="#home"><svg viewBox="0 0 40 40"><rect x="1" y="5" width="33" height="33" rx="10" fill="#09685c"/><path d="M14 13L27 21.5 14 30Z" fill="white"/><circle cx="33" cy="7" r="6" fill="#f38144" stroke="#fafaf6" stroke-width="2"/></svg>知識放映室</a><button id="lucky">⚄　隨機看一集</button></header>
 <main><section id="home">
 <nav class="series" aria-label="系列"><a id="tabK" href="#K">K　綜合科普</a><a id="tabEW" href="#EW">EW　電磁與科技</a></nav><div class="hero" id="kHero"><div class="copy"><span class="tag">精選放映　K023</span><h1>巨浪從哪裡來？</h1><p>從一列海浪，看懂波浪色散與群速度。</p><a class="btn primary" style="display:inline-block" href="#K023">▶　觀看短片</a></div><img src="K023.jpg" alt="海浪剖面"></div>
-<div class="hero" id="ewHero" hidden><div class="copy"><span class="tag">精選放映　EW058</span><h1>「垃圾頻譜」與電磁自傷</h1><p>從同址干擾與地面干擾外溢低軌衛星，看懂現代頻譜去衝突戰。</p><a href="#EW058" class="btn" style="display:inline-block">▶　觀看短片</a></div></div><div class="line"><h2><span id="label">綜合科普</span> <small id="count" aria-live="polite"></small></h2><div class="find"><input type="search" id="q" placeholder="搜尋主題、編號或關鍵字" aria-label="搜尋集數"><select id="kind" aria-label="內容版本"><option>所有版本</option><option>完整版</option><option>節選版</option></select></div></div>
+<div class="hero" id="ewHero" hidden><div class="copy"><span class="tag">精選放映　EW058</span><h1>「垃圾頻譜」與電磁自傷</h1><p>從同址干擾與地面干擾外溢低軌衛星，看懂現代頻譜去衝突戰。</p><a href="#EW058" class="btn" style="display:inline-block">▶　觀看短片</a></div></div><div class="line"><h2><span id="label">綜合科普</span> <small id="count" aria-live="polite"></small></h2><div class="find"><input type="search" id="q" placeholder="搜尋主題、編號或關鍵字" aria-label="搜尋集數"><select id="kind" aria-label="內容版本"><option>所有版本</option><option>完整版</option><option>節選版</option></select><select id="sort" aria-label="排列方式"><option value="id-asc">編號由小到大</option><option value="id-desc">編號由大到小</option><option value="date-desc">最新日期優先</option><option value="date-asc">最舊日期優先</option></select><button type="button" id="layout" aria-label="切換版面" title="切換卡片或清單排列">☰ 清單</button></div></div>
 <nav id="cats" aria-label="分類"></nav><div id="cards" class="grid"></div><p id="empty" hidden>找不到符合的集數。 <button id="reset">清除篩選</button></p></section><section id="view" hidden></section></main>
 <footer>知識放映室　／　K 綜合科普 · EW 電磁與科技<br>完整版含影片與互動圖解，節選版提供文字閱讀。</footer>
 <script src="catalog.js"></script><script src="app.js"></script></html>
