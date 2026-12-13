@@ -11,6 +11,15 @@ for(let [id,t,c,s,stamp] of ctx.rows){
  assert(!elements.cards.innerHTML.includes(ew?'href="#K':'href="#EW'))
  elements.q.value=id;ctx.filter();assert.equal(elements.count.textContent,'1 集')
  ctx.location.hash='#'+id;ctx.route();assert(elements.view.innerHTML.includes(t))
+ if(ew){
+  assert(elements.view.innerHTML.includes(id+'.mp4'))
+  assert(elements.view.innerHTML.includes('#'+id+'/read'))
+  for(const ext of ['mp4','jpg','html'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
+  let page=read(id+'.html');assert(page.includes(t)&&page.includes('range'))
+  new vm.Script(page.match(/<script>([\s\S]*?)<\/script>/)[1])
+  ctx.location.hash='#'+id+'/read';ctx.route();assert.equal(elements.frame.src,id+'.html')
+  continue
+ }
  if(s){assert(!fs.existsSync('dist/client/'+id+'.mp4'));continue}
  for(let ext of ['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
  let html=Buffer.from(read(id+'.js').split("'")[1],'base64').toString()

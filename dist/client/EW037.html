@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'"><title>影像解析度與細節</title>
+<style>*{box-sizing:border-box}body{font:17px/1.75 system-ui,"Microsoft JhengHei",sans-serif;color:#142d49;background:#f2f6fb;margin:0}main{max-width:780px;margin:auto;padding:28px 5% 70px}small{font-size:14px;color:#245f88;font-weight:700}h1{font-size:clamp(26px,5vw,37px);margin:6px 0}h2{font-size:21px;margin:0 0 12px}p{margin:8px 0 16px}section{background:white;padding:clamp(14px,4vw,26px);border-radius:17px;margin:22px 0;border:1px solid #d8e2ec}canvas{width:100%;display:block;border-radius:12px;background:#0b1c32}input{width:100%;accent-color:#08776c;cursor:pointer;height:28px}label{display:block;margin-top:15px;font-weight:bold}output{display:block;color:#076459;font-weight:bold}button{background:#eef4fb;border:1px solid #b6cadf;padding:12px;border-radius:10px;cursor:pointer;font:inherit;color:inherit;width:100%;text-align:left;margin:5px 0}button[aria-pressed=true]{background:#244d78;color:white}#result{border-left:4px solid #137867;padding-left:12px}#result:empty{display:none}</style></head><body>
+<main><small>電磁與科技　/　EW037　/　科普改編版</small><h1>影像解析度與細節</h1><p>放大照片能讓像素更顯眼，卻不能憑空找回原本沒記錄的細節。解析度決定可分辨的尺度。</p>
+<section><h2>像素與海岸線</h2><p>藍色代表海洋，綠色代表陸地。調整同一片區域的網格密度，看看海岸線如何變化。</p><canvas width="720" height="300" aria-label="像素與海岸線"></canvas><label for="range">像素與海岸線el</label><input id="range" type="range" min="1" max="10" value="4"><output id="output" for="range"></output></section>
+<section><small>想一想</small><h2>放大一張低解析度照片能可靠找回所有細節嗎？</h2><button>不能</button><button>一定能</button><p role="status" id="result"></p></section></main>
+<script>
+const get=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d')
+const green='#69e6d4',gold='#ffbb69',blue='#5b9bc9'
+function dot(x,y,r,color){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=color;ctx.fill()}
+function line(pts,col,w=4){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();for(const [x,y] of pts)ctx.lineTo(x,y);ctx.stroke()}
+function draw(){
+ const n=Number(get('range').value),out=get('output'),mode=1
+ ctx.clearRect(0,0,720,300)
+ for(let x=20;x<720;x+=25)for(let y=20;y<300;y+=25)dot(x,y,1.6,'#34516c')
+ if(mode===0){
+  line([[40,150],[680,150]],blue,2)
+  line(Array.from({length:641},(_,i)=>[40+i,150-81*Math.sin(i/640*n*2*Math.PI)]),green)
+  for(let j=0;j<n;j++)dot(40+640*(j+.25)/n,69,7,gold)
+  out.textContent='畫面內有 '+n+' 個週期，每個週期占畫面寬度的 '+(100/n).toFixed(1)+'%。'
+ }else if(mode===1){
+  const m=n*3,side=258/m
+  for(let i=0;i<m;i++)for(let j=0;j<m;j++){
+   ctx.fillStyle=(i+.5)/m<.52+.18*Math.sin((j+.5)/m*7)?blue:green
+   ctx.fillRect(231+i*side,21+j*side,side-1,side-1)
+  }
+  out.textContent=m+' × '+m+' 格，共 '+m*m+' 個像素。每個像素都只記錄一種顏色。'
+ }else if(mode===2){
+  const f=x=>150-86*Math.cos(x/640*4*Math.PI)
+  line(Array.from({length:641},(_,i)=>[40+i,f(i)]),blue)
+  const pts=Array.from({length:n+1},(_,i)=>[40+640*i/n,f(640*i/n)])
+  line(pts,green);for(const [x,y] of pts)dot(x,y,7,gold)
+  out.textContent='含起點與終點共記錄 '+(n+1)+' 次。'+(n===2?'只看這三個點，會以為數值完全沒變。':'比較綠線和藍線之間的差距。')
+ }else if(mode===3){
+  dot(85,150,44,blue);dot(85,150,25,green)
+  const x=135+n*49;line([[130,150],[x,150]],green)
+  dot(x,150,16,gold)
+  out.textContent='相距 '+n+' 萬公里，光在真空中的單程時間約 '+(n/30).toFixed(3)+' 秒。'
+ }else{
+  for(let j=0;j<10;j++){
+   const x=72+64*j;dot(x,150,20,j<n?green:blue)
+   if(j<9)line([[x+22,150],[x+42,150]],blue)
+  }
+  out.textContent='10 筆紀錄中可用 '+n+' 筆，完整率 '+(10*n)+'%。還有 '+(10-n)+' 筆需要核對。'
+ }
+}
+get('range').oninput=draw;draw()
+const buttons=Array.from(document.querySelectorAll('button'))
+buttons.forEach((b,i)=>b.onclick=()=>{buttons.forEach(k=>k.setAttribute('aria-pressed',String(k===b)));get('result').textContent=(i===0?'答對了！':'再想一下。')+'放大可以插入像素，但不能證明原始細節是什麼。'})
+</script></body></html>

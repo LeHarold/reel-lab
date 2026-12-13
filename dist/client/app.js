@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),libs={},version=r=>r[5]?'節選版':r[3]?'簡介版':'完整版'
+const $=id=>document.getElementById(id),libs={},remix=r=>r[0].startsWith('EW')&&!r[6],version=r=>remix(r)?'科普改編版':r[5]?'節選版':r[3]?'簡介版':'完整版'
 let series='',cat='全部',lastY=0
 const categories=['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊']
 $('cats').innerHTML=categories.map(x=>'<button>'+x+'</button>').join('')
@@ -10,12 +10,12 @@ function art(id){
 function filter(){
  const q=$('q').value.normalize('NFKC').toUpperCase().replace(/[ #第集]/g,''),m=q.match(/^(EW|K)?0*(\d+)$/)
  for(const b of $('cats').children){b.className=b.textContent===cat?'active':'';b.setAttribute('aria-pressed',b.className==='active')}
- const list=catalog.filter(r=>r[0].startsWith(series)&&(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>Number(!!a[3])-Number(!!b[3]))
+ const list=catalog.filter(r=>r[0].startsWith(series)&&(cat==='全部'||r[2]===cat)&&(!$('kind').selectedIndex||version(r)===$('kind').value)&&(m?(!m[1]||r[0].startsWith(m[1]))&&+r[0].slice(-3)===+m[2]:r.join(' ').toUpperCase().includes(q))).sort((a,b)=>Number(!!a[3]&&!remix(a))-Number(!!b[3]&&!remix(b)))
  $('count').textContent=list.length+' 集'
  $('empty').hidden=!!list.length
- $('cards').innerHTML=list.map(r=>{const [id,t,c,s]=r
+ $('cards').innerHTML=list.map(r=>{const [id,t,c]=r,s=!remix(r)&&r[3]
  const cover=r[6]?(r[6].poster?'/api/v1/episodes/'+id+'/poster':''):id+'.jpg'
- return `<a class="card" href="#${id}"><div class="art ${s?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}<b>${id}</b><i>${s?version(r):'▶ 影片'}</i></div><div class="info"><small>${c}</small><strong>${t}</strong></div></a>`}).join('')
+ return `<a class="card" href="#${id}"><div class="art ${s?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}<b>${id}</b><i>${s?version(r):remix(r)?'▶ 科普改編版':'▶ 影片'}</i></div><div class="info"><small>${c}</small><strong>${t}</strong></div></a>`}).join('')
 }
 $('q').oninput=$('kind').onchange=filter
 $('reset').onclick=()=>{$('q').value='';$('kind').selectedIndex=0;cat='全部';filter()}
@@ -45,7 +45,7 @@ async function route(){
  document.title=(r?r[1]:name)+' · '+'知識放映室'
  if(!r){scrollTo(0,lastY);return}
  scrollTo(0,0)
- const [id,t,c,s,date,excerpt,live]=r
+ const [id,t,c,desc,date,excerpt,live]=r,s=remix(r)?null:desc
  const api='/api/v1/episodes/'+id
  const poster=live?(live.poster?api+'/poster':''):id+'.jpg'
  const movie=live?api+'/video':id+'.mp4'
@@ -53,6 +53,7 @@ async function route(){
  if(!s&&mode==='READ'){
  document.body.className='reading'
  v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b><a class="btn" href="#${series}">${name}</a></div><iframe id="frame" data-id="${id}" sandbox="allow-scripts" referrerpolicy="no-referrer" title="${t}"></iframe>`
+ if(remix(r)){ $('frame').src=id+'.html';return }
  if(live){
   const frame=$('frame')
   try{
@@ -67,7 +68,7 @@ async function route(){
  return
  }
  const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">${live?"上架時間":"原始時段"}　${date.replace('--',' ')} 時</div>`
- v.innerHTML=`<div class="actions"><a href="#${series}">☷　回到${name}</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${poster}" src="${movie}"></video><div>${intro}<div class="actions"><a class="btn primary" href="#${id}/read">開啟完整互動圖解</a>${share}</div></div></div>`)
+ v.innerHTML=`<div class="actions"><a href="#${series}">☷　回到${name}</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${poster}" src="${movie}"></video><div>${intro}${remix(r)?'<p style="margin-top:16px">'+desc+'</p><p class="notice">影片與互動圖解均為重新製作的科普版，採用合成旁白。</p>':''}<div class="actions"><a class="btn primary" href="#${id}/read">開啟互動圖解</a>${share}</div></div></div>`)
  $('share').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(location.href);b.textContent='已複製連結'}catch{const u=$('url');u.hidden=false;u.value=location.href;u.select();b.textContent='請複製下方網址'}}
 }
 history.scrollRestoration='manual';onhashchange=route;$('ewHero').insertAdjacentHTML('beforeend',art('EW058'));route()

@@ -4,3 +4,5 @@
 approved.json 固定 K 編號、標題及核准 ZIP 的 SHA256。空值代表不輸出原媒體。timestamps.json 保留兩組按檔名排序的原始時段。勿重新產生編號。14 段節選固定對應原檔排序，修改來源後應重新核對。EW 只取時段與自撰簡介。互動頁使用 sandbox 與記憶體暫存，重開會還原主題。
 新增完整集時先審查所有媒體，將新 K 編號、標題和雜湊加入 approved.json，在 timestamps.json 的 EW 時段之前插入對應時間，在 build.py 補分類。更新舊集需重新產生對應 jpg。發布前核對 dist 不含舊版或已撤下的內容。
 系列入口為 #K 與 #EW，首頁預設 K。兩區搜尋和隨機選集各自獨立。
+
+EW 公開科普改編版使用 catalog.js 的文字、ew-quiz.txt 及 ew-template.html。執行 build.py 後用 Windows PowerShell 7 執行 ./narrate.ps1，再用 Python 執行 make_ew.py 和 lessons.py，最後執行 node test.cjs 和 node test-api.mjs。MP4 使用離線 Hanhan 語音及 FFmpeg。原始 EW 影片與原互動稿未包含於此專案。
