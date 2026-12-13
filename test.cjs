@@ -14,10 +14,17 @@ for(let [id,t,c,s,stamp] of ctx.rows){
  if(ew){
   assert(elements.view.innerHTML.includes(id+'.mp4'))
   assert(elements.view.innerHTML.includes('#'+id+'/read'))
-  for(const ext of ['mp4','jpg','html'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
-  let page=read(id+'.html');assert(page.includes(t)&&page.includes('range'))
-  new vm.Script(page.match(/<script>([\s\S]*?)<\/script>/)[1])
-  ctx.location.hash='#'+id+'/read';ctx.route();assert.equal(elements.frame.src,id+'.html')
+  assert(!elements.view.innerHTML.includes('科普改編版'))
+  for(const ext of ['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
+  assert(!fs.existsSync('dist/client/'+id+'.html'))
+  let page=''; new vm.Script(read(id+'.js')).runInNewContext({lesson:(s,raw)=>{page=raw?s:Buffer.from(s,'base64').toString('utf8')}})
+  assert(page.replace(/&amp;/g,'&').includes(t)&&page.includes('Content-Security-Policy'))
+  assert(!/<script\b[^>]*\bsrc\s*=/i.test(page))
+  assert(!/fonts\.g(?:oogleapis|static)\.com/i.test(page))
+  for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1])
+  ctx.location.hash='#'+id+'/read';ctx.route()
+  assert(elements.view.innerHTML.includes('data-id="'+id+'"'))
+  assert(!elements.frame?.src)
   continue
  }
  if(s){assert(!fs.existsSync('dist/client/'+id+'.mp4'));continue}
@@ -30,4 +37,7 @@ for(const [hash,n] of [['#K',54],['#EW',58],['#home',54]]){
  ctx.location.hash=hash;ctx.route();assert.equal(elements.count.textContent,n+' 集')
 }
 elements.q.value='波浪';ctx.filter();assert(elements.cards.innerHTML.includes('K023'))
+ctx.location.hash='#EW';ctx.route()
+elements.q.value='DRFM';ctx.filter();assert(elements.cards.innerHTML.includes('EW001'))
+elements.q.value='垃圾頻譜';ctx.filter();assert(elements.cards.innerHTML.includes('EW058'))
 console.log('112 routes OK')

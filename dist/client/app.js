@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),libs={},remix=r=>r[0].startsWith('EW')&&!r[6],version=r=>remix(r)?'科普改編版':r[5]?'節選版':r[3]?'簡介版':'完整版'
+const $=id=>document.getElementById(id),libs={},remix=r=>r[5]==='remix',version=r=>remix(r)?'科普改編版':r[5]?'節選版':r[3]?'簡介版':'完整版'
 let series='',cat='全部',lastY=0
 const categories=['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊']
 $('cats').innerHTML=categories.map(x=>'<button>'+x+'</button>').join('')
@@ -22,10 +22,10 @@ $('reset').onclick=()=>{$('q').value='';$('kind').selectedIndex=0;cat='全部';f
 $('lucky').onclick=()=>{const pool=catalog.filter(x=>x[0].startsWith(series)&&(series==='EW'||!x[3])&&location.hash!=='#'+x[0]);location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
 const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
 function script(name){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}
-function lesson(s){
+function lesson(s,raw){
  const f=$('frame')
  if(!f||!document.currentScript.src.endsWith(f.dataset.id+'.js'))return
- f.srcdoc=decode(s).replace('</head>',`<script>document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView()}})</script></head>`).replace(/<!--(chart|lucide|tailwind)-->/g,(_,k)=>'<script>'+decode(libs[k]).replace(/<\/script/gi,'<\\/script')+'</script>')
+ f.srcdoc=(raw?s:decode(s)).replace(/<\/head>/i,`<script>document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView()}})</script></head>`).replace(/<!--(chart|lucide|tailwind)-->/g,(_,k)=>'<script>'+decode(libs[k]).replace(/<\/script/gi,'<\\/script')+'</script>')
 }
 async function route(){
  const [key,mode]=location.hash.slice(1).toUpperCase().split('/'),r=catalog.find(a=>a[0]===key),v=$('view')
@@ -73,7 +73,7 @@ async function route(){
 }
 history.scrollRestoration='manual';onhashchange=route;$('ewHero').insertAdjacentHTML('beforeend',art('EW058'));route()
 
-if(typeof fetch==='function'&&location.protocol!=='file:'){
+if(typeof fetch==='function'&&location.protocol!=='file:'&&!(location.hostname||'').endsWith('.github.io')){
  fetch('/api/v1/episodes',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(rows=>{
   if(!rows.length)return
   catalog.unshift(...rows)

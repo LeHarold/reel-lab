@@ -1,0 +1,408 @@
+{
+ "EW001": {
+  "title": "軟體定義電戰「每日多次更新」與 DRFM／認知電戰原理",
+  "stamp": "2026-12-09--22",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-09--22_軟體定義電戰「每日多次更新」時代.zip",
+  "sha256": "f6fd1ada51dd561e8e3e53c457c3a2ff313eec0f997f675b058274578e355689",
+  "version": "original"
+ },
+ "EW002": {
+  "title": "導航戰（NAVWAR）與 CRPA 空間零點轉向原理",
+  "stamp": "2026-12-09--23",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-09--23_導航戰_NAVWAR與CRPA空間零點轉向.zip",
+  "sha256": "a3c53cd076dece893d046dcc74782e7950a1627f6a56c0b9342a8dba83115fdb",
+  "version": "original"
+ },
+ "EW003": {
+  "title": "64 GS/s Direct RF 晶片與 LPI 靜默雷達時頻獵殺",
+  "stamp": "2026-12-10--00",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--00_64GSsDirectRF晶片×LPI靜默雷達博弈.zip",
+  "sha256": "93a1088e29f4afb20be7dd21a40ab2adceb73f1b1026285fe9f7f1c0e1b7a3fd",
+  "version": "original"
+ },
+ "EW004": {
+  "title": "高功率微波（HPM）反蜂群硬殺電戰與前後門電磁耦合",
+  "stamp": "2026-12-10--01",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--01_高功率微波_HPM反蜂群硬殺電戰.zip",
+  "sha256": "dde1da35a4004f9b74c3e5ee0654cdc2ecdc2922e2ba898ceb3edf6642291466",
+  "version": "original"
+ },
+ "EW005": {
+  "title": "零輻射被動獵殺術：PCL 雙基地橢圓 vs. TDOA 雙曲線定位",
+  "stamp": "2026-12-10--02",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--02_零輻射被動獵殺術.zip",
+  "sha256": "24531242fdda46e9ccdf91f196c2ded4448ff10dea6f68e2706af03036f96b1b",
+  "version": "original"
+ },
+ "EW006": {
+  "title": "單脈衝雷達角度欺騙與終端反制：Cross-Eye 交叉眼相位扭曲與 BriteCloud / ALE-70 離艦誘餌",
+  "stamp": "2026-12-10--04",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--04_單脈衝雷達角度欺騙與終端反制.zip",
+  "sha256": "d91efd35a204cfee9d5051ccf60b652627b9b467718dac394cf1b4d26fd97e1b",
+  "version": "original"
+ },
+ "EW007": {
+  "title": "太空電磁戰與衛星通訊攻防：Meadowlands / RMT、彎管功率搶奪與 PTW 星上再生",
+  "stamp": "2026-12-10--04",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--04_太空電磁戰與衛星通訊攻防.zip",
+  "sha256": "29d9a5e7475b7859ad446314d005ea65d7185a26a63d25546877bfa079e93e63",
+  "version": "original"
+ },
+ "EW008": {
+  "title": "認知電戰與射頻指紋辨識：UMOP 物理指紋、AI 自主干擾與開放集拒識",
+  "stamp": "2026-12-10--05",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--05_認知電戰與射頻指紋辨識.zip",
+  "sha256": "78f43c2620c7aada5abd5aac43fbf4ae30e9671c3c9649bdb3ff6cd1ac4fd494",
+  "version": "original"
+ },
+ "EW009": {
+  "title": "遠距干擾（SOJ）vs. 貼近滲透（SIJ）：1/R² 與 1/R⁴ 燒穿物理、旁瓣對消與無人電戰革命",
+  "stamp": "2026-12-10--06",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--06_遠距干擾_SOJvs.貼近滲透_SIJ.zip",
+  "sha256": "b490528a7acbb2b86344045c58ee0a5461a74de7f5915cafc4d80c676c3a90c1",
+  "version": "original"
+ },
+ "EW010": {
+  "title": "海戰艦載軟殺與反艦飛彈防禦：SEWIP Block 3、Nulka 滯空誘餌與質心誘偏幾何",
+  "stamp": "2026-12-10--07",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--07_海戰艦載軟殺與反艦飛彈防禦.zip",
+  "sha256": "a705450554f6d1edc4416d18bb2851164bb19433828009a0b1d6cebdec90e8ac",
+  "version": "original"
+ },
+ "EW011": {
+  "title": "光電紅外電戰與定向雷射干擾：CIRCM 量子級聯雷射、普朗克雙色比率與貓眼閉迴路",
+  "stamp": "2026-12-10--08",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--08_光電紅外電戰與定向雷射干擾.zip",
+  "sha256": "c8a0f1639fd6d3e5d8440dc662760995fd7161e5f75d3270b1f6daf8a2a6b3f8",
+  "version": "original"
+ },
+ "EW012": {
+  "title": "反輻射飛彈與防空雷達的電磁獵殺鏈：AGM-88G、相位干涉儀測向與雙雷達閃爍誘餌",
+  "stamp": "2026-12-10--09",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--09_反輻射飛彈與防空雷達的電磁獵殺鏈.zip",
+  "sha256": "867a2bd7e7237e5b3fc87c756363d8406723c51b22a41cadeebc06483d3021b5",
+  "version": "original"
+ },
+ "EW013": {
+  "title": "戰術資料鏈攻防與光速物理結界：Link 16 跟隨干擾橢圓、RS 糾錯與 MADL 窄波束",
+  "stamp": "2026-12-10--10",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--10_戰術資料鏈攻防與光速物理結界.zip",
+  "sha256": "aec1245b98fd567bee14edc37ed45c892b01b125f0cffd657713d4c612ac8e9d",
+  "version": "original"
+ },
+ "EW014": {
+  "title": "合成孔徑雷達干擾與同調 DRFM 欺騙（SAR Jamming & Deception）",
+  "stamp": "2026-12-10--11",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--11_合成孔徑雷達干擾與同調DRFM欺騙_SARJammi.zip",
+  "sha256": "bdd771dcd41f86f40d6235766a8e2c4b5af63c4eda9dce8e46fbfee41464d245",
+  "version": "original"
+ },
+ "EW015": {
+  "title": "SAR 合成孔徑雷達干擾與二維同調 DRFM／ISRJ 欺騙",
+  "stamp": "2026-12-10--15",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--15_SAR合成孔徑雷達干擾與二維同調DRFM／ISRJ欺.zip",
+  "sha256": "cd5e01cac1ee06d7e1bdae65c1ce5f4ce737658116b9b6ac71e72fa02638789b",
+  "version": "original"
+ },
+ "EW016": {
+  "title": "SF-STAR 同頻同時收發與多層自干擾對消（SIC）",
+  "stamp": "2026-12-10--16",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--16_同頻同時收發_SF-STAR與多層自干擾對消_SIC.zip",
+  "sha256": "f72a57539fed469078eb310ede248d0beb235bec5f91295cc49b2d757dbbf724",
+  "version": "original"
+ },
+ "EW017": {
+  "title": "低頻反匿蹤米氏共振與 NGJ-LB 低頻電戰莢艙",
+  "stamp": "2026-12-10--18",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--18_低頻反匿蹤米氏共振_MieResonance與NGJ.zip",
+  "sha256": "7887eed43c676f9743dd67fc7d620be181f40125504d24d1e169d2e1d322b369",
+  "version": "original"
+ },
+ "EW018": {
+  "title": "量子電戰：里德伯原子射頻接收機與 3D 量子測向",
+  "stamp": "2026-12-10--18",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--18_量子電戰：里德伯原子射頻接收機與3D量子測向.zip",
+  "sha256": "8d07698c746a8743e088c1630e17bdbb892663afc1d8d5d41d0eb6760186ec8e",
+  "version": "original"
+ },
+ "EW019": {
+  "title": "天基 SAR 合成孔徑雷達電戰：二維相干增益、ISRJ 欺騙與多通道反制",
+  "stamp": "2026-12-10--20",
+  "zip": "ew_briefs_part1of6_19topics/2026-12-10--20_天基SAR合成孔徑雷達電戰.zip",
+  "sha256": "eeedf039c30cc9782326c7fc24700ac5306bc25ec180662d66fc622693ab4734",
+  "version": "original"
+ },
+ "EW020": {
+  "title": "微波光子電戰（Microwave Photonics EW）與光學真時延",
+  "stamp": "2026-12-10--20",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-10--20_微波光子電戰_MicrowavePhotonicsE.zip",
+  "sha256": "b9b2a85f1058d12a8d7c00cb9337d3af18a8fa4b5e63c0f42653f9f2c646fb4c",
+  "version": "original"
+ },
+ "EW021": {
+  "title": "星載 SAR 電戰攻防：白條紋 RFI、二維處理增益與 ISRJ 幽靈艦隊",
+  "stamp": "2026-12-10--23",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-10--23_星載合成孔徑雷達_SAR電戰攻防.zip",
+  "sha256": "83444362f0a7d61240d5400d5adab04e0a33d2fca7d78b4b8c581f9db4944a3d",
+  "version": "original"
+ },
+ "EW022": {
+  "title": "美軍 AI「Anubis」電戰重編程與雷達脈衝去交錯原理",
+  "stamp": "2026-12-11--00",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-11--00_美軍AI「Anubis」電戰重編程與雷達脈衝去交錯原.zip",
+  "sha256": "016341563d700bf4b6356cc4a18e323ecfd29740a7b074703366eb95cda5532a",
+  "version": "original"
+ },
+ "EW023": {
+  "title": "合成孔徑雷達電戰攻防：衛星白條干擾、二維壓縮增益與 ISRJ",
+  "stamp": "2026-12-11--01",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-11--01_合成孔徑雷達電戰攻防.zip",
+  "sha256": "1f250222baeb04e6fd3fbea4d365a1b5dce7060d544b02239f1eda8c973f449a",
+  "version": "original"
+ },
+ "EW024": {
+  "title": "里德堡原子量子射頻感測與全頻譜無天線電戰接收機",
+  "stamp": "2026-12-11--02",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-11--02_里德堡原子量子射頻感測與全頻譜無天線電戰接收機.zip",
+  "sha256": "6e99cf2604ed266a28f5f1355fa4eafa80436849ec41c343647783364590fa24",
+  "version": "original"
+ },
+ "EW025": {
+  "title": "合成孔徑雷達電戰（SAR EW）與二維壓縮攻防圖解",
+  "stamp": "2026-12-11--04",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-11--04_合成孔徑雷達電戰_SAREW.zip",
+  "sha256": "121f420af61414913250bf77e111559479390f47b3fa0011e6234290b6d01774",
+  "version": "original"
+ },
+ "EW026": {
+  "title": "天基 SAR 合成孔徑雷達干擾與反干擾（Sentinel-1 / 2D 壓縮 / DRFM）",
+  "stamp": "2026-12-11--05",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-11--05_天基合成孔徑雷達_SAR干擾與反干擾.zip",
+  "sha256": "53958a34ca05c82690db9bfc365de96fb6a49335d5ecd669987f27f6cc83142c",
+  "version": "original"
+ },
+ "EW027": {
+  "title": "合成孔徑雷達（SAR）電戰攻防：2D 處理增益、RFI 白條與 DRFM 假場景",
+  "stamp": "2026-12-11--07",
+  "zip": "ew_briefs_part2of6_8topics/2026-12-11--07_軌道千里眼的盲區.zip",
+  "sha256": "348db06a1817a6250ad906d5b72c0b322821f304c8793b5117f12e3b6a2cdad3",
+  "version": "original"
+ },
+ "EW028": {
+  "title": "衛星 SAR 成像攻防：Sentinel-1 干擾條紋、ISRJ 間歇取樣與 SP-LFM 抗干擾",
+  "stamp": "2026-12-11--09",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--09_衛星雷達成像的隱身攻防.zip",
+  "sha256": "d4dd855138f18c49cdbf8fbee4a77e10022b13b291493f4798dae42ca8b23d1d",
+  "version": "original"
+ },
+ "EW029": {
+  "title": "間歇採樣轉發干擾（ISRJ）與時頻域抗干擾深度圖解",
+  "stamp": "2026-12-11--09",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--09_間歇採樣轉發干擾_ISRJ與時頻域抗干擾深度筆記.zip",
+  "sha256": "31382dac51bccfd0054e8a74c4eed377e0f943c73e9a648e69fae2756c0183da",
+  "version": "original"
+ },
+ "EW030": {
+  "title": "星載合成孔徑雷達電戰：Sentinel-1 白色條紋與二維處理增益",
+  "stamp": "2026-12-11--11",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--11_星載合成孔徑雷達電戰_SpaceborneSAREW.zip",
+  "sha256": "b206b3c578994972610f36ef4e9a31ea49204f1ebd604edaba64c4758095b3bf",
+  "version": "original"
+ },
+ "EW031": {
+  "title": "反 DRFM 雷達電子防護：正交波形捷變、量化雜散與雙極化鑑別",
+  "stamp": "2026-12-11--13",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--13_反DRFM雷達電子防護_Counter-DRFMEl.zip",
+  "sha256": "efca3211833902c16cb8b28cd6b11cff2c5e09df45c31c584a1c3592d6e3a49b",
+  "version": "original"
+ },
+ "EW032": {
+  "title": "微波光子學（MWP）與真時延（TTD）超寬頻電戰",
+  "stamp": "2026-12-11--13",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--13_微波光子學_MicrowavePhotonics,M.zip",
+  "sha256": "05f3c8a5f9d9cd9cc71ea6b44b6629d5fbc905b8837896fe3d24391e8a58095f",
+  "version": "original"
+ },
+ "EW033": {
+  "title": "低頻電戰（NGJ-LB）與反匿蹤雷達攻防原理圖解",
+  "stamp": "2026-12-11--16",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--16_低頻電戰_NGJ-LB與反匿蹤雷達攻防.zip",
+  "sha256": "ec56056c3a760dc8768b854155a374b8256612c8dbb70f2b95e8f9ac8b25e945",
+  "version": "original"
+ },
+ "EW034": {
+  "title": "里德伯原子量子射頻感測器與無天線電戰革命",
+  "stamp": "2026-12-11--16",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--16_打破丘－哈林頓天線極限.zip",
+  "sha256": "1319fbe2aba101930650e26d973ecc1024f04bb474cc989b07d7b145b0dc70a5",
+  "version": "original"
+ },
+ "EW035": {
+  "title": "低頻反隱身雷達物理與 NGJ-LB 低頻電戰攻防",
+  "stamp": "2026-12-11--17",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--17_低頻反隱身雷達物理與NGJ-LB低頻電戰攻防.zip",
+  "sha256": "223680575a666b3aa9eff71cbd6ace63235a9ba16975dfe2f0509ae5569e8bc1",
+  "version": "original"
+ },
+ "EW036": {
+  "title": "低頻反匿蹤雷達與 NGJ-LB 新一代低頻電戰莢艙",
+  "stamp": "2026-12-11--18",
+  "zip": "ew_briefs_part3of6_9topics/2026-12-11--18_低頻反匿蹤雷達與新一代低頻電戰莢艙_NGJ-LB.zip",
+  "sha256": "77e203f5dd7b87bcb93dbd795c747d0c3e338852236f0a543920f0ba1feb62f0",
+  "version": "original"
+ },
+ "EW037": {
+  "title": "太空 SAR 雷達干擾、雙維度壓縮增益與 DRFM 相干欺騙",
+  "stamp": "2026-12-11--19",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-11--19_太空SAR雷達干擾、雙維度壓縮增益與DRFM相干欺騙.zip",
+  "sha256": "aea62644dd7b0a17c7c05bc7d9bc4b97f20074872e5b56d41de58a95117b19d0",
+  "version": "original"
+ },
+ "EW038": {
+  "title": "SAR 星載雷達成像電戰：二維相干移頻欺騙與「光譜燈塔」悖論",
+  "stamp": "2026-12-11--20",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-11--20_SAR星載雷達成像電戰.zip",
+  "sha256": "2c6a5e03b91623984cfa7da5f28f03c1136b25e2802efb711a228792904ad75d",
+  "version": "original"
+ },
+ "EW039": {
+  "title": "反 DRFM 欺騙與間歇取樣轉發干擾（ISRJ）攻防深度圖解",
+  "stamp": "2026-12-11--21",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-11--21_反DRFM欺騙與間歇取樣轉發干擾_ISRJ攻防深度筆.zip",
+  "sha256": "4c35ce4d3b7284dcf95fcf931b9687d5a5d62944d231dfefd122eb916444f3d3",
+  "version": "original"
+ },
+ "EW040": {
+  "title": "合成孔徑雷達電戰（SAR EW）：Sentinel-1 干擾條紋與多通道反欺騙",
+  "stamp": "2026-12-11--22",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-11--22_合成孔徑雷達電戰_SAREW.zip",
+  "sha256": "44c200964fe6c6c307a817dd2ed52322d2d798adbd48eed83599bc08c3512c40",
+  "version": "original"
+ },
+ "EW041": {
+  "title": "低頻反匿蹤雷達米氏共振與美軍 NGJ-LB 攻防深度圖解",
+  "stamp": "2026-12-12--00",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-12--00_低頻反匿蹤雷達_米氏共振與美軍NGJ-LB低頻空中電.zip",
+  "sha256": "dc1a6a2987de787986652202dddd0e28982e975b81c927bcb294d4f8ea9162fe",
+  "version": "original"
+ },
+ "EW042": {
+  "title": "星載與機載 SAR 電戰：2026 克里米亞干擾、二維同調增益與 ISRJ 欺騙",
+  "stamp": "2026-12-12--01",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-12--01_星載與機載合成孔徑雷達電戰_SARElectroni.zip",
+  "sha256": "d0fc8fab0336b2c4b2d890f3bf790794e9c6e60bb647674e2fc544808515ece5",
+  "version": "original"
+ },
+ "EW043": {
+  "title": "低頻電戰與反匿蹤雷達攻防：NGJ-LB 與米氏共振物理",
+  "stamp": "2026-12-12--02",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-12--02_低頻電戰與反匿蹤雷達攻防.zip",
+  "sha256": "0a730628c1c49daada0bef043fbdce42e77283e98d3264b2d283712cdf2cf045",
+  "version": "original"
+ },
+ "EW044": {
+  "title": "合成孔徑雷達（SAR）反情監偵電戰：二維壓縮增益、相參假場景欺騙與多通道 DOA 識破",
+  "stamp": "2026-12-12--03",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-12--03_合成孔徑雷達_SAR反情監偵電戰.zip",
+  "sha256": "a08a5bcdf267d6056df5844ce54c478659055b05330c72de15e345b8afaafebf",
+  "version": "original"
+ },
+ "EW045": {
+  "title": "AESA 數位波束賦形、MVDR 自適應挖零與自由度飽和",
+  "stamp": "2026-12-12--05",
+  "zip": "ew_briefs_part4of6_9topics/2026-12-12--05_AESA數位波束賦形_DBF、MVDR自適應挖零與自.zip",
+  "sha256": "c84f45699fcd382091128e1c84db38fa150852593854e5a36482c4e74b5024eb",
+  "version": "original"
+ },
+ "EW046": {
+  "title": "反匿蹤米波雷達與低頻電戰攻防：米氏共振、吸波極限與 NGJ-LB 孔徑悖論",
+  "stamp": "2026-12-12--05",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--05_反匿蹤米波雷達與低頻電戰攻防.zip",
+  "sha256": "1f23af8151610a247e2f1d968966d7e77a0930e7536a5627548bb7640f6bf314",
+  "version": "original"
+ },
+ "EW047": {
+  "title": "分散式同調電子攻擊與皮秒鎖相原理",
+  "stamp": "2026-12-12--06",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--06_分散式同調電子攻擊與皮秒鎖相原理_Distribut.zip",
+  "sha256": "de846a543dc568a0bbe5dcbab76d901d105e3f733d2853a050a9f39b1ef6572a",
+  "version": "original"
+ },
+ "EW048": {
+  "title": "同頻同時收發（STAR / IBFD）與三域自干擾對消（SIC）",
+  "stamp": "2026-12-12--07",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--07_同頻同時收發_STARIBFD與三域自干擾對消_SI.zip",
+  "sha256": "992a68a0e225efc180188642554d8b8b66040af9a1a7c1950eacad12a81fd791",
+  "version": "original"
+ },
+ "EW049": {
+  "title": "分散式協同電戰與蜂群相干波束合成",
+  "stamp": "2026-12-12--08",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--08_分散式協同電戰與蜂群相干波束合成_Distribut.zip",
+  "sha256": "872e22f7439b2bd9dc2be7b85c9059e5d11886d72ec73c93abd72e7be101cc9d",
+  "version": "original"
+ },
+ "EW050": {
+  "title": "反合成孔徑雷達電戰（Counter-ISR SAR Jamming）",
+  "stamp": "2026-12-12--09",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--09_反合成孔徑雷達電戰_Counter-ISRSARJa.zip",
+  "sha256": "d7f029edd5a33ebbdbe202ee751ec42c5d1a253044f352300792f7397f6b3479",
+  "version": "original"
+ },
+ "EW051": {
+  "title": "合成孔徑雷達電戰：二維相干增益、ISRJ 欺騙與波形捷變反制",
+  "stamp": "2026-12-12--10",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--10_合成孔徑雷達電戰.zip",
+  "sha256": "8df5a7903ded2cfc59a4861bfc30bb6a5ec85a01f4e712c97488f7ab0f473e1b",
+  "version": "original"
+ },
+ "EW052": {
+  "title": "合成孔徑雷達電戰攻防：60 dB 二維增益、相干欺騙與多通道 DOA 反制",
+  "stamp": "2026-12-12--12",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--12_合成孔徑雷達電戰攻防_SAREW.zip",
+  "sha256": "81100c70d20b0bcf6d630aa81e8c0bf46f49e88ed14340d6115ac52c36fb7914",
+  "version": "original"
+ },
+ "EW053": {
+  "title": "米波反隱身雷達與 NGJ-LB 低頻電戰攻防",
+  "stamp": "2026-12-12--12",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--12_米波反隱身雷達vs.NGJ-LB.zip",
+  "sha256": "9800ad25bb5f3a0f0da7d5cf8ef841847b411c788f98a275ef97af47e93d902e",
+  "version": "original"
+ },
+ "EW054": {
+  "title": "戰術邊緣單兵電戰與 CEMA 協議接管",
+  "stamp": "2026-12-12--13",
+  "zip": "ew_briefs_part5of6_9topics/2026-12-12--13_戰術邊緣單兵電戰與CEMA協議接管_Tactical.zip",
+  "sha256": "7a102bd31298255a4fcd077c4255b3832914386c7abaf6fbc516c07a5fb9f2de",
+  "version": "original"
+ },
+ "EW055": {
+  "title": "射頻網路接管（RF-Cyber）與步兵背負式電戰（Manpack EW）",
+  "stamp": "2026-12-12--14",
+  "zip": "ew_briefs_part6of6_4topics/2026-12-12--14_射頻網路接管_RF-Cyber與步兵背負式電戰_Ma.zip",
+  "sha256": "555085ffbe6a25d4e656e1b7bd8a50592490457c5199518b390cad485fdbd2de",
+  "version": "original"
+ },
+ "EW056": {
+  "title": "星載合成孔徑雷達干擾與反偵察（SAR Jamming & Counter-ISR）",
+  "stamp": "2026-12-12--15",
+  "zip": "ew_briefs_part6of6_4topics/2026-12-12--15_星載合成孔徑雷達干擾與反偵察_SpaceborneS.zip",
+  "sha256": "9bf2e27f35aa8b5acda037fe996fd06ec35079fa6b622e217a7b885e0f7ab40a",
+  "version": "original"
+ },
+ "EW057": {
+  "title": "AI「Anubis」與任務資料檔（MDF）即時重編程深度圖解",
+  "stamp": "2026-12-12--16",
+  "zip": "ew_briefs_part6of6_4topics/2026-12-12--16_AI「Anubis」與任務資料檔_MDF即時重編程.zip",
+  "sha256": "dd90f152bab4f4da4a022f8da6ef0bdd19465f0e7c1e95073566bcb6d1cbe3bd",
+  "version": "original"
+ },
+ "EW058": {
+  "title": "垃圾頻譜、電磁自傷與地面干擾外溢低軌衛星",
+  "stamp": "2026-12-12--17",
+  "zip": "ew_briefs_part6of6_4topics/2026-12-12--17_「垃圾頻譜」與電磁自傷.zip",
+  "sha256": "97dd277a00bb0f5ec4b192140a4a78d5fc680697a3dc63b994c90649206803a0",
+  "version": "original"
+ }
+}
