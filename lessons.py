@@ -18,7 +18,8 @@ for row,line in zip(rows[54:],quiz,strict=True):
  answer=(n*7%11)%2
  if answer:a,b=b,a
  page=template
- for k,v in [('title',title),('id',id),('desc',desc),('lab',lab),('tip',tip),('label',label),('mode',mode),('answer',answer),('why',why),('q',q),('a',a),('b',b)]:page=page.replace('@'+k,html.escape(str(v)))
- assert '@' not in page and len(desc.split('。'))<=3
+ for k,v in [('title',title),('id',id),('desc',desc),('label',label),('lab',lab),('tip',tip),('mode',mode),('answer',answer),('why',why),('q',q),('a',a),('b',b)]:page=page.replace('@'+k,html.escape(str(v)))
+ assert '>'+label+'</label>' in page and '@' not in page and len(desc.split('。'))<=3
  (D/(id+'.html')).write_text(page,'utf8')
 print('58 HTML pages')
+
