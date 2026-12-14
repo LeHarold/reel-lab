@@ -96,10 +96,11 @@ $('reset').onclick=()=>{
 $('lucky').onclick=()=>{const pool=catalog.filter(x=>x[0].startsWith(series)&&(series==='EW'||!x[3])&&location.hash!=='#'+x[0]);location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
 const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
 function script(name){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}
+const linkHook=`<script>document.addEventListener("click",e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute("href");if(h.startsWith("#")){e.preventDefault();document.getElementById(h.slice(1))?.scrollIntoView();return}if(/^https?:\\/\\//i.test(h)){a.target="_blank";a.rel="noopener noreferrer"}})</script>`
 function lesson(s,raw){
  const f=$('frame')
  if(!f||!document.currentScript.src.endsWith(f.dataset.id+'.js'))return
- f.srcdoc=(raw?s:decode(s)).replace(/<\/head>/i,`<script>document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView()}})</script></head>`).replace(/<!--(chart|lucide|tailwind)-->/g,(_,k)=>'<script>'+decode(libs[k]).replace(/<\/script/gi,'<\\/script')+'</script>')
+ f.srcdoc=(raw?s:decode(s)).replace(/<\/head>/i,linkHook+'</head>').replace(/<!--(chart|lucide|tailwind)-->/g,(_,k)=>'<script>'+decode(libs[k]).replace(/<\/script/gi,'<\\/script')+'</script>')
 }
 async function route(){
  const [key,mode]=location.hash.slice(1).toUpperCase().split('/'),r=catalog.find(a=>a[0]===key),v=$('view')
@@ -132,7 +133,7 @@ async function route(){
  if(!s&&mode==='READ'){
  document.body.className='reading'
  const barNav=`<div class="bar-nav">${prev?`<a class="btn bar-step" href="#${prev[0]}/read" title="${prev[0]} ${prev[1]}" aria-label="上一集 ${prev[0]}">‹</a>`:''}${nxt?`<a class="btn bar-step" href="#${nxt[0]}/read" title="${nxt[0]} ${nxt[1]}" aria-label="下一集 ${nxt[0]}">›</a>`:''}<a class="btn" href="#${series}">${name}</a></div>`
- v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b>${barNav}</div><iframe id="frame" data-id="${id}" sandbox="allow-scripts" referrerpolicy="no-referrer" title="${t}"></iframe>`
+ v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b>${barNav}</div><iframe id="frame" data-id="${id}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="${t}"></iframe>`
  if(remix(r)){ $('frame').src=id+'.html';return }
  if(live){
   const frame=$('frame')
@@ -140,7 +141,7 @@ async function route(){
    const res=await fetch(api+'/html')
    if(!res.ok)throw Error()
    const html=await res.text()
-   frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width,initial-scale=1">'+html
+   frame.srcdoc='<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\'; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri \'none\'; form-action \'none\'"><meta name="viewport" content="width=device-width,initial-scale=1">'+linkHook+html
   }catch{frame.srcdoc='<p>圖解載入失敗，請重新整理。</p>'}
   return
  }

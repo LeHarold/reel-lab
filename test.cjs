@@ -38,6 +38,8 @@ for(let [id,t,c,s,stamp] of ctx.rows){
   for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1])
   ctx.location.hash='#'+id+'/read';ctx.route()
   assert(elements.view.innerHTML.includes('data-id="'+id+'"'))
+  assert(elements.view.innerHTML.includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"'))
+  assert(!elements.view.innerHTML.includes('allow-same-origin')&&!elements.view.innerHTML.includes('allow-top-navigation'))
   assert(!elements.frame?.src)
   continue
  }
