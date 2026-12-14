@@ -1,9 +1,21 @@
 const fs=require('fs'),assert=require('assert'),vm=require('vm')
 const read=n=>fs.readFileSync('dist/client/'+n,'utf8'), elements={}
-const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',replaceChildren(){this.innerHTML=''}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
+const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(ctx)
 vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';this.rows=catalog;this.ytMap=ytMap;'+read('app.js'),ctx)
 assert.equal(new Set(ctx.rows.map(x=>x[0])).size,112)
+
+const mf=JSON.parse(read('manifest.webmanifest'))
+assert.equal(mf.start_url,'./');assert.equal(mf.scope,'./')
+assert(mf.icons.some(i=>i.sizes==='192x192')&&mf.icons.some(i=>i.sizes==='512x512'))
+for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
+ const b=fs.readFileSync('dist/client/'+icon)
+ assert.equal(b.subarray(0,8).toString('hex'),'89504e470d0a1a0a')
+}
+const swSrc=read('sw.js')
+new vm.Script(swSrc)
+assert(swSrc.includes('.mp4')&&swSrc.includes('range'))
+
 for(let [id,t,c,s,stamp] of ctx.rows){
  assert(stamp)
  const ew=id.startsWith('EW')
@@ -53,9 +65,11 @@ for(const [hash,n] of [['#K',54],['#EW',58],['#home',54]]){
 elements.q.value='波浪';ctx.filter();assert(elements.cards.innerHTML.includes('K023'))
 ctx.location.hash='#EW';ctx.route()
 assert(elements.cards.innerHTML.includes('class="card ew"'))
+assert(elements.cards.innerHTML.includes('meta-top'))
 assert(elements.cards.innerHTML.includes('ep-id">EW001</span>'))
 assert(elements.cards.innerHTML.includes('2026-12-09 22時'))
 assert(!elements.cards.innerHTML.includes('<b>EW001</b>'))
+assert(!elements.cards.innerHTML.includes('<i>▶'))
 elements.sort.value='date-desc';ctx.filter()
 assert(elements.cards.innerHTML.indexOf('EW058')<elements.cards.innerHTML.indexOf('EW001'))
 elements.sort.value='date-asc';ctx.filter()
@@ -68,4 +82,21 @@ elements.layout.onclick();assert.equal(elements.cards.className,'grid list')
 elements.layout.onclick();assert.equal(elements.cards.className,'grid')
 elements.q.value='DRFM';ctx.filter();assert(elements.cards.innerHTML.includes('EW001'))
 elements.q.value='垃圾頻譜';ctx.filter();assert(elements.cards.innerHTML.includes('EW058'))
+
+// Prev/next navigation on detail & /read
+ctx.location.hash='#EW002';ctx.route()
+assert(elements.view.innerHTML.includes('href="#EW001"')&&elements.view.innerHTML.includes('href="#EW003"'))
+ctx.location.hash='#EW002/read';ctx.route()
+assert(elements.view.innerHTML.includes('href="#EW001/read"')&&elements.view.innerHTML.includes('href="#EW003/read"'))
+
+// Watched & Favorite filters
+ctx.location.hash='#EW';ctx.route()
+elements.q.value='';elements.progress.value='seen';ctx.filter()
+assert(elements.cards.innerHTML.includes('EW001'))
+elements.progress.value='unseen';ctx.filter()
+assert(!elements.cards.innerHTML.includes('href="#EW001"'))
+ctx.toggleFav('EW001')
+elements.progress.value='fav';ctx.filter()
+assert.equal(elements.count.textContent,'1 集')
+assert(elements.cards.innerHTML.includes('EW001'))
 console.log('112 routes OK')

@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "知識放映室",
+  "short_name": "知識放映室",
+  "description": "K 綜合科普 · EW 電磁與科技互動圖解與短片放映室",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fafaf6",
+  "theme_color": "#08685c",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
