@@ -56,6 +56,9 @@ async function route(){
  const api='/api/v1/episodes/'+id
  const poster=live?(live.poster?api+'/poster':''):id+'.jpg'
  const movie=live?api+'/video':id+'.mp4'
+ const ytId=!live&&typeof ytMap!=='undefined'&&ytMap[id]
+ const player=ytId?`<iframe class="yt-frame" src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0&playsinline=1" title="${t}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<video controls playsinline preload="metadata" poster="${poster}" src="${movie}"></video>`
+ const ytLink=ytId?`<a class="btn" href="https://youtube.com/shorts/${ytId}" target="_blank" rel="noopener">在 YouTube 觀看</a>`:''
  const share='<button id="share">複製單集連結</button><input hidden readonly id="url" aria-label="單集網址">'
  if(!s&&mode==='READ'){
  document.body.className='reading'
@@ -75,7 +78,7 @@ async function route(){
  return
  }
  const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">${live?"上架時間":"原始時段"}　${date.replace('--',' ')} 時</div>`
- v.innerHTML=`<div class="actions"><a href="#${series}">☷　回到${name}</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail"><video controls playsinline preload="metadata" poster="${poster}" src="${movie}"></video><div>${intro}${remix(r)?'<p style="margin-top:16px">'+desc+'</p><p class="notice">影片與互動圖解均為重新製作的科普版，採用合成旁白。</p>':''}<div class="actions"><a class="btn primary" href="#${id}/read">開啟互動圖解</a>${share}</div></div></div>`)
+ v.innerHTML=`<div class="actions"><a href="#${series}">☷　回到${name}</a></div>`+(s?`<article>${intro}<div class="actions">${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`:`<div class="detail">${player}<div>${intro}${remix(r)?'<p style="margin-top:16px">'+desc+'</p><p class="notice">影片與互動圖解均為重新製作的科普版，採用合成旁白。</p>':''}<div class="actions"><a class="btn primary" href="#${id}/read">開啟互動圖解</a>${ytLink}${share}</div></div></div>`)
  $('share').onclick=async e=>{const b=e.target;try{await navigator.clipboard.writeText(location.href);b.textContent='已複製連結'}catch{const u=$('url');u.hidden=false;u.value=location.href;u.select();b.textContent='請複製下方網址'}}
 }
 history.scrollRestoration='manual';onhashchange=route;$('ewHero').insertAdjacentHTML('beforeend',art('EW058'));route()

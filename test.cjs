@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert'),vm=require('vm')
 const read=n=>fs.readFileSync('dist/client/'+n,'utf8'), elements={}
 const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',replaceChildren(){this.innerHTML=''}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(ctx)
-vm.runInContext(read('catalog.js')+';this.rows=catalog;'+read('app.js'),ctx)
+vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';this.rows=catalog;this.ytMap=ytMap;'+read('app.js'),ctx)
 assert.equal(new Set(ctx.rows.map(x=>x[0])).size,112)
 for(let [id,t,c,s,stamp] of ctx.rows){
  assert(stamp)
@@ -12,10 +12,12 @@ for(let [id,t,c,s,stamp] of ctx.rows){
  elements.q.value=id;ctx.filter();assert.equal(elements.count.textContent,'1 集')
  ctx.location.hash='#'+id;ctx.route();assert(elements.view.innerHTML.includes(t))
  if(ew){
-  assert(elements.view.innerHTML.includes(id+'.mp4'))
+  const ytId=ctx.ytMap[id]
+  if(ytId)assert(elements.view.innerHTML.includes('youtube-nocookie.com/embed/'+ytId))
+  else assert(elements.view.innerHTML.includes(id+'.mp4'))
   assert(elements.view.innerHTML.includes('#'+id+'/read'))
   assert(!elements.view.innerHTML.includes('科普改編版'))
-  for(const ext of ['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
+  for(const ext of ytId?['jpg','js']:['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
   assert(!fs.existsSync('dist/client/'+id+'.html'))
   let page=''; new vm.Script(read(id+'.js')).runInNewContext({lesson:(s,raw)=>{page=raw?s:Buffer.from(s,'base64').toString('utf8')}})
   assert(page.replace(/&amp;/g,'&').includes(t)&&page.includes('Content-Security-Policy'))
@@ -28,9 +30,11 @@ for(let [id,t,c,s,stamp] of ctx.rows){
   continue
  }
  assert(!s)
- assert(elements.view.innerHTML.includes(id+'.mp4'))
+ const ytId=ctx.ytMap[id]
+ if(ytId)assert(elements.view.innerHTML.includes('youtube-nocookie.com/embed/'+ytId))
+ else assert(elements.view.innerHTML.includes(id+'.mp4'))
  assert(elements.view.innerHTML.includes('#'+id+'/read'))
- for(let ext of ['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
+ for(let ext of ytId?['jpg','js']:['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
  const jsSrc=read(id+'.js')
  let html=''; new vm.Script(jsSrc).runInNewContext({lesson:(v,raw)=>{html=raw?v:Buffer.from(v,'base64').toString('utf8')}})
  assert(html.includes('Content-Security-Policy'))
