@@ -32,7 +32,7 @@
     "color": "#8c3b2b",
     "bg": "#f8ebe7",
     "portrait": true,
-    "has_categories": false,
+    "has_categories": true,
     "drive_folder_id": "15ethp4ixrT417are4bv5VXAYXdDDNJGW"
   },
   {
@@ -44,7 +44,7 @@
     "color": "#4b427d",
     "bg": "#eceaf8",
     "portrait": true,
-    "has_categories": false,
+    "has_categories": true,
     "drive_folder_id": "1P5cejiKbafaDDXIj2_ZvCnvn-8-u8BKV"
   },
   {
@@ -68,7 +68,7 @@
     "color": "#8a5a18",
     "bg": "#f8f0e1",
     "portrait": true,
-    "has_categories": false,
+    "has_categories": true,
     "drive_folder_id": "1UAFc-39dV4WGeZjD7ONikiKt2o8mrF89"
   }
 ]

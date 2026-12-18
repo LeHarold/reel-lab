@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert'),vm=require('vm')
 const read=n=>fs.readFileSync('dist/client/'+n,'utf8'), elements={}
 const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(ctx)
-vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('app.js'),ctx)
+vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('features.js')+';'+read('app.js'),ctx)
 
 const kCount=ctx.rows.filter(x=>x[0].startsWith('K')).length
 const ewCount=ctx.rows.filter(x=>x[0].startsWith('EW')).length
@@ -26,7 +26,7 @@ for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
 }
 const swSrc=read('sw.js')
 new vm.Script(swSrc)
-assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js'))
+assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js')&&swSrc.includes('features.js'))
 
 for(let [id,t,c,s,stamp,mode] of ctx.rows){
  assert(stamp)
@@ -55,7 +55,7 @@ for(let [id,t,c,s,stamp,mode] of ctx.rows){
   if(jsSrc.endsWith(',1)')){
    assert(!/<script\b[^>]*\bsrc\s*=/i.test(page))
    assert(!/fonts\.g(?:oogleapis|static)\.com/i.test(page))
-   for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.warn('inline script warn:',id,e.message)}}
+   for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){if(id==='HDA005')new vm.Script(m[1]);try{new vm.Script(m[1])}catch(e){console.warn('inline script warn:',id,e.message)}}
   }else{
    for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
   }
@@ -107,6 +107,9 @@ assert(elements.view.innerHTML.includes('href="#EW001/read"')&&elements.view.inn
 
 ctx.location.hash='#EW';ctx.route()
 elements.q.value='';elements.progress.value='seen';ctx.filter()
+assert(!elements.cards.innerHTML.includes('href="#EW001"'))
+ctx.toggleSeen('EW001',true)
+elements.progress.value='seen';ctx.filter()
 assert(elements.cards.innerHTML.includes('EW001'))
 elements.progress.value='unseen';ctx.filter()
 assert(!elements.cards.innerHTML.includes('href="#EW001"'))
@@ -115,11 +118,29 @@ elements.progress.value='fav';ctx.filter()
 assert.equal(elements.count.textContent,'1 集')
 assert(elements.cards.innerHTML.includes('EW001'))
 
+// Deduplication, categories, cross-series search, dashboard & backup checks
+assert.equal(ctx.rows.length,248)
+for(const [pfx,exp] of [['K',83],['EW',89],['CN',31],['GEW',31],['HDA',14]])assert.equal(ctx.rows.filter(r=>r[0].startsWith(pfx)).length,exp)
+const drvTitles=ctx.rows.filter(r=>/^(HDA|CN|GEW)/.test(r[0])||(r[0].startsWith('K')&&+r[0].slice(1)>=55)).map(r=>r[1])
+assert.equal(new Set(drvTitles).size,drvTitles.length)
+assert(ctx.getSeriesCategories('HDA',ctx.rows).includes('行・交通')&&ctx.getSeriesCategories('HDA',ctx.rows).includes('住・宿舍'))
+assert(ctx.getSeriesCategories('CN',ctx.rows).length>2&&ctx.getSeriesCategories('GEW',ctx.rows).length>2)
+
+ctx.location.hash='#K';ctx.route()
+elements.progress.value='all'
+elements.scopeBtn.onclick();elements.q.value='Darmstadt';ctx.filter()
+assert(elements.cards.innerHTML.includes('HDA001'))
+elements.scopeBtn.onclick();elements.q.value=''
+
+assert(elements.dash.innerHTML.includes('總進度'))
+const bRes=vm.runInContext("backupCtrl.importBackup(JSON.stringify({seen:['CN001'],favs:['HDA001']}))",ctx)
+assert(bRes.seen>=1&&vm.runInContext("seenSet.has('CN001')&&favSet.has('HDA001')",ctx))
+
 // Simulated multi-series + video-only (CN001) & page-only (HDA001) checks
 const simEl={},simCtx={document:{getElementById:id=>simEl[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(simCtx)
 const simCatalog=[['K001','測試K','自然科學','','2026-12-09--22'],['EW001','測試EW','電磁與科技','','2026-12-09--22'],['CN001','測試純影片','中國載具科普','','2026-12-18--10','video'],['HDA001','測試純圖解','德國遊學指南','','2026-12-18--11','page']]
-vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';'+read('yt-map.js')+';'+read('series.js')+';'+read('app.js'),simCtx)
+vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';'+read('yt-map.js')+';'+read('series.js')+';'+read('features.js')+';'+read('app.js'),simCtx)
 assert(simEl.seriesNav.innerHTML.includes('href="#CN"')&&simEl.seriesNav.innerHTML.includes('href="#HDA"'))
 simCtx.location.hash='#CN';simCtx.route()
 assert(!simEl.dynHero.hidden&&simEl.dynHero.innerHTML.includes('CN001')&&simEl.cards.innerHTML.includes('▶ 純影片'))

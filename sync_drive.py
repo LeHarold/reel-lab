@@ -225,18 +225,47 @@ def parse_title(series: str, stem: str, raw_html: str) -> str:
         if m:
             raw_t = html.unescape(m.group(1))
             clean = re.sub(r"^(?:[A-Z]+\d+\s*[｜|—–-]\s*)", "", re.sub(r"\s+", " ", raw_t).strip(), flags=re.I)
+            clean = re.sub(r"\s*(?:[—–-]\s*(?:中國載具每小時科普|全球電戰載具每小時科普)|[|｜]\s*(?:全球電戰載具每小時科普|Codex\s*互動圖解筆記)|互動式科普學習頁)\s*$", "", clean).strip()
             if clean:
                 return clean
     cleaned = re.sub(r"^(?:\d{8}_\d{2}_|\d{4}-\d{2}-\d{2}--\d{2}[_-]?)", "", stem)
     return re.sub(r"_+", " ", cleaned).strip() or stem
 
 
-def infer_k_category(title: str, raw_html: str) -> str:
+K_CAT_RULES = (
+    ("心理與學習", ("心理", "記憶", "認知", "偏差", "學習")),
+    ("經濟與決策", ("賽局", "市場", "拍賣", "經濟", "成本", "折現", "傑文斯", "路徑依賴", "鎖定", "帕雷托", "權衡", "阿羅", "投票", "訂單簿", "滑價", "謝林", "隔離")),
+    ("工程與資訊", ("演算法", "網路", "濾波", "取樣", "採樣", "混疊", "共識", "資訊熵", "PID", "漢明", "錯誤更正", "密鑰", "密碼學", "拜占庭", "布魯克斯", "康威", "阻抗", "過擬合", "偏誤—變異數")),
+    ("數學與統計", ("機率", "統計", "馬可夫", "貝氏", "不等式", "混沌", "蝴蝶效應", "倉本", "自發同步", "林迪", "失效率", "本福特", "檢驗悖論")),
+)
+
+
+def infer_category(code: str, title: str, raw_html: str, default_name: str) -> str:
     text = f"{title} {raw_html[:1500]}"
-    for cat, words in (("心理與學習", ("心理", "記憶", "認知", "偏差", "學習")), ("經濟與決策", ("賽局", "市場", "拍賣", "經濟", "成本", "折現")), ("工程與資訊", ("演算法", "網路", "濾波", "取樣", "共識", "資訊熵", "PID")), ("數學與統計", ("機率", "統計", "馬可夫", "貝氏", "不等式"))):
-        if any(w in text for w in words):
-            return cat
-    return "自然科學"
+    if code == "K":
+        for cat, words in K_CAT_RULES:
+            if any(w in title for w in words):
+                return cat
+        for cat, words in K_CAT_RULES:
+            if any(w in text for w in words):
+                return cat
+        return "自然科學"
+    if code == "HDA":
+        for key, cat in (("行・", "行・交通"), ("住・", "住・宿舍"), ("食・", "食・飲食"), ("衣・", "衣・穿搭")):
+            if key in title:
+                return cat
+        return "留學生活"
+    if code == "CN":
+        for pat, cat in (("潛艦|驅逐艦|航母|航空母艦|兩棲攻擊艦", "海軍艦艇"), ("坦克|戰車|加榴砲|裝甲", "陸戰裝甲"), ("飛彈|巡弋", "飛彈打擊"), ("無人機|無人作戰|無人偵察", "無人機"), ("火箭|衛星|北斗|動車|客機|水陸兩棲", "航太與民用")):
+            if re.search(pat, title):
+                return cat
+        return "戰機與航空"
+    if code == "GEW":
+        for pat, cat in (("驅逐艦|偵察船|偵察艦|海軍", "艦載電戰"), ("無人|誘餌|MALD|Harop", "無人機與誘餌"), ("陸基|陸軍|太空|反衛星|被動式電子偵察", "陸基與太空"), ("大型|預警|RC-135|RC-2|EC-130|運-9|Il-22|G550|GlobalEye|E-2D|EC-1", "大型電偵預警")):
+            if re.search(pat, title, re.I):
+                return cat
+        return "戰術電戰機"
+    return default_name
 
 
 def write_series_js(cfg_list: list[dict]) -> None:
@@ -268,8 +297,14 @@ def main() -> int:
     approved = json.loads(approved_path.read_text("utf-8"))
     rows = json.loads((DIST_DIR / "catalog.js").read_text("utf-8").split("=", 1)[1])
 
-    known_ids = {v.get("file_id") for v in imported.values()}
-    known_hashes = {v.get("sha256") for v in imported.values()} | {v.get("sha256") for v in ew_sources.values() if v.get("sha256")} | {v[1] for v in approved.values() if v[1]}
+    skipped = imported.get("_skipped", [])
+    imp_entries = [v for k, v in imported.items() if k != "_skipped" and isinstance(v, dict)]
+    known_ids = {v.get("file_id") for v in imp_entries + skipped if v.get("file_id")}
+    known_hashes = (
+        {v.get("sha256") for v in imp_entries + skipped if v.get("sha256")}
+        | {v.get("sha256") for v in ew_sources.values() if v.get("sha256")}
+        | {v[1] for v in approved.values() if v[1]}
+    )
     next_num: dict[str, int] = {}
     for r in rows:
         m = re.match(r"^([A-Z]+)(\d+)$", r[0])
@@ -292,7 +327,7 @@ def main() -> int:
             stem = Path(cand["name"]).stem
             stamp = parse_stamp(stem, cand["created"])
             title = parse_title(code, stem, raw_html)
-            cat = infer_k_category(title, raw_html) if code == "K" else s_cfg["name"]
+            cat = infer_category(code, title, raw_html, s_cfg["name"])
 
             if args.dry_run:
                 print(f"[DRY-RUN] {ep_id} ({mode}) <- {cand['rel']} | {stamp} | {title}")
@@ -300,7 +335,7 @@ def main() -> int:
                 if mp4_b:
                     remux_mp4_and_poster(mp4_b, DIST_DIR / f"{ep_id}.mp4", DIST_DIR / f"{ep_id}.jpg", ff_path, overwrite_poster=True)
                 if html_b:
-                    write_lesson_js(raw_html, DIST_DIR / f"{ep_id}.js", optimize_img=True, max_w=1600, ff_path=ff_path)
+                    write_lesson_js(raw_html, DIST_DIR / f"{ep_id}.js", optimize_img=True, max_w=1100, ff_path=ff_path)
                 row = [ep_id, title, cat, "", stamp] + ([mode] if mode in ("video", "page") else [])
                 if code == "K":
                     insert_at = next((i for i, r in enumerate(rows) if not r[0].startswith("K")), len(rows))

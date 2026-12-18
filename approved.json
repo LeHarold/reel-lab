@@ -216,19 +216,19 @@
   "59d672536dbbb004b45b3d21a433029f248e90eaaf4f33520f03a58549fc1ac1"
  ],
  "K055": [
-  "奈奎斯特-香農採樣定理與混疊效應｜Codex 互動圖解筆記",
+  "奈奎斯特-香農採樣定理與混疊效應",
   "bdcfe6c47ed15151edecc106c7b8796f10fd8b36eca716329094a89e60eb8503"
  ],
  "K056": [
-  "傑文斯悖論與反彈效應｜Codex 互動圖解筆記",
+  "傑文斯悖論與反彈效應",
   "421234be9f0d5ed611fa78795f2455fe99a18c4980218b7d09f906611660153a"
  ],
  "K057": [
-  "馬可夫鏈、無記憶性與穩態分佈｜Codex 互動圖解筆記",
+  "馬可夫鏈、無記憶性與穩態分佈",
   "cc77332e8f17e2a925e0e638ec8b00e553727216be65c62a8c3fcea072edbc67"
  ],
  "K058": [
-  "混沌理論、蝴蝶效應與李雅普諾夫時間｜Codex 互動圖解筆記",
+  "混沌理論、蝴蝶效應與李雅普諾夫時間",
   "bd4f11651fc38a5a5a4df5b23a0349db43a84ce0267b9288b417ec0d67529609"
  ],
  "K059": [
@@ -328,10 +328,6 @@
   "e20622c7213b483c37ee14e044aff508d6a921852628d5851c2db1e721985f37"
  ],
  "K083": [
-  "阿羅不可能定理與投票悖論 — Arrow's Impossibility Theorem & Voting Paradoxes",
-  "27d494a81a47cff171f1d43b0d6322fedb107a9ea9c51abc2dfab30d5e0ec191"
- ],
- "K084": [
   "檢驗悖論與公車等待之謎 — The Inspection Paradox & Length-Biased Sampling",
   "97cc26f85d3ba84905266e82a1f539163c0a1a3f55083e30ca7ead946cabc1dd"
  ]

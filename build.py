@@ -77,25 +77,25 @@ def extract_ew_title(raw_html):
 
 
 def optimize_jpeg_data_uris(text, max_w, ff_path):
-    pattern = re.compile(r'data:image/jpeg;base64,([A-Za-z0-9+/=]+)')
+    pattern = re.compile(r'data:image/(jpe?g|png);base64,([A-Za-z0-9+/=]+)', re.I)
 
     def shrink(match):
-        b64 = match.group(1)
+        fmt, b64 = match.group(1).lower(), match.group(2)
         raw = base64.b64decode(b64)
-        if len(raw) <= 300_000:
+        if len(raw) <= 80_000:
             return match.group(0)
-        res = subprocess.run(
-            [
-                ff_path, '-loglevel', 'error', '-f', 'mjpeg', '-i', 'pipe:0',
-                '-vf', f"scale='min({max_w},iw)':-2", '-q:v', '4',
-                '-f', 'image2pipe', '-vcodec', 'mjpeg', 'pipe:1',
-            ],
-            input=raw,
-            capture_output=True,
+        is_png = fmt == 'png'
+        args = (
+            [ff_path, '-loglevel', 'error', '-f', 'png_pipe', '-i', 'pipe:0', '-vf', f"scale='min({max_w},iw)':-2", '-compression_level', '9', '-f', 'image2pipe', '-vcodec', 'png', 'pipe:1']
+            if is_png
+            else [ff_path, '-loglevel', 'error', '-f', 'mjpeg', '-i', 'pipe:0', '-vf', f"scale='min({max_w},iw)':-2", '-q:v', '6', '-f', 'image2pipe', '-vcodec', 'mjpeg', 'pipe:1']
         )
+        res = subprocess.run(args, input=raw, capture_output=True)
         out = res.stdout
-        if res.returncode == 0 and out.startswith(b'\xff\xd8') and out.endswith(b'\xff\xd9') and len(out) < len(raw):
-            return 'data:image/jpeg;base64,' + base64.b64encode(out).decode('ascii')
+        valid = out.startswith(b'\x89PNG') if is_png else (out.startswith(b'\xff\xd8') and out.endswith(b'\xff\xd9'))
+        if res.returncode == 0 and valid and len(out) < len(raw):
+            mime = 'png' if is_png else 'jpeg'
+            return f'data:image/{mime};base64,' + base64.b64encode(out).decode('ascii')
         return match.group(0)
 
     return pattern.sub(shrink, text)

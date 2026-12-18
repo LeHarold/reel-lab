@@ -91,24 +91,10 @@
     "mode": "full"
   },
   "HDA014": {
-    "file_id": "1baNKVcYPgINZxM2GJ8DDy4u_5HIGe1sF+1vYYE9Rt2eTzuihZVyxepcTSfAkindaiR",
-    "sha256": "c3a0dfb657a12f4b56c1b0a48db1e934e6e43a25e12622e798ca4f906a7336a5",
-    "name": "20261218_15_EP14_darmstadt_shopping_loop5_tkmaxx_decathlon.html",
-    "stamp": "2026-12-18--15",
-    "mode": "full"
-  },
-  "HDA015": {
     "file_id": "1wKIRAGeaPTTfOohVeBApinclK5hM00A1+1y-4Byfj3yo_Uk299qgMPaYlhh-jPQ5Tv",
     "sha256": "f946a4d26479e06192524f2c4a06e142fba61bfae90177b249be29dadba004cf",
     "name": "20261218_16_EP14_darmstadt_shopping_luisenplatz_loop5_tkmaxx.html",
     "stamp": "2026-12-18--16",
-    "mode": "full"
-  },
-  "HDA016": {
-    "file_id": "1P4Cg1nRA-0dT8p5NRdSjUpEfD3K-1nFd+105dOgxtKYfZh8B8iVs8TPa5ZzV-MBOsL",
-    "sha256": "b829467deaac8ea397ccc29733a6d12a08b7bcb2a36498104f32046245ac8a20",
-    "name": "20261218_15_EP14_shopping_luisenplatz_loop5_tkmaxx.html",
-    "stamp": "2026-12-18--15",
     "mode": "full"
   },
   "CN001": {
@@ -959,17 +945,30 @@
     "mode": "full"
   },
   "K083": {
-    "file_id": "1f32GlhEcqW5vaztNeQpqJwSOwwZ_V68A+1_-uZ3hVVdPUMay5EhkHjEYk-NUdB8NB9",
-    "sha256": "27d494a81a47cff171f1d43b0d6322fedb107a9ea9c51abc2dfab30d5e0ec191",
-    "name": "20261218_16_EP70_arrows_impossibility_voting_paradoxes.html",
-    "stamp": "2026-12-18--16",
-    "mode": "full"
-  },
-  "K084": {
     "file_id": "16i1JQLAWo8kSgm6ZpGE_-DgL5w12uOeB+1fTBa_nuUj9Sao2Ss-_5D57xsm1MBiQF4",
     "sha256": "97cc26f85d3ba84905266e82a1f539163c0a1a3f55083e30ca7ead946cabc1dd",
     "name": "20261218_16_EP71_inspection_paradox_waiting_time.html",
     "stamp": "2026-12-18--16",
     "mode": "full"
-  }
+  },
+  "_skipped": [
+    {
+      "file_id": "1baNKVcYPgINZxM2GJ8DDy4u_5HIGe1sF+1vYYE9Rt2eTzuihZVyxepcTSfAkindaiR",
+      "sha256": "c3a0dfb657a12f4b56c1b0a48db1e934e6e43a25e12622e798ca4f906a7336a5",
+      "name": "20261218_15_EP14_darmstadt_shopping_loop5_tkmaxx_decathlon.html",
+      "reason": "duplicate"
+    },
+    {
+      "file_id": "1P4Cg1nRA-0dT8p5NRdSjUpEfD3K-1nFd+105dOgxtKYfZh8B8iVs8TPa5ZzV-MBOsL",
+      "sha256": "b829467deaac8ea397ccc29733a6d12a08b7bcb2a36498104f32046245ac8a20",
+      "name": "20261218_15_EP14_shopping_luisenplatz_loop5_tkmaxx.html",
+      "reason": "duplicate"
+    },
+    {
+      "file_id": "1f32GlhEcqW5vaztNeQpqJwSOwwZ_V68A+1_-uZ3hVVdPUMay5EhkHjEYk-NUdB8NB9",
+      "sha256": "27d494a81a47cff171f1d43b0d6322fedb107a9ea9c51abc2dfab30d5e0ec191",
+      "name": "20261218_16_EP70_arrows_impossibility_voting_paradoxes.html",
+      "reason": "duplicate"
+    }
+  ]
 }

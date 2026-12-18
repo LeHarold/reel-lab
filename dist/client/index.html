@@ -71,15 +71,43 @@ body.reading{padding-bottom:0}
 .bar .btn{min-height:40px;padding:6px 11px;font-size:.86rem;white-space:nowrap}
 .bar-step{min-width:40px;padding:6px 10px}
 .grid:empty{display:none}
-.series{display:flex;gap:6px;padding:5px;background:#e7ece7;border-radius:15px;margin:0 0 18px;overflow-x:auto}
+.series-wrap{position:relative;margin:0 0 18px}
+.series{display:flex;gap:6px;padding:5px;background:#e7ece7;border-radius:15px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.series::-webkit-scrollbar{display:none}
 .series a{flex:1 0 auto;text-align:center;padding:11px 14px;font-weight:750;border-radius:11px;min-height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
 .series a.active{background:var(--accent,#08685c);color:white}
 #ewHero{background:#e6eef9;color:#163253}
 #ewHero .btn{background:#324e7c;color:white;border-color:#324e7c}
 #ewHero .tag{color:#324e7c}
 #dynHero{background:var(--hero-bg,#e6eef9);color:#162d3d}
+#dynHero h1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #dynHero .btn{background:var(--accent,#324e7c);color:white;border-color:var(--accent,#324e7c)}
 #dynHero .tag{color:var(--accent,#324e7c)}
+.dash{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border:1px solid #dce4df;border-radius:14px;padding:11px 15px;margin:14px 0 0}
+.dash-main{flex:1;min-width:0}
+.dash-stat{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-size:.9rem}
+.dash-stat span{font-size:.82rem;color:#526869}
+.dash-bar{height:7px;background:#e8eeeb;border-radius:99px;overflow:hidden;margin-top:6px}
+.dash-bar i{display:block;height:100%;background:#08685c;border-radius:99px;transition:width .25s}
+.dash-acts{display:flex;gap:8px;flex:0 0 auto}
+.dash-acts button{min-height:38px;padding:6px 12px;font-size:.84rem}
+.dash-acts #nextUnseen{background:#08685c;color:#fff;border-color:#08685c}
+.yt-facade{position:relative;aspect-ratio:9/16;height:min(70vh,660px);margin:auto;background:#11222b;border-radius:18px;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.yt-facade img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88;transition:.2s}
+.yt-facade:hover img{opacity:.72;transform:scale(1.02)}
+.yt-play{position:absolute;padding:12px 20px;border-radius:99px;background:#08685ce6;color:#fff;font-weight:750;box-shadow:0 6px 20px #0006}
+.player-col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.speed-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}
+.speed-bar small{color:#526869;font-size:.78rem;margin-right:2px}
+.speed-bar button{min-height:32px;padding:4px 10px;font-size:.78rem;border-radius:8px}
+.frame-wrap{position:relative}
+.frame-loader{position:absolute;inset:0;display:grid;place-items:center;background:#fafaf6;color:#3d5457;font-weight:700;z-index:2}
+.kb-hint{font-size:.8rem;color:#5a6e70;margin-top:8px}
+.cross-hits{display:inline-flex;flex-wrap:wrap;gap:8px;margin:0 8px;align-items:center}
+.cross-hits button{min-height:36px;padding:5px 12px;font-size:.84rem}
+.modal-card textarea{width:100%;min-height:110px;font:12px/1.4 monospace;border:1px solid #d6dfdb;border-radius:10px;padding:8px;margin:8px 0}
+.modal-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.modal-msg{font-size:.86rem;color:#08685c;margin:8px 0 0;min-height:1.2em}
 .grid.list{grid-template-columns:1fr;gap:12px}
 .grid.list .card{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px;gap:12px}
 .grid.list .card-link{flex-direction:row;align-items:center;gap:14px;flex:1;min-width:0}
@@ -100,13 +128,19 @@ body.reading{padding-bottom:0}
  .logo svg{width:30px;flex-basis:30px}
  .head-actions{gap:6px}
  .head-actions button{font-size:.82rem;padding:7px 10px;min-height:40px}
- .series a{font-size:.9rem}
+ .series-wrap:after{content:"›";position:absolute;right:0;top:0;bottom:0;width:30px;display:grid;place-items:center;padding-left:8px;font-weight:900;color:#274440;background:linear-gradient(90deg,transparent,#e7ece7 55%);border-radius:0 15px 15px 0;pointer-events:none}
+ .series{padding-right:28px}
+ .series a{font-size:.86rem;padding:9px 11px}
  .hero{min-height:0}
- .copy{width:100%;padding:20px 17px}
- .hero h1{font-size:1.52rem;width:100%}
- .hero p{max-width:100%;font-size:.92rem;margin-bottom:14px}
+ .copy{width:100%;padding:16px}
+ .hero h1{font-size:1.42rem;width:100%;margin:8px 0}
+ .hero p{max-width:100%;font-size:.9rem;margin-bottom:12px}
  .hero .btn{padding:9px 14px;min-height:44px}
  .hero-art{display:none}
+ .dash{flex-direction:column;align-items:stretch;gap:10px;padding:10px 12px}
+ .dash-acts button{flex:1}
+ .yt-facade{height:min(62dvh,520px)}
+ .kb-hint{display:none}
  .line{flex-wrap:wrap;margin:20px 0 12px}
  .find{flex-basis:100%}
  .find input{flex:1 1 100%;min-width:0}
@@ -139,11 +173,12 @@ body.reading{padding-bottom:0}
 </style>
 <header><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="5" width="33" height="33" rx="10" fill="#09685c"/><path d="M14 13L27 21.5 14 30Z" fill="white"/><circle cx="33" cy="7" r="6" fill="#f38144" stroke="#fafaf6" stroke-width="2"/></svg>知識放映室</a><div class="head-actions"><button id="install" type="button" hidden>⬇ 安裝 App</button><button id="lucky" type="button">⚄ 隨機</button></div></header>
 <main><section id="home">
-<nav class="series" id="seriesNav" aria-label="系列"></nav><div class="hero" id="kHero"><div class="copy"><span class="tag">精選放映　K023</span><h1>巨浪從哪裡來？</h1><p>從一列海浪，看懂波浪色散與群速度。</p><a class="btn primary" href="#K023">▶　觀看短片</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="#08685c" stroke-width="2.2"><path d="M10 130 Q55 70 100 130 T190 130 T280 130 T315 100" opacity=".85"/><path d="M10 152 Q65 98 120 152 T230 152 T315 130" stroke="#ef8043" opacity=".8"/><path d="M10 105 Q70 50 130 105 T250 105 T315 80" opacity=".45"/><circle cx="240" cy="54" r="22" stroke="#ef8043" opacity=".6"/><circle cx="240" cy="54" r="6" fill="#08685c" stroke="none"/></svg></div></div>
+<div class="series-wrap"><nav class="series" id="seriesNav" aria-label="系列"></nav></div><div class="hero" id="kHero"><div class="copy"><span class="tag">精選放映　K023</span><h1>巨浪從哪裡來？</h1><p>從一列海浪，看懂波浪色散與群速度。</p><a class="btn primary" href="#K023">▶　觀看短片</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="#08685c" stroke-width="2.2"><path d="M10 130 Q55 70 100 130 T190 130 T280 130 T315 100" opacity=".85"/><path d="M10 152 Q65 98 120 152 T230 152 T315 130" stroke="#ef8043" opacity=".8"/><path d="M10 105 Q70 50 130 105 T250 105 T315 80" opacity=".45"/><circle cx="240" cy="54" r="22" stroke="#ef8043" opacity=".6"/><circle cx="240" cy="54" r="6" fill="#08685c" stroke="none"/></svg></div></div>
 <div class="hero" id="ewHero" hidden><div class="copy"><span class="tag">精選放映　EW058</span><h1>「垃圾頻譜」與電磁自傷</h1><p>從同址干擾與地面干擾外溢低軌衛星，看懂現代頻譜去衝突戰。</p><a href="#EW058" class="btn">▶　觀看短片</a></div><div class="hero-art" id="ewArt" aria-hidden="true"></div></div>
-<div class="hero" id="dynHero" hidden></div><div class="line"><h2><span id="label">綜合科普</span> <small id="count" aria-live="polite"></small></h2><div class="find"><input type="search" id="q" placeholder="搜尋主題、編號或關鍵字" aria-label="搜尋集數"><select id="kind" aria-label="內容版本" hidden><option>所有版本</option><option>完整版</option><option>節選版</option></select><select id="progress" aria-label="觀看狀態"><option value="all">全部狀態</option><option value="unseen">尚未觀看</option><option value="seen">已看過</option><option value="fav">已收藏</option></select><select id="sort" aria-label="排列方式"><option value="id-asc">編號由小到大</option><option value="id-desc">編號由大到小</option><option value="date-desc">最新日期優先</option><option value="date-asc">最舊日期優先</option></select><button type="button" id="layout" aria-label="切換版面" title="切換卡片或清單排列">☰ 清單</button></div></div>
-<nav id="cats" aria-label="分類"></nav><div id="cards" class="grid"></div><p id="empty" hidden>找不到符合的集數。 <button id="reset" type="button">清除篩選</button></p></section><section id="view" hidden></section></main>
+<div class="hero" id="dynHero" hidden></div><div id="dash" class="dash"></div><div class="line"><h2><span id="label">綜合科普</span> <small id="count" aria-live="polite"></small></h2><div class="find"><input type="search" id="q" placeholder="搜尋主題、編號或關鍵字" aria-label="搜尋集數"><button type="button" id="scopeBtn" aria-pressed="false" title="切換搜尋目前系列或全站">本系列</button><select id="kind" aria-label="內容版本" hidden><option>所有版本</option><option>完整版</option><option>節選版</option></select><select id="progress" aria-label="觀看狀態"><option value="all">全部狀態</option><option value="unseen">尚未觀看</option><option value="seen">已看過</option><option value="fav">已收藏</option></select><select id="sort" aria-label="排列方式"><option value="id-asc">編號由小到大</option><option value="id-desc">編號由大到小</option><option value="date-desc">最新日期優先</option><option value="date-asc">最舊日期優先</option></select><button type="button" id="layout" aria-label="切換版面" title="切換卡片或清單排列">☰ 清單</button></div></div>
+<nav id="cats" aria-label="分類"></nav><div id="cards" class="grid"></div><p id="empty" hidden>找不到符合的集數。<span id="crossHits" class="cross-hits"></span> <button id="reset" type="button">清除篩選</button></p></section><section id="view" hidden></section></main>
 <button id="toTop" type="button" class="to-top" hidden aria-label="回到頂部">↑</button>
 <div id="iosGuide" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="iosTitle"><h3 id="iosTitle">加到 iPhone / iPad 主畫面</h3><ol><li>在 Safari 下方或右上角點選「分享」圖示（方框向上箭頭）。</li><li>向下滑動選擇「加入主畫面」。</li><li>點選右上角「新增」即可像 App 一樣全螢幕開啟。</li></ol><button id="iosClose" type="button" class="btn primary" style="width:100%">我知道了</button></div></div>
+<div id="syncModal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="syncTitle"><h3 id="syncTitle">備份與匯入學習進度</h3><p style="margin:0 0 6px;font-size:.9rem;color:#526869">可複製或下載備份檔，在手機 PWA 與電腦之間同步已看紀錄、收藏與偏好設定。</p><textarea id="syncText" aria-label="進度備份 JSON"></textarea><div class="modal-acts"><button type="button" id="syncCopy">複製 JSON</button><button type="button" id="syncDownload">下載備份檔</button><label class="btn" style="margin:0">選取檔案匯入<input type="file" id="syncFile" accept=".json,application/json" hidden></label><button type="button" id="syncImport" class="primary">從文字框匯入</button><button type="button" id="syncClose">關閉</button></div><p id="syncMsg" class="modal-msg" aria-live="polite"></p></div></div>
 <footer>知識放映室　／　全站各系列同步收錄<br>全站各集皆含短片或互動圖解，支援離線 PWA 安裝與觀看進度紀錄。</footer>
-<script src="catalog.js"></script><script src="yt-map.js"></script><script src="series.js"></script><script src="app.js"></script></html>
+<script src="catalog.js"></script><script src="yt-map.js"></script><script src="series.js"></script><script src="features.js"></script><script src="app.js"></script></html>
