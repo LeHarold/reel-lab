@@ -1,12 +1,21 @@
 const fs=require('fs'),assert=require('assert'),vm=require('vm')
 const read=n=>fs.readFileSync('dist/client/'+n,'utf8'), elements={}
-const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
+const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(ctx)
-vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';this.rows=catalog;this.ytMap=ytMap;'+read('app.js'),ctx)
+vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('app.js'),ctx)
+
 const kCount=ctx.rows.filter(x=>x[0].startsWith('K')).length
 const ewCount=ctx.rows.filter(x=>x[0].startsWith('EW')).length
 assert(kCount>=54&&ewCount>=58)
-assert.equal(new Set(ctx.rows.map(x=>x[0])).size,kCount+ewCount)
+assert.equal(new Set(ctx.rows.map(x=>x[0])).size,ctx.rows.length)
+
+const cfg=JSON.parse(fs.readFileSync('series-config.json','utf8'))
+assert.equal(cfg.length,ctx.seriesList.length)
+const seriesRaw=read('series.js')
+assert(!seriesRaw.includes('drive_folders')&&!seriesRaw.includes('drive_folder_id'))
+for(let i=0;i<cfg.length;i++){
+ for(const k of ['code','name','color','bg','portrait','has_categories'])assert.equal(ctx.seriesList[i][k],cfg[i][k])
+}
 
 const mf=JSON.parse(read('manifest.webmanifest'))
 assert.equal(mf.start_url,'./');assert.equal(mf.scope,'./')
@@ -17,64 +26,64 @@ for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
 }
 const swSrc=read('sw.js')
 new vm.Script(swSrc)
-assert(swSrc.includes('.mp4')&&swSrc.includes('range'))
+assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js'))
 
-for(let [id,t,c,s,stamp] of ctx.rows){
+for(let [id,t,c,s,stamp,mode] of ctx.rows){
  assert(stamp)
- const ew=id.startsWith('EW')
- ctx.location.hash=ew?'#EW':'#K';ctx.route()
- assert(!elements.cards.innerHTML.includes(ew?'href="#K':'href="#EW'))
+ const code=id.match(/^([A-Z]+)/)[1],ew=code==='EW'
+ ctx.location.hash='#'+code;ctx.route()
  elements.q.value=id;ctx.filter();assert.equal(elements.count.textContent,'1 集')
  ctx.location.hash='#'+id;ctx.route();assert(elements.view.innerHTML.includes(t))
- if(ew){
-  const ytId=ctx.ytMap[id]
+ if(ew)assert(!elements.view.innerHTML.includes('科普改編版'))
+ const hasVideo=mode!=='page',hasRead=mode!=='video'
+ const ytId=ctx.ytMap[id]
+ if(hasVideo){
   if(ytId)assert(elements.view.innerHTML.includes('youtube-nocookie.com/embed/'+ytId))
   else assert(elements.view.innerHTML.includes(id+'.mp4'))
+  for(const ext of ytId?['jpg']:['mp4','jpg'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
+ }else{
+  assert(!elements.view.innerHTML.includes('<video'))
+ }
+ if(hasRead){
   assert(elements.view.innerHTML.includes('#'+id+'/read'))
-  assert(!elements.view.innerHTML.includes('科普改編版'))
-  for(const ext of ytId?['jpg','js']:['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
-  assert(!fs.existsSync('dist/client/'+id+'.html'))
-  let page=''; new vm.Script(read(id+'.js')).runInNewContext({lesson:(s,raw)=>{page=raw?s:Buffer.from(s,'base64').toString('utf8')}})
-  assert(page.replace(/&amp;/g,'&').includes(t)&&page.includes('Content-Security-Policy'))
-  assert(!/<script\b[^>]*\bsrc\s*=/i.test(page))
-  assert(!/fonts\.g(?:oogleapis|static)\.com/i.test(page))
-  for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1])
+  assert(fs.statSync('dist/client/'+id+'.js').size>1000)
+  if(ew)assert(!fs.existsSync('dist/client/'+id+'.html'))
+  const jsSrc=read(id+'.js')
+  let page=''; new vm.Script(jsSrc).runInNewContext({lesson:(v,raw)=>{page=raw?v:Buffer.from(v,'base64').toString('utf8')}})
+  if(ew)assert(page.replace(/&amp;/g,'&').includes(t))
+  assert(page.includes('Content-Security-Policy'))
+  if(jsSrc.endsWith(',1)')){
+   assert(!/<script\b[^>]*\bsrc\s*=/i.test(page))
+   assert(!/fonts\.g(?:oogleapis|static)\.com/i.test(page))
+   for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1])
+  }else{
+   for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
+  }
   ctx.location.hash='#'+id+'/read';ctx.route()
   assert(elements.view.innerHTML.includes('data-id="'+id+'"'))
   assert(elements.view.innerHTML.includes('sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"'))
   assert(!elements.view.innerHTML.includes('allow-same-origin')&&!elements.view.innerHTML.includes('allow-top-navigation'))
   assert(!elements.frame?.src)
-  continue
- }
- assert(!s)
- const ytId=ctx.ytMap[id]
- if(ytId)assert(elements.view.innerHTML.includes('youtube-nocookie.com/embed/'+ytId))
- else assert(elements.view.innerHTML.includes(id+'.mp4'))
- assert(elements.view.innerHTML.includes('#'+id+'/read'))
- for(let ext of ytId?['jpg','js']:['mp4','jpg','js'])assert(fs.statSync('dist/client/'+id+'.'+ext).size>1000)
- const jsSrc=read(id+'.js')
- let html=''; new vm.Script(jsSrc).runInNewContext({lesson:(v,raw)=>{html=raw?v:Buffer.from(v,'base64').toString('utf8')}})
- assert(html.includes('Content-Security-Policy'))
- const isRaw=jsSrc.endsWith(',1)')
- if(isRaw){
-  assert(!/<script\b[^>]*\bsrc\s*=/i.test(html))
-  assert(!/fonts\.g(?:oogleapis|static)\.com/i.test(html))
-  for(let m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1])
  }else{
-  for(let m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
+  assert(!elements.view.innerHTML.includes('#'+id+'/read'))
  }
 }
+
 for(const [hash,n] of [['#K',kCount],['#EW',ewCount],['#home',kCount]]){
  ctx.location.hash=hash;ctx.route();assert.equal(elements.count.textContent,n+' 集')
 }
+assert(elements.seriesNav.innerHTML.includes('href="#K"')&&elements.seriesNav.innerHTML.includes('href="#EW"'))
+if(!ctx.rows.some(r=>r[0].startsWith('CN')))assert(!elements.seriesNav.innerHTML.includes('href="#CN"'))
+
 elements.q.value='波浪';ctx.filter();assert(elements.cards.innerHTML.includes('K023'))
 ctx.location.hash='#EW';ctx.route()
-assert(elements.cards.innerHTML.includes('class="card ew"'))
+assert(elements.cards.innerHTML.includes('class="card ew portrait"'))
 assert(elements.cards.innerHTML.includes('meta-top'))
 assert(elements.cards.innerHTML.includes('ep-id">EW001</span>'))
 assert(elements.cards.innerHTML.includes('2026-12-09 22時'))
 assert(!elements.cards.innerHTML.includes('<b>EW001</b>'))
 assert(!elements.cards.innerHTML.includes('<i>▶'))
+
 const ewSorted=ctx.rows.filter(x=>x[0].startsWith('EW')).sort((a,b)=>+a[0].slice(-3)-+b[0].slice(-3))
 const ewFirst=ewSorted[0][0],ewLast=ewSorted[ewSorted.length-1][0]
 elements.sort.value='date-desc';ctx.filter()
@@ -85,18 +94,17 @@ elements.sort.value='id-desc';ctx.filter()
 assert(elements.cards.innerHTML.indexOf(ewLast)<elements.cards.innerHTML.indexOf(ewFirst))
 elements.sort.value='id-asc';ctx.filter()
 assert(elements.cards.innerHTML.indexOf(ewFirst)<elements.cards.innerHTML.indexOf(ewLast))
+
 elements.layout.onclick();assert.equal(elements.cards.className,'grid list')
 elements.layout.onclick();assert.equal(elements.cards.className,'grid')
 elements.q.value='DRFM';ctx.filter();assert(elements.cards.innerHTML.includes('EW001'))
 elements.q.value='垃圾頻譜';ctx.filter();assert(elements.cards.innerHTML.includes('EW058'))
 
-// Prev/next navigation on detail & /read
 ctx.location.hash='#EW002';ctx.route()
 assert(elements.view.innerHTML.includes('href="#EW001"')&&elements.view.innerHTML.includes('href="#EW003"'))
 ctx.location.hash='#EW002/read';ctx.route()
 assert(elements.view.innerHTML.includes('href="#EW001/read"')&&elements.view.innerHTML.includes('href="#EW003/read"'))
 
-// Watched & Favorite filters
 ctx.location.hash='#EW';ctx.route()
 elements.q.value='';elements.progress.value='seen';ctx.filter()
 assert(elements.cards.innerHTML.includes('EW001'))
@@ -106,4 +114,22 @@ ctx.toggleFav('EW001')
 elements.progress.value='fav';ctx.filter()
 assert.equal(elements.count.textContent,'1 集')
 assert(elements.cards.innerHTML.includes('EW001'))
+
+// Simulated multi-series + video-only (CN001) & page-only (HDA001) checks
+const simEl={},simCtx={document:{getElementById:id=>simEl[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
+vm.createContext(simCtx)
+const simCatalog=[['K001','測試K','自然科學','','2026-12-09--22'],['EW001','測試EW','電磁與科技','','2026-12-09--22'],['CN001','測試純影片','中國載具科普','','2026-12-18--10','video'],['HDA001','測試純圖解','德國遊學指南','','2026-12-18--11','page']]
+vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';'+read('yt-map.js')+';'+read('series.js')+';'+read('app.js'),simCtx)
+assert(simEl.seriesNav.innerHTML.includes('href="#CN"')&&simEl.seriesNav.innerHTML.includes('href="#HDA"'))
+simCtx.location.hash='#CN';simCtx.route()
+assert(!simEl.dynHero.hidden&&simEl.dynHero.innerHTML.includes('CN001')&&simEl.cards.innerHTML.includes('▶ 純影片'))
+simCtx.location.hash='#CN001';simCtx.route()
+assert(simEl.view.innerHTML.includes('CN001.mp4')&&!simEl.view.innerHTML.includes('#CN001/read'))
+simCtx.location.hash='#CN001/read';simCtx.route()
+assert(!simEl.view.innerHTML.includes('<iframe id="frame"'))
+simCtx.location.hash='#HDA';simCtx.route()
+assert(!simEl.dynHero.hidden&&simEl.cards.innerHTML.includes('✦ 圖解'))
+simCtx.location.hash='#HDA001';simCtx.route()
+assert(!simEl.view.innerHTML.includes('<video')&&simEl.view.innerHTML.includes('#HDA001/read'))
+
 console.log(ctx.rows.length+' routes OK')

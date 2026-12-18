@@ -35,13 +35,13 @@ nav button{white-space:nowrap;padding:8px 16px;border-radius:40px;min-height:40p
 .card-link{display:flex;flex-direction:column;flex:1;min-width:0}
 .art{aspect-ratio:1.62;position:relative;overflow:hidden;background:#f4f5ef}
 .art img{width:100%;height:100%;object-fit:cover;display:block}
-.card.ew .art{aspect-ratio:9/16;background:#eef3f7}
-.card.ew .art img{object-fit:contain}
+.card.ew .art,.card.portrait .art{aspect-ratio:9/16;background:#eef3f7}
+.card.ew .art img,.card.portrait .art img{object-fit:contain}
 .info{padding:12px 14px 8px;flex:1}
 .info strong{display:block;font-size:1.05rem;line-height:1.45;margin-top:6px}
 .meta{display:flex;flex-direction:column;gap:4px;margin-bottom:4px}
 .meta-top,.meta-sub{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.ep-id{font:700 .76rem/1.3 system-ui;background:#183039;color:#fff;border-radius:6px;padding:2px 7px;flex:0 0 auto}
+.ep-id{font:700 .76rem/1.3 system-ui;background:var(--accent,#183039);color:#fff;border-radius:6px;padding:2px 7px;flex:0 0 auto}
 .card.ew .ep-id{background:#324e7c}
 .meta-top small{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ep-date{font-size:.76rem;color:#526869;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -71,18 +71,20 @@ body.reading{padding-bottom:0}
 .bar .btn{min-height:40px;padding:6px 11px;font-size:.86rem;white-space:nowrap}
 .bar-step{min-width:40px;padding:6px 10px}
 .grid:empty{display:none}
-.series{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#e7ece7;border-radius:15px;margin:0 0 18px}
-.series a{text-align:center;padding:11px 6px;font-weight:750;border-radius:11px;min-height:44px;display:flex;align-items:center;justify-content:center}
-.series .active{background:#08685c;color:white}
-.series a:last-child.active{background:#324e7c}
+.series{display:flex;gap:6px;padding:5px;background:#e7ece7;border-radius:15px;margin:0 0 18px;overflow-x:auto}
+.series a{flex:1 0 auto;text-align:center;padding:11px 14px;font-weight:750;border-radius:11px;min-height:44px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+.series a.active{background:var(--accent,#08685c);color:white}
 #ewHero{background:#e6eef9;color:#163253}
 #ewHero .btn{background:#324e7c;color:white;border-color:#324e7c}
 #ewHero .tag{color:#324e7c}
+#dynHero{background:var(--hero-bg,#e6eef9);color:#162d3d}
+#dynHero .btn{background:var(--accent,#324e7c);color:white;border-color:var(--accent,#324e7c)}
+#dynHero .tag{color:var(--accent,#324e7c)}
 .grid.list{grid-template-columns:1fr;gap:12px}
 .grid.list .card{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px;gap:12px}
 .grid.list .card-link{flex-direction:row;align-items:center;gap:14px;flex:1;min-width:0}
 .grid.list .art{width:104px;flex:0 0 104px;aspect-ratio:1.5;border-radius:10px}
-.grid.list .card.ew .art{width:60px;flex:0 0 60px;aspect-ratio:9/16}
+.grid.list .card.ew .art,.grid.list .card.portrait .art{width:60px;flex:0 0 60px;aspect-ratio:9/16}
 .grid.list .info{padding:0;min-width:0}
 .grid.list .info strong{font-size:1.02rem;margin-top:4px}
 .grid.list .card-foot{padding:0;flex:0 0 auto;flex-direction:column;align-items:flex-end;gap:6px}
@@ -123,7 +125,7 @@ body.reading{padding-bottom:0}
  .grid.list .card{flex-wrap:wrap;padding:10px 12px}
  .grid.list .card-link{flex:1 1 100%;gap:10px}
  .grid.list .art{width:88px;flex:0 0 88px}
- .grid.list .card.ew .art{width:54px;flex:0 0 54px}
+ .grid.list .card.ew .art,.grid.list .card.portrait .art{width:54px;flex:0 0 54px}
  .grid.list .card-foot{width:100%;flex-direction:row;justify-content:space-between;padding-top:4px;border-top:1px solid #eef2f0}
  .detail{display:flex;flex-direction:column-reverse;align-items:stretch;gap:16px}
  .detail h1{margin:6px 0}
@@ -137,10 +139,11 @@ body.reading{padding-bottom:0}
 </style>
 <header><a class="logo" href="#home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="5" width="33" height="33" rx="10" fill="#09685c"/><path d="M14 13L27 21.5 14 30Z" fill="white"/><circle cx="33" cy="7" r="6" fill="#f38144" stroke="#fafaf6" stroke-width="2"/></svg>知識放映室</a><div class="head-actions"><button id="install" type="button" hidden>⬇ 安裝 App</button><button id="lucky" type="button">⚄ 隨機</button></div></header>
 <main><section id="home">
-<nav class="series" aria-label="系列"><a id="tabK" href="#K">K　綜合科普</a><a id="tabEW" href="#EW">EW　電磁與科技</a></nav><div class="hero" id="kHero"><div class="copy"><span class="tag">精選放映　K023</span><h1>巨浪從哪裡來？</h1><p>從一列海浪，看懂波浪色散與群速度。</p><a class="btn primary" href="#K023">▶　觀看短片</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="#08685c" stroke-width="2.2"><path d="M10 130 Q55 70 100 130 T190 130 T280 130 T315 100" opacity=".85"/><path d="M10 152 Q65 98 120 152 T230 152 T315 130" stroke="#ef8043" opacity=".8"/><path d="M10 105 Q70 50 130 105 T250 105 T315 80" opacity=".45"/><circle cx="240" cy="54" r="22" stroke="#ef8043" opacity=".6"/><circle cx="240" cy="54" r="6" fill="#08685c" stroke="none"/></svg></div></div>
-<div class="hero" id="ewHero" hidden><div class="copy"><span class="tag">精選放映　EW058</span><h1>「垃圾頻譜」與電磁自傷</h1><p>從同址干擾與地面干擾外溢低軌衛星，看懂現代頻譜去衝突戰。</p><a href="#EW058" class="btn">▶　觀看短片</a></div><div class="hero-art" id="ewArt" aria-hidden="true"></div></div><div class="line"><h2><span id="label">綜合科普</span> <small id="count" aria-live="polite"></small></h2><div class="find"><input type="search" id="q" placeholder="搜尋主題、編號或關鍵字" aria-label="搜尋集數"><select id="kind" aria-label="內容版本" hidden><option>所有版本</option><option>完整版</option><option>節選版</option></select><select id="progress" aria-label="觀看狀態"><option value="all">全部狀態</option><option value="unseen">尚未觀看</option><option value="seen">已看過</option><option value="fav">已收藏</option></select><select id="sort" aria-label="排列方式"><option value="id-asc">編號由小到大</option><option value="id-desc">編號由大到小</option><option value="date-desc">最新日期優先</option><option value="date-asc">最舊日期優先</option></select><button type="button" id="layout" aria-label="切換版面" title="切換卡片或清單排列">☰ 清單</button></div></div>
+<nav class="series" id="seriesNav" aria-label="系列"></nav><div class="hero" id="kHero"><div class="copy"><span class="tag">精選放映　K023</span><h1>巨浪從哪裡來？</h1><p>從一列海浪，看懂波浪色散與群速度。</p><a class="btn primary" href="#K023">▶　觀看短片</a></div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 200" fill="none" stroke="#08685c" stroke-width="2.2"><path d="M10 130 Q55 70 100 130 T190 130 T280 130 T315 100" opacity=".85"/><path d="M10 152 Q65 98 120 152 T230 152 T315 130" stroke="#ef8043" opacity=".8"/><path d="M10 105 Q70 50 130 105 T250 105 T315 80" opacity=".45"/><circle cx="240" cy="54" r="22" stroke="#ef8043" opacity=".6"/><circle cx="240" cy="54" r="6" fill="#08685c" stroke="none"/></svg></div></div>
+<div class="hero" id="ewHero" hidden><div class="copy"><span class="tag">精選放映　EW058</span><h1>「垃圾頻譜」與電磁自傷</h1><p>從同址干擾與地面干擾外溢低軌衛星，看懂現代頻譜去衝突戰。</p><a href="#EW058" class="btn">▶　觀看短片</a></div><div class="hero-art" id="ewArt" aria-hidden="true"></div></div>
+<div class="hero" id="dynHero" hidden></div><div class="line"><h2><span id="label">綜合科普</span> <small id="count" aria-live="polite"></small></h2><div class="find"><input type="search" id="q" placeholder="搜尋主題、編號或關鍵字" aria-label="搜尋集數"><select id="kind" aria-label="內容版本" hidden><option>所有版本</option><option>完整版</option><option>節選版</option></select><select id="progress" aria-label="觀看狀態"><option value="all">全部狀態</option><option value="unseen">尚未觀看</option><option value="seen">已看過</option><option value="fav">已收藏</option></select><select id="sort" aria-label="排列方式"><option value="id-asc">編號由小到大</option><option value="id-desc">編號由大到小</option><option value="date-desc">最新日期優先</option><option value="date-asc">最舊日期優先</option></select><button type="button" id="layout" aria-label="切換版面" title="切換卡片或清單排列">☰ 清單</button></div></div>
 <nav id="cats" aria-label="分類"></nav><div id="cards" class="grid"></div><p id="empty" hidden>找不到符合的集數。 <button id="reset" type="button">清除篩選</button></p></section><section id="view" hidden></section></main>
 <button id="toTop" type="button" class="to-top" hidden aria-label="回到頂部">↑</button>
 <div id="iosGuide" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="iosTitle"><h3 id="iosTitle">加到 iPhone / iPad 主畫面</h3><ol><li>在 Safari 下方或右上角點選「分享」圖示（方框向上箭頭）。</li><li>向下滑動選擇「加入主畫面」。</li><li>點選右上角「新增」即可像 App 一樣全螢幕開啟。</li></ol><button id="iosClose" type="button" class="btn primary" style="width:100%">我知道了</button></div></div>
-<footer>知識放映室　／　K 綜合科普 · EW 電磁與科技<br>全站各集皆含短片與互動圖解，支援離線 PWA 安裝與觀看進度紀錄。</footer>
-<script src="catalog.js"></script><script src="yt-map.js"></script><script src="app.js"></script></html>
+<footer>知識放映室　／　全站各系列同步收錄<br>全站各集皆含短片或互動圖解，支援離線 PWA 安裝與觀看進度紀錄。</footer>
+<script src="catalog.js"></script><script src="yt-map.js"></script><script src="series.js"></script><script src="app.js"></script></html>
