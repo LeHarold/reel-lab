@@ -1,0 +1,85 @@
+name: Sync Google Drive & YouTube
+
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+    inputs:
+      run_drive:
+        description: '從 Google Drive 抓新檔案匯入'
+        type: boolean
+        default: true
+      run_youtube:
+        description: '同步 YouTube 影片連結並清理重複 MP4'
+        type: boolean
+        default: true
+      yt_auto_upload:
+        description: '同時將本機未上傳 MP4 上傳至 YouTube'
+        type: boolean
+        default: false
+      yt_limit:
+        description: '每次最多上傳 YouTube 支數'
+        type: string
+        default: '5'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Sync new episodes from Google Drive (drive.readonly)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_drive }}
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_EW_FOLDER_ID: ${{ vars.GDRIVE_EW_FOLDER_ID }}
+          GDRIVE_K_FOLDER_ID: ${{ vars.GDRIVE_K_FOLDER_ID }}
+        run: python sync_drive.py
+
+      - name: Sync YouTube URLs & prune duplicate MP4s (YouTube OAuth)
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.run_youtube }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          YT_AUTO_UPLOAD: ${{ github.event_name == 'workflow_dispatch' && format('{0}', inputs.yt_auto_upload) || vars.YT_AUTO_UPLOAD || 'false' }}
+          YT_DAILY_LIMIT: ${{ github.event_name == 'workflow_dispatch' && inputs.yt_limit || vars.YT_DAILY_LIMIT || '5' }}
+          YT_PRIVACY: ${{ vars.YT_PRIVACY || 'public' }}
+        run: python sync_youtube.py
+
+      - name: Verify routes and API tests
+        run: |
+          node test.cjs
+          node test-api.mjs
+
+      - name: Commit and push updates
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: auto-sync Drive & YouTube updates"
+          git push

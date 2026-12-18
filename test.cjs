@@ -3,7 +3,10 @@ const read=n=>fs.readFileSync('dist/client/'+n,'utf8'), elements={}
 const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(ctx)
 vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';this.rows=catalog;this.ytMap=ytMap;'+read('app.js'),ctx)
-assert.equal(new Set(ctx.rows.map(x=>x[0])).size,112)
+const kCount=ctx.rows.filter(x=>x[0].startsWith('K')).length
+const ewCount=ctx.rows.filter(x=>x[0].startsWith('EW')).length
+assert(kCount>=54&&ewCount>=58)
+assert.equal(new Set(ctx.rows.map(x=>x[0])).size,kCount+ewCount)
 
 const mf=JSON.parse(read('manifest.webmanifest'))
 assert.equal(mf.start_url,'./');assert.equal(mf.scope,'./')
@@ -61,7 +64,7 @@ for(let [id,t,c,s,stamp] of ctx.rows){
   for(let m of html.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
  }
 }
-for(const [hash,n] of [['#K',54],['#EW',58],['#home',54]]){
+for(const [hash,n] of [['#K',kCount],['#EW',ewCount],['#home',kCount]]){
  ctx.location.hash=hash;ctx.route();assert.equal(elements.count.textContent,n+' 集')
 }
 elements.q.value='波浪';ctx.filter();assert(elements.cards.innerHTML.includes('K023'))
@@ -72,14 +75,16 @@ assert(elements.cards.innerHTML.includes('ep-id">EW001</span>'))
 assert(elements.cards.innerHTML.includes('2026-12-09 22時'))
 assert(!elements.cards.innerHTML.includes('<b>EW001</b>'))
 assert(!elements.cards.innerHTML.includes('<i>▶'))
+const ewSorted=ctx.rows.filter(x=>x[0].startsWith('EW')).sort((a,b)=>+a[0].slice(-3)-+b[0].slice(-3))
+const ewFirst=ewSorted[0][0],ewLast=ewSorted[ewSorted.length-1][0]
 elements.sort.value='date-desc';ctx.filter()
-assert(elements.cards.innerHTML.indexOf('EW058')<elements.cards.innerHTML.indexOf('EW001'))
+assert(elements.cards.innerHTML.indexOf(ewLast)<elements.cards.innerHTML.indexOf(ewFirst))
 elements.sort.value='date-asc';ctx.filter()
-assert(elements.cards.innerHTML.indexOf('EW001')<elements.cards.innerHTML.indexOf('EW058'))
+assert(elements.cards.innerHTML.indexOf(ewFirst)<elements.cards.innerHTML.indexOf(ewLast))
 elements.sort.value='id-desc';ctx.filter()
-assert(elements.cards.innerHTML.indexOf('EW058')<elements.cards.innerHTML.indexOf('EW001'))
+assert(elements.cards.innerHTML.indexOf(ewLast)<elements.cards.innerHTML.indexOf(ewFirst))
 elements.sort.value='id-asc';ctx.filter()
-assert(elements.cards.innerHTML.indexOf('EW001')<elements.cards.innerHTML.indexOf('EW058'))
+assert(elements.cards.innerHTML.indexOf(ewFirst)<elements.cards.innerHTML.indexOf(ewLast))
 elements.layout.onclick();assert.equal(elements.cards.className,'grid list')
 elements.layout.onclick();assert.equal(elements.cards.className,'grid')
 elements.q.value='DRFM';ctx.filter();assert(elements.cards.innerHTML.includes('EW001'))
@@ -101,4 +106,4 @@ ctx.toggleFav('EW001')
 elements.progress.value='fav';ctx.filter()
 assert.equal(elements.count.textContent,'1 集')
 assert(elements.cards.innerHTML.includes('EW001'))
-console.log('112 routes OK')
+console.log(ctx.rows.length+' routes OK')
