@@ -404,5 +404,222 @@
   "zip": "ew_briefs_part6of6_4topics/2026-12-12--17_「垃圾頻譜」與電磁自傷.zip",
   "sha256": "97dd277a00bb0f5ec4b192140a4a78d5fc680697a3dc63b994c90649206803a0",
   "version": "original"
+ },
+ "EW059": {
+  "title": "無 GPS 時代的量子授時：冷原子鐘、分散式同調雷達網與皮秒級抗干擾",
+  "stamp": "2026-12-17--12",
+  "zip": "ew_brief_18_quantum_timing_networked_radar.html",
+  "sha256": "2d74107202969a80d7943f412abd0c48dc9644526f94989b0844fc25b511d424",
+  "version": "original"
+ },
+ "EW060": {
+  "title": "天波超視距雷達（OTHR）與 HF 電離層電戰：電漿臨界頻率、跳越盲區與反匿蹤攻防",
+  "stamp": "2026-12-17--12",
+  "zip": "ew_brief_19_othr_ionosphere_hf_ew.html",
+  "sha256": "ce3441105b0f0baf07734d8e86236ce6d7f5ba6c6873578b8f1099d8fc07a538",
+  "version": "original"
+ },
+ "EW061": {
+  "title": "即時頻譜分析（RTSA）、重疊 FFT 百分百截獲機率（POI）與 400 Gbps 高速 I/Q 串流",
+  "stamp": "2026-12-17--13",
+  "zip": "ew_brief_20_rtsa_poi_iq_streaming.html",
+  "sha256": "349c35eb3acc71eff697e5324edab750938a8d9ad9e9a0d62ba84746e25a480a",
+  "version": "original"
+ },
+ "EW062": {
+  "title": "車載 360° 電戰穹頂（Udav KA-7）、亞吉赫 FPV 頻段下探與 J/S 保護泡物理",
+  "stamp": "2026-12-17--15",
+  "zip": "ew_brief_21_cuas_dome_udav_ka7.html",
+  "sha256": "d1f44971e03132211c80f1af595fc07443a7b3a82a417dd04ed5b22a76525df6",
+  "version": "original"
+ },
+ "EW063": {
+  "title": "極音速電漿鞘電磁戰：電漿截止頻率、射頻黑障與天基紅外／太赫茲破局",
+  "stamp": "2026-12-17--16",
+  "zip": "ew_brief_22_hypersonic_plasma_sheath_ew.html",
+  "sha256": "fea55be7b2e0a8f86c7abf05a9d8e483245756537f400abd941b78166fca6bc0",
+  "version": "original"
+ },
+ "EW064": {
+  "title": "時空編碼超表面與 RIS 電戰：廣義司乃耳定律、1-bit 匿蹤與無源多普勒欺騙",
+  "stamp": "2026-12-17--16",
+  "zip": "ew_brief_23_programmable_metasurface_stc_ew.html",
+  "sha256": "d474fb8f5a9305806f393735def4cc255fc401f8294b1b69ef8b2019379cbd56",
+  "version": "original"
+ },
+ "EW065": {
+  "title": "潛艦桅桿電偵（AN/BLQ-10）與海面蒸發波導超視距電戰",
+  "stamp": "2026-12-17--17",
+  "zip": "ew_brief_24_submarine_esm_evaporation_duct.html",
+  "sha256": "23e9e2a323cdc170daaf7348f412243849862113d14cf70cda67a7cf220ddd81",
+  "version": "original"
+ },
+ "EW066": {
+  "title": "極化電戰：交叉極化單脈衝誘偏、龐加萊球濾波與主波束干擾消除",
+  "stamp": "2026-12-17--18",
+  "zip": "ew_brief_25_polarimetric_ew_crosspol_jamming.html",
+  "sha256": "737dc2719100c3e41460781a8103bf95497e8c4d6d09246c5bc57ba537e7fcde",
+  "version": "original"
+ },
+ "EW067": {
+  "title": "毫米波大氣窗口電戰：60 GHz 氧氣吸收隱匿牆與 35/94 GHz 穿煙尋標器",
+  "stamp": "2026-12-17--20",
+  "zip": "ew_brief_26_mmw_atmospheric_window_ew.html",
+  "sha256": "33c056bb94828ae60663a04d7d57f75dcc74d5e4979bfa09dcfd5519caa69dd0",
+  "version": "original"
+ },
+ "EW068": {
+  "title": "射頻網路接管（RF Cyber-Takeover）：捕獲效應、MAC 協議注入與零誤傷反無人機",
+  "stamp": "2026-12-17--20",
+  "zip": "ew_brief_27_rf_cyber_takeover_cuas.html",
+  "sha256": "6b0301d1c1c26cf4385e1f71891e8bc00ac5159c2a77989f21b92391369440b9",
+  "version": "original"
+ },
+ "EW069": {
+  "title": "4D 雙軸多波束雷達、駐留時間（ToT）與 360° 氮化鎵防空感測網",
+  "stamp": "2026-12-17--21",
+  "zip": "ew_brief_28_4d_multibeam_tot_ltamds.html",
+  "sha256": "d20c6337afd82dbf342d0f723f54e0594343f6e7b038607010e61a9321e2fd20",
+  "version": "original"
+ },
+ "EW070": {
+  "title": "天基低軌射頻定位（LEO SIGINT）：TDOA × FDOA 正交交會與單星都卜勒獵殺",
+  "stamp": "2026-12-17--22",
+  "zip": "ew_brief_29_leo_rf_geolocation_tdoa_fdoa.html",
+  "sha256": "213091fde574f641be2aff38c6532236966181aa31809318b358f0b9617da5be",
+  "version": "original"
+ },
+ "EW071": {
+  "title": "戰術自由空間光通訊（FSO）與星間雷射鏈路（OISL）：微弧度 LPI 物理與混合抗干擾",
+  "stamp": "2026-12-17--23",
+  "zip": "ew_brief_30_fso_lasercom_oisl_ew.html",
+  "sha256": "8b6ec832e0a34e080ed857171df1e632f0dbc237cd1f18ba1ef803e474134a94",
+  "version": "original"
+ },
+ "EW072": {
+  "title": "FDA-MIMO 頻率分集雷達：如何用距離—角度二維點狀波束破解主波束 DRFM 欺騙干擾？",
+  "stamp": "2026-12-18--00",
+  "zip": "ew_brief_31_fda_mimo_mainlobe_drfm.html",
+  "sha256": "9b2dbb383d8a440a362a011e97aa8c3f391dc30d9006b34e64cd68368bfccab4",
+  "version": "original"
+ },
+ "EW073": {
+  "title": "敵我識別電子戰：Mode 5 展頻加密、ISLS 旁瓣欺騙致盲與 1090 MHz FRUIT 干擾",
+  "stamp": "2026-12-18--02",
+  "zip": "ew_brief_32_iff_mode5_isls_fruit_ew.html",
+  "sha256": "09fe0a46f008a9a57274618be8028525183ff2bedacf42822bf7b3404946b3b5",
+  "version": "original"
+ },
+ "EW074": {
+  "title": "數位艦載 ESM 與 MUSIC 超解析度測向：突破瑞利極限與海面同調多路徑",
+  "stamp": "2026-12-18--02",
+  "zip": "ew_brief_33_digital_esm_music_superres_df.html",
+  "sha256": "aa5eb3fef09f7d74b55ba84d80c0b8037e03a45d48a06045e36b574cc4400425",
+  "version": "original"
+ },
+ "EW075": {
+  "title": "密碼學反衛星欺騙：Galileo OSNMA、TESLA 延遲密鑰鏈與 Meaconing 中繼攻防",
+  "stamp": "2026-12-18--03",
+  "zip": "ew_brief_34_gnss_osnma_tesla_meaconing.html",
+  "sha256": "0279bcfbf50e8d45f97f5222e2cfb5ee1094dfff1073a427a1b385c5ac8646c0",
+  "version": "original"
+ },
+ "EW076": {
+  "title": "深海核威懾的電磁生命線：E-130J TACAMO、海水趨膚深度與 HEMP 防護",
+  "stamp": "2026-12-18--04",
+  "zip": "ew_brief_35_vlf_tacamo_skin_depth_hemp.html",
+  "sha256": "30b87f2f3e98f6c65977c7fb3bea43a0e51401255a8e6ee4fed5eb00f76ae343",
+  "version": "original"
+ },
+ "EW077": {
+  "title": "無衛星百兆超視距：對流層散射（Troposcatter）、共同散射體積與四重分集抗干擾",
+  "stamp": "2026-12-18--05",
+  "zip": "ew_brief_36_troposcatter_blos_ew.html",
+  "sha256": "8d16a6c1c0eee1ed460daf6064dd1b8a609a3d7e12302c125ec7d83800a3b638",
+  "version": "original"
+ },
+ "EW078": {
+  "title": "電戰深度圖解 #37｜雜訊底層下的幽靈訊號：循環平穩特徵偵測 (SCF) 與 LPI/DSSS 隱匿波形攻防",
+  "stamp": "2026-12-18--06",
+  "zip": "ew_brief_37_cyclostationary_lpi_dsss_ew.html",
+  "sha256": "ac2138cab0b6fa71873a80d31909fceb907e67b945fb953724bc4f91664cbbea",
+  "version": "original"
+ },
+ "EW079": {
+  "title": "5G/6G 通感一體（ISAC）：OFDM 雷達通訊雙用波形、無訊號無人機獵殺與電偵偽裝",
+  "stamp": "2026-12-18--07",
+  "zip": "ew_brief_38_isac_6g_ofdm_radar_ew.html",
+  "sha256": "cea1d93849387af38ee7c1793279e4babb1b388b3e6d3186b6910a4ce02b3697",
+  "version": "original"
+ },
+ "EW080": {
+  "title": "雜訊雷達（NRT）：以真隨機雜訊隱身熱底噪並免疫跨脈衝 DRFM 欺騙",
+  "stamp": "2026-12-18--08",
+  "zip": "ew_brief_39_noise_radar_nrt_drfm_ew.html",
+  "sha256": "bd19f6a933846c0cd5bb98338a89640c92f2c941909fc410fa08e64a0028c540",
+  "version": "original"
+ },
+ "EW081": {
+  "title": "超視距天波雷達（OTHR）與電離層高頻頻譜戰",
+  "stamp": "2026-12-18--09",
+  "zip": "ew_brief_40_othr_skywave_ionospheric_ew.html",
+  "sha256": "1a1e2cab1e9882b480db81883cf0c210f98eea0c171a4da34abff8602f2aded1",
+  "version": "original"
+ },
+ "EW082": {
+  "title": "水下聲學中繼與跨領域殺傷網：Rock Lobster、Thorp 吸收與雙重擴散抗干擾",
+  "stamp": "2026-12-18--10",
+  "zip": "ew_brief_41_undersea_acoustic_relay_rock_lobster.html",
+  "sha256": "b83f02dab3c96d14d8d40621c5380963d601a4d93fc8cf5805bc26d69e6465fc",
+  "version": "original"
+ },
+ "EW083": {
+  "title": "高能雷射反無人機：熱暈效應、自適應光學與 2026 美軍實彈大考",
+  "stamp": "2026-12-18--11",
+  "zip": "ew_brief_42_hel_thermal_blooming_cuas.html",
+  "sha256": "8a46a4d7dd01932003270215bee782d561ac09a61bdae94c42f139030d69ee7f",
+  "version": "original"
+ },
+ "EW084": {
+  "title": "近炸引信電戰與提前引爆 (Proximity Fuze EW & Premature Detonation)",
+  "stamp": "2026-12-18--12",
+  "zip": "ew_brief_43_proximity_fuze_ew.html",
+  "sha256": "25fbfca74e1d06e84f257f0cdaa74ab0ad0597b11fb93a53095d4f03aa818725",
+  "version": "original"
+ },
+ "EW085": {
+  "title": "TEMPEST 電磁側通道竊聽：隔牆還原 DisplayPort 與北約 SDIP-27 紅黑隔離",
+  "stamp": "2026-12-18--13",
+  "zip": "ew_brief_44_tempest_emsec_displayport.html",
+  "sha256": "be4a831d5b926f9c3107b82ba9c4f02d4376cbd826a039b08bda87b7be753449",
+  "version": "original"
+ },
+ "EW086": {
+  "title": "地面／海面反射干擾（TBJ）與超低空多路徑攻防",
+  "stamp": "2026-12-18--15",
+  "zip": "ew_brief_45_terrain_bounce_multipath_ew.html",
+  "sha256": "b765708db0cc14147559e8961e25bd33adbd7d231d6e40c7736878462c880d34",
+  "version": "original"
+ },
+ "EW087": {
+  "title": "IBCS 分散式防空與 IFCN 射控中繼網：打破 SEAD 單點死穴與定向波束抗干擾",
+  "stamp": "2026-12-18--16",
+  "zip": "ew_brief_46_ibcs_ifcn_dispersed_iamd_ew.html",
+  "sha256": "92f672fb0264f1e4d39925c3c8308fb934b85db87517e7f7904ccf21c72f59e3",
+  "version": "original"
+ },
+ "EW088": {
+  "title": "百瓦車載電戰為何僅護 70 公尺？Udav KA-7、LoRa 展頻稀釋與頭頂死角錐",
+  "stamp": "2026-12-18--16",
+  "zip": "ew_brief_47_vehicle_cfpv_dome_ew.html",
+  "sha256": "4153155dee432c2456c692342c7c908e350eb7fae95eb7b22c53c3ae14de4da7",
+  "version": "original"
+ },
+ "EW089": {
+  "title": "極音速電漿鞘與尾流電戰：電漿截止頻率、黑障匿蹤雙面刃與太赫茲破局",
+  "stamp": "2026-12-18--17",
+  "zip": "ew_brief_48_hypersonic_plasma_sheath_ew.html",
+  "sha256": "0b5239c66b082ae4bf0bba588d1b07b557f5eb1da175568b8d26612f1dd3b60c",
+  "version": "original"
  }
 }

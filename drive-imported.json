@@ -1,0 +1,975 @@
+{
+  "HDA001": {
+    "file_id": "1FvyPqO_eq6N02KMXfa55mLNRoiZs5Qdi+1Q5QiqrZ0m0auRQEb6d4sILZuH1xnMIyT",
+    "sha256": "bd9d49bb72dece00eca64e434f3d461f9a60de9450922610614c78be7b541810",
+    "name": "20261217_13_EP01_hda_airport_rb75_transit.html",
+    "stamp": "2026-12-17--13",
+    "mode": "full"
+  },
+  "HDA002": {
+    "file_id": "18bzbwXFo9Qe0J0YNmd7aDyoPZDpVVBA1+14j0PX1g8lJnythUQZhbjFbGmyidLpKl1",
+    "sha256": "3da9ac886d82cb613e9dcb32737d7c07aa037819898b74b39110b60707df2c7f",
+    "name": "20261217_14_EP02_darmstadt_tram_bus_guide.html",
+    "stamp": "2026-12-17--14",
+    "mode": "full"
+  },
+  "HDA003": {
+    "file_id": "123LnmZNq-BwxMoWEQ6AES6ICWGwOiRol+1Srv9pyzk9JtyTL82veuJscY0kW21F99Y",
+    "sha256": "0a49cf9ef4489d7fea941cca2bd2547996616f56971daad7ec3d91983d3ef0b6",
+    "name": "20261217_15_EP03_rb75_bus671_callabike.html",
+    "stamp": "2026-12-17--15",
+    "mode": "full"
+  },
+  "HDA004": {
+    "file_id": "1PmVA4btlw1FHnjA71_2u8LKmD6yHXVxF+1cDIpvNWKjVgSGkxS3XnGc-nOcX7bPFf7",
+    "sha256": "fac4febf54a819373a0e1abd8c1878ce20dca4a7becd5dbd86c509ddfb1e87ba",
+    "name": "20261217_16_EP04_deutschlandticket_db_navigator.html",
+    "stamp": "2026-12-17--16",
+    "mode": "full"
+  },
+  "HDA005": {
+    "file_id": "1vn3x5_FtMbqxOKMBVTv4EVPB42I-wptR+1cObunyAdMFRmYqulxVEgut-1nSKDpmz0",
+    "sha256": "d05699c9a3af60765e5cecd924ac0febc96171dbf7409cb4ad8e6c46e501cf5a",
+    "name": "20261217_17_EP05_studierendenwerk_dorms_darmstadt.html",
+    "stamp": "2026-12-17--17",
+    "mode": "full"
+  },
+  "HDA006": {
+    "file_id": "1DIPk5w0uMO0FH-xO6LakG9SqT1rOiPY6+1Fqo_YXXz8Lj7j_jwtZu4lkTZm9795_7M",
+    "sha256": "0c2abce5e95b68953e467dc75e8c8019cca8ff943090d331712017799fdf5629",
+    "name": "20261217_18_EP06_dieburg_private_housing_wg.html",
+    "stamp": "2026-12-17--18",
+    "mode": "full"
+  },
+  "HDA007": {
+    "file_id": "13_rs_cf3xuhQ3g8Wnq_u-eiTerFwDKUw+16I5BEILZa_8XUyyRtZLZV2bNmfmBI9di",
+    "sha256": "26afe3ef302586914a137dfa8a18d124df63e881548cbdd91e061601df1ea79f",
+    "name": "20261217_20_EP07_anmeldung_bank_gez_trash.html",
+    "stamp": "2026-12-17--20",
+    "mode": "full"
+  },
+  "HDA008": {
+    "file_id": "1fwfE24o7I2t2bGaokWW_hMwIKe92eb9d+1dWVSK-nOa5IWfHx9fSeWV5gQCmZLC5Im",
+    "sha256": "b09070e6c2f60504f17e15ce10d2e3b0c94e95002d04f9ba64f9d8c0ff3616ef",
+    "name": "20261217_21_EP08_mietvertrag_kaution_nebenkosten.html",
+    "stamp": "2026-12-17--21",
+    "mode": "full"
+  },
+  "HDA009": {
+    "file_id": "1NE5yzcx74sf_2RW2kfWf39JpOCd4hyFx+1mZl_6rR3ye5FHNtR59NMN3eYLRp-kiG3",
+    "sha256": "6ee06f5b8fad735da897acfde6a9b82f5f239ed20d7cea48f592d5e805d5fb30",
+    "name": "20261217_21_EP09_supermarkets_rewe_aldi_lidl_dm.html",
+    "stamp": "2026-12-17--21",
+    "mode": "full"
+  },
+  "HDA010": {
+    "file_id": "1jsjOeUODBYUHBbf4Hp0078JJFqlbR7UI+1qPhbOe7U_G-2BKAOXFNrmXvlouigMD5U",
+    "sha256": "756a6df505e6e92ce989537549346b655e52fb1673ddb9793eac4bf072219765",
+    "name": "20261217_22_EP10_mensa_schoefferstrasse_dieburg.html",
+    "stamp": "2026-12-17--22",
+    "mode": "full"
+  },
+  "HDA011": {
+    "file_id": "1uYGwqnbft-_V9ckrjazqzu9rXi26Tvng+1MYAk2D7FyTMtwwCa7T01zDR5eBziQaAf",
+    "sha256": "ac2a89488a4c055f7bb0ac8b7304a16cb58acf53e0e7b64bc2e314467da5234d",
+    "name": "20261217_23_EP11_budget_eats_doener_bakery_asian_market.html",
+    "stamp": "2026-12-17--23",
+    "mode": "full"
+  },
+  "HDA012": {
+    "file_id": "16Na_oWIFjvqXkKbc7ncxMNvFKFZAG-zA+1wX2iBn_0gLwbWdxfASpeTQ11B1sj_mwq",
+    "sha256": "2fe449225439fe0f71992a4bb86117bb050459c990b8fa6f9919f100d43ab742",
+    "name": "20261218_01_EP12_dining_etiquette_tipping_pfand_mealprep.html",
+    "stamp": "2026-12-18--01",
+    "mode": "full"
+  },
+  "HDA013": {
+    "file_id": "1ThaefXvz6WWRi1cFaTTAjkZTq7p5H1VL+1kzx4Mu31uWclqauhwctrlxBdXqrE3gTm",
+    "sha256": "5a43413f8232f0913480f9847e241853c21f9d48c446110134ec213c89ac970a",
+    "name": "20261218_02_EP13_hessen_four_seasons_onion_layering.html",
+    "stamp": "2026-12-18--02",
+    "mode": "full"
+  },
+  "HDA014": {
+    "file_id": "1baNKVcYPgINZxM2GJ8DDy4u_5HIGe1sF+1vYYE9Rt2eTzuihZVyxepcTSfAkindaiR",
+    "sha256": "c3a0dfb657a12f4b56c1b0a48db1e934e6e43a25e12622e798ca4f906a7336a5",
+    "name": "20261218_15_EP14_darmstadt_shopping_loop5_tkmaxx_decathlon.html",
+    "stamp": "2026-12-18--15",
+    "mode": "full"
+  },
+  "HDA015": {
+    "file_id": "1wKIRAGeaPTTfOohVeBApinclK5hM00A1+1y-4Byfj3yo_Uk299qgMPaYlhh-jPQ5Tv",
+    "sha256": "f946a4d26479e06192524f2c4a06e142fba61bfae90177b249be29dadba004cf",
+    "name": "20261218_16_EP14_darmstadt_shopping_luisenplatz_loop5_tkmaxx.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  },
+  "HDA016": {
+    "file_id": "1P4Cg1nRA-0dT8p5NRdSjUpEfD3K-1nFd+105dOgxtKYfZh8B8iVs8TPa5ZzV-MBOsL",
+    "sha256": "b829467deaac8ea397ccc29733a6d12a08b7bcb2a36498104f32046245ac8a20",
+    "name": "20261218_15_EP14_shopping_luisenplatz_loop5_tkmaxx.html",
+    "stamp": "2026-12-18--15",
+    "mode": "full"
+  },
+  "CN001": {
+    "file_id": "1RbPReNeVOM7vsnvLX9OFenLpuC_t4OiB+1KEsfZLZJF6XuDooll-u_1G6QVwQCQ5la",
+    "sha256": "43a9b40f43d48f22bb1180770240539e1122f4511380f97345979c412da105c9",
+    "name": "20261217_09_EP01_J20_Mighty_Dragon.html",
+    "stamp": "2026-12-17--09",
+    "mode": "full"
+  },
+  "CN002": {
+    "file_id": "1th4ed1P-0fqCvBsPgNtSduYzqCc8OF91+1qP7kkaVu7mcdYhmxEcCFTiCqeLgBc5iC",
+    "sha256": "77e32b4af4e56a7881e4e68dfdd5c0eddd23032e7b02caa02d308c9a03b67f40",
+    "name": "20261217_11_EP02_Type055_Destroyer_v2.html",
+    "stamp": "2026-12-17--11",
+    "mode": "full"
+  },
+  "CN003": {
+    "file_id": "1D8HBCQbzl5peZKhICcX7tLj1BnC_GjSk+1IookW0Bbrf5PWC67OsBxkUyRKlJ9dMu2",
+    "sha256": "d17cc95931fc94b862256825bc7834ac237c47c828bdcd3f27bceaca6684ff50",
+    "name": "20261217_12_EP03_ZTZ99A_MBT.html",
+    "stamp": "2026-12-17--12",
+    "mode": "full"
+  },
+  "CN004": {
+    "file_id": "1qvFsn124Mt_s-lTPV5EoFbQLn1m_8yjp+13uz0RP8OQXdw3B2mzYYJV4R3RSOyrdFi",
+    "sha256": "357eab4fea094a81405a33bc02bf9e151a58539586f905e6b429b1250d584b96",
+    "name": "20261217_14_EP04_DF17_Hypersonic.html",
+    "stamp": "2026-12-17--14",
+    "mode": "full"
+  },
+  "CN005": {
+    "file_id": "1L8dhqjCAelcJcrghT2lEBP3pjUPokCUT+1Xrw3-qGJlHIIz4GtgFLfOlUT6wqvtr4V",
+    "sha256": "fba6ecbc8f3164fd05c6c8bae06dc9888b15d2cae61e2f5f8ab9866be5a7cea6",
+    "name": "20261217_14_EP05_WingLoong2_UCAV.html",
+    "stamp": "2026-12-17--14",
+    "mode": "full"
+  },
+  "CN006": {
+    "file_id": "1Rl9eiaSC1aL-wx5T-xZaXxebXw_Uy8Og+1GLA6cffkVZPw3iNAeqq94Nd1bZE-UTfd",
+    "sha256": "0db8869b5b800ac7b09987f1a74e0cd1b26c73ca591df0f15d199ca27db845da",
+    "name": "20261217_16_EP06_LongMarch5_Rocket.html",
+    "stamp": "2026-12-17--16",
+    "mode": "full"
+  },
+  "CN007": {
+    "file_id": "1a-sXMr_Ns1PC04MFlTAZnM0knPpfRsFL+1it1_1FQQKB-JoakWWU1jilqEMr-TbLQ2",
+    "sha256": "fcee3b738433d77480dcfcb598360e21aa58e0f48b07ac34cd9efb836210ab30",
+    "name": "20261217_17_EP07_H6K_Badger.html",
+    "stamp": "2026-12-17--17",
+    "mode": "full"
+  },
+  "CN008": {
+    "file_id": "1jXJ4n8IAcS1h19SVxZN6t3LD8iGu2aEn+1HM6ZA6tl0C3AzufEAWUlmyDeztDlAa4I",
+    "sha256": "b6dd7a6e1c464ffc21d7852d4181806f95ade3528b4f69b423c4f15a74256b9c",
+    "name": "20261217_17_EP08_Type003_Fujian_Carrier.html",
+    "stamp": "2026-12-17--17",
+    "mode": "full"
+  },
+  "CN009": {
+    "file_id": "1XSAEKqq_K-CdDUcPrqXHNsTM-f05bUJ1+1suRATllsTkKlubn9xZ8haQYTkEQ3forw",
+    "sha256": "257631cfee913cc8b131b71b5de7961da8347da48f9afb6a71b5116d5657bfd2",
+    "name": "20261217_18_EP09_Z10_AttackHeli.html",
+    "stamp": "2026-12-17--18",
+    "mode": "full"
+  },
+  "CN010": {
+    "file_id": "15gLAaOAeYKugyIJ3s06zrZG8j9fDnhOG+1Qsrx4ZF_snW5hu8-oQLO591WbUs6hQRl",
+    "sha256": "c5cac3f28f09cfa58a277277ec2ba02a0a74d790cdeeb17d0b93caa922cea123",
+    "name": "20261217_19_EP10_DF41_ICBM.html",
+    "stamp": "2026-12-17--19",
+    "mode": "full"
+  },
+  "CN011": {
+    "file_id": "1ZRGfqP3JltruARk5RbDlvB8Ln066aqFF+1wrymKK1BJtSyhLBZe_FRTbFiwBCfSDw1",
+    "sha256": "84457ed5b1c2f827a220b238dac397d0b4acfdf8d2eac7f4a79d8414c863131d",
+    "name": "20261217_20_EP11_WZ7_SoaringDragon.html",
+    "stamp": "2026-12-17--20",
+    "mode": "full"
+  },
+  "CN012": {
+    "file_id": "1tRzJrwhajlE638v1YUE0hyg4g0fTbxYa+1bq-4OrGW0_TAWl23mUBC5OBF3V8zFTz_",
+    "sha256": "9c9c571fb2cd7d6dd00483ca875947b79d67faba12a22cd3ec5804e501930cf4",
+    "name": "20261217_21_EP12_COMAC_C919.html",
+    "stamp": "2026-12-17--21",
+    "mode": "full"
+  },
+  "CN013": {
+    "file_id": "1ktomvr6smakLkc5IVbAEn6bBzxnRalGr+1H-iMWM9lhRYIrh7wk-zSKeOolv4szSWu",
+    "sha256": "f56d78f81d4702f0e8d7c04fbf1dd14ff2f74ec14b4167d7add457497a874517",
+    "name": "20261217_22_EP13_J16_FlankerN.html",
+    "stamp": "2026-12-17--22",
+    "mode": "full"
+  },
+  "CN014": {
+    "file_id": "1pP8J2hKYkuCr1k8Hze6JX85KjyRo02YX+11w_SoQ64eiV3TFD_AjvHybaV_zCECxbE",
+    "sha256": "fa0ea85b989ec2735436a0655bd5fdcb4bd71a21ae25e17ff2dea4254584fa5c",
+    "name": "20261217_23_EP14_Type075_Yushen_LHD.html",
+    "stamp": "2026-12-17--23",
+    "mode": "full"
+  },
+  "CN015": {
+    "file_id": "1SnQSXlvPt_WxSfR6g4-POZ3dPUrhMfrm+1B1Y5XY2M96PLBnBfE8lVWJNKUqQiSfAk",
+    "sha256": "47a054c33f3ae3fdd56edeb00606f19d2bdcd7da624aa75c1ade905c7adf9f78",
+    "name": "20261218_00_EP15_ZTQ15_LightTank.html",
+    "stamp": "2026-12-18--00",
+    "mode": "full"
+  },
+  "CN016": {
+    "file_id": "1GoL8hvtn7kKFulBl7OXIdVYK-ohkLNqv+1VdF4ant9TAObuLXm-pFwzJ5NUgXuxVKZ",
+    "sha256": "20480445deb706887f5842717fd68ede91e43f3b909288d322f5345791945353",
+    "name": "20261218_03_EP16_DF26_IRBM.html",
+    "stamp": "2026-12-18--03",
+    "mode": "full"
+  },
+  "CN017": {
+    "file_id": "1Yo3uOEkIyCv3cYodhl94tV-bj6rcIt4_+1oUfuUHxyFi_brSdXo_3Y0qvLmlA5Sapc",
+    "sha256": "87354db18654c3d2fed796e25337e62939a3f21c40ea88824fa01d43c6d13a25",
+    "name": "20261218_03_EP17_GJ11_SharpSword.html",
+    "stamp": "2026-12-18--03",
+    "mode": "full"
+  },
+  "CN018": {
+    "file_id": "1UBhv7dMns4mjtSITp1HxGnnL6fhVerYk+12QFRTBZi2sxE4X6BmH_fmjjUG1kcK_HV",
+    "sha256": "df03a54209ec6f18d52161aebbf7eb3508f224077a4131c6986e4c6448e60680",
+    "name": "20261218_04_EP18_Fuxing_CR400_HSR.html",
+    "stamp": "2026-12-18--04",
+    "mode": "full"
+  },
+  "CN019": {
+    "file_id": "1aNYlM19-ik9V7Y-A9P4UtoNrBoXv62RT+17hoKctqD86AiM5opsuRXPPdSFnWqfuxq",
+    "sha256": "edbe4477429a8feafceb209f3b416da818b8a55585527138f20a9a0e24b707db",
+    "name": "20261218_05_EP19_J10C_Firebird.html",
+    "stamp": "2026-12-18--05",
+    "mode": "full"
+  },
+  "CN020": {
+    "file_id": "116W9M4wMnwGLlz1G3uMNWnVnUW3rc_30+1wH0Y3ysgCTvzXwFAFTyqQViY7pdJjrsy",
+    "sha256": "fd2931096f1677a00ecd23e4909b68107b3e45138f2390805e8ed12573e28230",
+    "name": "20261218_06_EP20_Type094_Jin_SSBN.html",
+    "stamp": "2026-12-18--06",
+    "mode": "full"
+  },
+  "CN021": {
+    "file_id": "1FEaCZd-O6o_b5eBIPHZyyW-PguoIC3-x+18tbMmma5phlzfo5_yzEeGDuTL1QuQKzk",
+    "sha256": "1bed59921ca8107196bd20f5049588dc6b83a1bbc4577ea5455fecbfc627cfc8",
+    "name": "20261218_08_EP21_ZBD04A_IFV.html",
+    "stamp": "2026-12-18--08",
+    "mode": "full"
+  },
+  "CN022": {
+    "file_id": "1HcCOMBiKZnUAQt7epd7OHjAHHCwCY_OB+1fIBp0ik_FIwYDACkhK3fuXuDPPSsPOA2",
+    "sha256": "1a6303a6b048e0702efa758e3f1518a73943592db5f717759f2b36b2fc46c73f",
+    "name": "20261218_09_EP22_DF21D_ASBM.html",
+    "stamp": "2026-12-18--09",
+    "mode": "full"
+  },
+  "CN023": {
+    "file_id": "1BfoMhTgJ14Tz5ParX16rn9nXmHvraXlZ+1FvouTkHWX_lQFzld_vHqNrIg_3QleHns",
+    "sha256": "021e19d3d5ec1a4488ae3a6d6214787290b97d876640894188fffe3e8bd0f42c",
+    "name": "20261218_09_EP23_WZ8_ReconUAV.html",
+    "stamp": "2026-12-18--09",
+    "mode": "full"
+  },
+  "CN024": {
+    "file_id": "1FCUREUVxU1hYtl2ImWEznozlEXzRizTc+1r2z4Mj3CCBUcwYrtNfaTEHt-5IEZJQ7v",
+    "sha256": "012248f134c7a0d16f603d939485e0376b7989ca8a30bb0dcaedd21d08aba6cc",
+    "name": "20261218_10_EP24_BeiDou3_GNSS.html",
+    "stamp": "2026-12-18--10",
+    "mode": "full"
+  },
+  "CN025": {
+    "file_id": "1rz7VGx9wG7FN_w5inIc5n9Sa3uIB8lon+1nFVEfI4DTyAaB6IZn0-8NPkAiK1gIIrw",
+    "sha256": "3af0f94343f7446c0f6509e5f8ada600d0d0b6ae66aea7841efc664a9d1ecfe9",
+    "name": "20261218_11_EP25_Y20_Kunpeng.html",
+    "stamp": "2026-12-18--11",
+    "mode": "full"
+  },
+  "CN026": {
+    "file_id": "1d5NcliQILIelw2cvdixk_u0TKBWtSDfx+1HT9z0cZ2YbgNgCC2wY9RDTGr3BSFrYsV",
+    "sha256": "bd299e6ca787a6970297894ee37dfa17a48e39f863b27ef5bb466661c8f11c05",
+    "name": "20261218_12_EP26_Type052D_LuyangIII.html",
+    "stamp": "2026-12-18--12",
+    "mode": "full"
+  },
+  "CN027": {
+    "file_id": "1ew4nqJkXQ6btMMjli-dwoW77NRZ40HYj+1IlRqbUvR3nh68Ol7P0HZ-qH2HpE3eCTP",
+    "sha256": "3db839acb4e0fe25402ef49adc8defceeab6bcb5d176bccfd489622dc990a96e",
+    "name": "20261218_13_EP27_PLZ05_Howitzer.html",
+    "stamp": "2026-12-18--13",
+    "mode": "full"
+  },
+  "CN028": {
+    "file_id": "1GyFMejCKeGEY5TTG4IWkFkZ9O8NPGP1q+1X-QAwJBkyB7KvmB99-_YM9SL0qt91TRw",
+    "sha256": "44548257ff97c3cd21268815984ebfffe0766da4d56d27c2dc89bb95d19746e1",
+    "name": "20261218_14_EP28_CJ10_CruiseMissile.html",
+    "stamp": "2026-12-18--14",
+    "mode": "full"
+  },
+  "CN029": {
+    "file_id": "1fzR8Fd570X1jYbkDsBPHe2Kc4vaGz_LZ+13huWhjvNnTRcxJCSQilQUmEUqnRE7Bug",
+    "sha256": "11bef219f824b9f7e6196339ed14711d72d176b7af5837069743fa692feb4bca",
+    "name": "20261218_15_EP29_CH5_Rainbow_UCAV.html",
+    "stamp": "2026-12-18--15",
+    "mode": "full"
+  },
+  "CN030": {
+    "file_id": "1m-syUs493wadjxFNXN56o0nSO6bMuym9+1iKC4LMyAn6O-ctFnum0rMoV1YttMMKBG",
+    "sha256": "e7ba2707a3e837f5d0312bce2766a3c2eb9cf2a387907bbe1393cadbfbf7852a",
+    "name": "20261218_16_EP30_AG600_Kunlong.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  },
+  "CN031": {
+    "file_id": "1DXrXuZ0WalPEVpPlFN4w3kk3hpWdFmtd+1U56u5Wb4nn9LDK9tEdSGgw0SkT5thvls",
+    "sha256": "471d113338516fca199b3cd9ec7646b7360d126b62b801f10707e223b6723a9b",
+    "name": "20261218_17_EP31_KJ500_AEWC.html",
+    "stamp": "2026-12-18--17",
+    "mode": "full"
+  },
+  "GEW001": {
+    "file_id": "1qWqn1KVOYIcNvytpfMnuxOliAa5wlXj3+1a2WhRjVF4neDMUJWe82nKTFY552RDt-7",
+    "sha256": "01022d6faa9d8319cddac9e596932b33ae292c872ae8e767b16f764cf6ba5790",
+    "name": "EP01_EA18G_Growler.html",
+    "stamp": "2026-12-17--11",
+    "mode": "full"
+  },
+  "GEW002": {
+    "file_id": "1Bhn_cpHzgnC1LvFeiBxibpVYIkw9-L5E+1Hxu_fM7ey81FB_0i4Y_mC4_zON4AwbsU",
+    "sha256": "316bef2a4486f795ec1410a780f2a7d930365673cde5c3732d4bfc731bb212d2",
+    "name": "EP02_J16D_FlankerN.html",
+    "stamp": "2026-12-17--12",
+    "mode": "full"
+  },
+  "GEW003": {
+    "file_id": "1M02j0HhZsvtG9yB5yxnHA2VrzjFIwEKo+1U5-XwLoZGM0q_DNfLpYOxjIh8ZB4FcBh",
+    "sha256": "010374c3e4850bc0ca60d0f1f71c75c6c0c84a8ce7b13a64697f7d803895a1c7",
+    "name": "EP03_Krasukha4_1RL257.html",
+    "stamp": "2026-12-17--13",
+    "mode": "full"
+  },
+  "GEW004": {
+    "file_id": "109bwta81gaHPIePulXto74TyQNzQoT15+1Xy5KneDhQU0P5AeG9f5ctX-PnzzHjYcF",
+    "sha256": "806821f8ab70edf6caf3ada2961ed45bb93b65096f09ce7b5d0c7e20baeeb383",
+    "name": "EP04_EA37B_CompassCall.html",
+    "stamp": "2026-12-17--14",
+    "mode": "full"
+  },
+  "GEW005": {
+    "file_id": "1doPYGOQslRMc7N6cRd9AwC2EmRPi9vqh+1nnsKSrrnxF3EcDdC9oq73RrhPyKOWl34",
+    "sha256": "b38e22d33da3a6d9f2c5a581a09740f8f0cd9e33eff021b3338c7beb2b56bbc2",
+    "name": "EP05_Type815A_Dongdiao.html",
+    "stamp": "2026-12-17--15",
+    "mode": "full"
+  },
+  "GEW006": {
+    "file_id": "1ByVab0bqRV0XRuDkmpQhrI5kSCkuUMMt+1qtwi_go2X7s22-UbQTLTm1Pgd21QYcmk",
+    "sha256": "38de2077cf1f11dfcc333bcdcc533615e1f6c8077499f5b631a18fc36597bbff",
+    "name": "EP06_Eurofighter_EK.html",
+    "stamp": "2026-12-17--16",
+    "mode": "full"
+  },
+  "GEW007": {
+    "file_id": "1B7KSRvUKQJzF7CHLaqz2ax7JdPxNnmMX+1zJapH8whprzfG0VYV65i5Wtb6P2EuYmU",
+    "sha256": "3a0c353b1c0b8205ab2f73b50f98fd23ce485a4bcee8acc1b5b4faade534a38e",
+    "name": "EP07_IAI_Harop.html",
+    "stamp": "2026-12-17--18",
+    "mode": "full"
+  },
+  "GEW008": {
+    "file_id": "1RyUZGlvTFmocy8LZo5yqFKu0i6-ZLKJt+1vxRwlbw9MrLLiEW2svtuSksQppuBua6y",
+    "sha256": "0c543ef0d379da0ce562a5de33f0ee887e0bbb8fcded9f4c6b2f669c9cc3e060",
+    "name": "EP08_Kawasaki_RC2.html",
+    "stamp": "2026-12-17--18",
+    "mode": "full"
+  },
+  "GEW009": {
+    "file_id": "1mRSDBXoUvFyYoEAteNMidBZC-WwTxDZZ+181kYMIo7tPiPYcVWsbsdOLPVHYUD78-r",
+    "sha256": "668199010ee2436b599e25315ebc3006d5188593ba8c83cbcc9513588b2d1d5b",
+    "name": "EP09_USSF_CCS_Meadowlands.html",
+    "stamp": "2026-12-17--19",
+    "mode": "full"
+  },
+  "GEW010": {
+    "file_id": "1k3XuILeaDsOXmIfKfnI_9-MY-2dbsVFY+1WtD3TSBSIVvzVHVl1rxHkL96-klInuW_",
+    "sha256": "e8f65cad706a235e15a111c4ea809fd5f4c7a75dcf42f79246b6420c4d81e4d4",
+    "name": "EP10_RC135_RivetJoint.html",
+    "stamp": "2026-12-17--20",
+    "mode": "full"
+  },
+  "GEW011": {
+    "file_id": "18hM9poF8CX7NbapIubVkihvKIIFN8blQ+1yx0RzVb0C0gu89xdeqYj98XSXzZdn9g0",
+    "sha256": "a6bc978e2499a9219ad8c5c2cdeba804a4c0abc8cd818a2037d30e9402bd2031",
+    "name": "EP11_PLAAF_Y9G_GX11.html",
+    "stamp": "2026-12-17--21",
+    "mode": "full"
+  },
+  "GEW012": {
+    "file_id": "13gDl5s6cJ8ZYIsny9peMyoEvbcWowLIe+10cimalpFye2iifKLja_c4fLhTMDVcQrH",
+    "sha256": "9f6f41c9564ef6eaabb1a91a9e48a01660d53d707407d0fd5b00155e9f0d6bd1",
+    "name": "EP12_Russia_Il22PP_Porubshchik.html",
+    "stamp": "2026-12-17--22",
+    "mode": "full"
+  },
+  "GEW013": {
+    "file_id": "1M2h5IxQpZRRQAEsYzTMPb5zRKl10Xoyx+1ne-GKfZJ2SqSziulghp-3ghhbnGU5Ssk",
+    "sha256": "b88fac01f19bf74f5d08a74496842fc8858fbd372cc409b0c9c9859a10f5ed0f",
+    "name": "EP13_USAF_ADM160_MALDJ.html",
+    "stamp": "2026-12-17--23",
+    "mode": "full"
+  },
+  "GEW014": {
+    "file_id": "1oI5U6fc8OPT5bhcjIxh5pStb_ZkHCncn+1VhKKlXsnXaNJSyNnQ6YfqR_5g1FpJK5r",
+    "sha256": "5c880ddbf6f118a2a2193ea7bb0be54e7c4dc92376aa1fd2fa9ca8559244dde2",
+    "name": "EP14_USN_Pinckney_SEWIP_B3.html",
+    "stamp": "2026-12-18--00",
+    "mode": "full"
+  },
+  "GEW015": {
+    "file_id": "14dd6JeUTLjrRDvG_Sra1qFWtmQyGqWzX+1gVDS2OePVbWIR7sEdLZC4DPHHC51MlY3",
+    "sha256": "c94c732bf8d773663a7dcfa195b8ead78eacb6011ca0501c00ff35b7f2c264f1",
+    "name": "EP15_IAF_G550_Oron.html",
+    "stamp": "2026-12-18--02",
+    "mode": "full"
+  },
+  "GEW016": {
+    "file_id": "1ab2fXPAX37lmvMM9m11aKgM4CN6IT8bR+1ge_EkVsrfV2ovwL1m90mviOnVquGf7oM",
+    "sha256": "a3df31d58774df7e0a510a97d9174d391a72f0d56906df06f553874671db60cd",
+    "name": "EP16_Russia_R330Zh_Zhitel.html",
+    "stamp": "2026-12-18--02",
+    "mode": "full"
+  },
+  "GEW017": {
+    "file_id": "1vtre_lgZH7sKmCQjLFpNAv6UjJlkR_yP+1_Q2eRiR-ICei6MQWGsuUwHtsLOv0p6Uv",
+    "sha256": "e687a31dd63c4e6264fb80806d7d97d5a8dde2fe783c56cb36f31ae0de08061b",
+    "name": "EP17_USN_MQ4C_Triton.html",
+    "stamp": "2026-12-18--03",
+    "mode": "full"
+  },
+  "GEW018": {
+    "file_id": "1n2uPCAs7TzMiVhAv9fq-dh01R7gBOzCU+1mPzAitb4HaDyVNHjhedQCuwkLkggDyp6",
+    "sha256": "089983125f52f64b1afa629a1484cdab065b64c9a8a10c6a61708a41b8630b3d",
+    "name": "EP18_France_Rafale_SPECTRA.html",
+    "stamp": "2026-12-18--04",
+    "mode": "full"
+  },
+  "GEW019": {
+    "file_id": "1q0qJpoNn2FWEKWusejpTHa6e6Zx90cKB+109i2G07Mw07t4qW_u8eOEXhzaTdiE_YA",
+    "sha256": "4d4c279c60301ae6b026fe83d31668fb8c9053ccf8fd383399e64ef9bb35e774",
+    "name": "EP19_US_F35_ASQ239.html",
+    "stamp": "2026-12-18--05",
+    "mode": "full"
+  },
+  "GEW020": {
+    "file_id": "1nlCDDELttqRv4DVhA1Gcds7VqyPsnGsi+10e3o9Ei9iVD5mPLqPPbgElr2ujuQ0KCt",
+    "sha256": "80075be33ec215e3e3b50d218640a3dab936e53f19e610c7adb12ad806f938e4",
+    "name": "EP20_Russia_Mi8MTPR1_RychagAV.html",
+    "stamp": "2026-12-18--07",
+    "mode": "full"
+  },
+  "GEW021": {
+    "file_id": "1Cdaa4xZHw8Ebg9rMvwFPYhZS6Ii1bPpD+19pz79AbScil36ZD66JsuqzbI2RRDKR8U",
+    "sha256": "839e62819291d28b9c96e46c2632a1906b941f9e763ccf9483adf5359665ba0a",
+    "name": "EP21_USAF_F16CM_WildWeasel.html",
+    "stamp": "2026-12-18--07",
+    "mode": "full"
+  },
+  "GEW022": {
+    "file_id": "1_0E2svPODZbdImpaDBnGDerr-WyOoxzq+12n-4KT6pIx5R2-nAVkaxkc1P6fsQVa2O",
+    "sha256": "bef4e888230b91a64aa3c442166e135433164385c357b2cfb6b2a4ade118216e",
+    "name": "EP22_Russia_Project18280_YuriyIvanov.html",
+    "stamp": "2026-12-18--08",
+    "mode": "full"
+  },
+  "GEW023": {
+    "file_id": "1IsCFhVSvhHi8qsBNIOfTj1ZKPDtwy3LW+12FZLgjbZbfw3dNZvtok75dY98Uc6xCxJ",
+    "sha256": "23423173fa30eecf5ede0a1be0e61b34071203aa08a54f3bfd46f03ab0c40ee3",
+    "name": "EP23_USN_EA6B_Prowler.html",
+    "stamp": "2026-12-18--10",
+    "mode": "full"
+  },
+  "GEW024": {
+    "file_id": "1jE3-6pvod10VAdX-UHvuDI85QAQvWZML+1FAxAGhu3wLYz6-Yrfxlwm_vb9Z93Um_i",
+    "sha256": "c745e98b58b69ed8795cd8a6de840d0d5c8e442c3d0290623e7e25ccfc86f596",
+    "name": "EP24_JASDF_EC1_Platypus.html",
+    "stamp": "2026-12-18--10",
+    "mode": "full"
+  },
+  "GEW025": {
+    "file_id": "1OMsgEB_zMwddDJHEOhDs7EsBTirVfJvC+10vAauGFT7AGDtbFKrBzgQW7v7CClTcj6",
+    "sha256": "8d2e8d4c35cf6f666458284049fb05be51d6805e4adcd22eeb46ae5b1608d25d",
+    "name": "EP25_Saab_GlobalEye.html",
+    "stamp": "2026-12-18--12",
+    "mode": "full"
+  },
+  "GEW026": {
+    "file_id": "1YVv0e2x_a8Q5-yNT0pi4VefDRqzwMDcn+1cfJ6Qjfk_3pCc_2uLlNFGdZHZeiZloIM",
+    "sha256": "d1a0d111480c37d8d42fb337eae493623516f9c673e7db9a1753e3abfdc62bb9",
+    "name": "EP26_PLAN_Type055_IMast.html",
+    "stamp": "2026-12-18--12",
+    "mode": "full"
+  },
+  "GEW027": {
+    "file_id": "1fwaUETKIyhwnsziVPuAU8Nx8pDCHQjog+1AWB6sZT7xl8MqwAybq-DHky9LwQsRJu_",
+    "sha256": "d90f2ab19e13cb8f3e7cd00db4c6e7229e9f5802f985ad0ae876301baef1ca2f",
+    "name": "EP27_Russia_Su34_Khibiny.html",
+    "stamp": "2026-12-18--13",
+    "mode": "full"
+  },
+  "GEW028": {
+    "file_id": "1A5z4amSF-pQ0R0iem-eK2d342z18J4n7+1x724w-vnuj5BUJDT8t4fDRFCUjr_4Ig9",
+    "sha256": "648997f714938bbf5cb10633308aec4c4528bab52a0031d47790bfa2e4fb138c",
+    "name": "EP28_USAF_MQ9_AngryKitten.html",
+    "stamp": "2026-12-18--15",
+    "mode": "full"
+  },
+  "GEW029": {
+    "file_id": "1aYpHWix1tC-q2BcM5xHWn1l4egM0zrOK+15Cy-DkMs9c_aynNfKYsAZ7QEHFpjtdWR",
+    "sha256": "0e8f2ba02f728c61b08137df04518e6692ab8f9cf3d86d6d32dae7abed5625eb",
+    "name": "EP29_Czech_ERA_VERA_NG.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  },
+  "GEW030": {
+    "file_id": "1wonOg3LpE2M7x4CKxZa4qa58LmFI51bv+14V759LHbtqyTBC2L4VQH6VGXOEfq33Pq",
+    "sha256": "2138670aed483aa965bee8b2941345b00dce25847caa2f920f1c4939eec0dd9e",
+    "name": "EP30_USAF_EC130J_CommandoSolo.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  },
+  "GEW031": {
+    "file_id": "1lRO_MO3n9AtzVS1gLa20YKnWEQqlEK15+1BVDa3lH1t7-pVhWwIz5VdUj52lFRFfgv",
+    "sha256": "4dd12a61e693bcff2e4b266be80cadc9f9f77594142e5eef0b21892b37221717",
+    "name": "EP31_USN_E2D_Hawkeye.html",
+    "stamp": "2026-12-18--17",
+    "mode": "full"
+  },
+  "EW059": {
+    "file_id": "1ZJbHlThhbzEL7vgfa_EgyjkDyR9PoHw7+1HhHei1kxggZaszICmfTDNYZCyu79zFPL",
+    "sha256": "2d74107202969a80d7943f412abd0c48dc9644526f94989b0844fc25b511d424",
+    "name": "ew_brief_18_quantum_timing_networked_radar.html",
+    "stamp": "2026-12-17--12",
+    "mode": "full"
+  },
+  "EW060": {
+    "file_id": "1g4OyHlFKKdM20V-0voQdYS3xY2svLgbx+1HfPhF6ycsu7oyWIF-6a43G6QpbsUluAV",
+    "sha256": "ce3441105b0f0baf07734d8e86236ce6d7f5ba6c6873578b8f1099d8fc07a538",
+    "name": "ew_brief_19_othr_ionosphere_hf_ew.html",
+    "stamp": "2026-12-17--12",
+    "mode": "full"
+  },
+  "EW061": {
+    "file_id": "1OJh-Gvw7fbBVS4vYKY3w58bcFJnSBrgh+1SwS0O6bfmBXyi4xdEUDhhvmE9WPdY5HU",
+    "sha256": "349c35eb3acc71eff697e5324edab750938a8d9ad9e9a0d62ba84746e25a480a",
+    "name": "ew_brief_20_rtsa_poi_iq_streaming.html",
+    "stamp": "2026-12-17--13",
+    "mode": "full"
+  },
+  "EW062": {
+    "file_id": "17mu7ceUm4ssZN9Cjamzn2Q8ye65CsYNx+1cO6VIgwSh-KovDDsygllG1jMER17Nhqi",
+    "sha256": "d1f44971e03132211c80f1af595fc07443a7b3a82a417dd04ed5b22a76525df6",
+    "name": "ew_brief_21_cuas_dome_udav_ka7.html",
+    "stamp": "2026-12-17--15",
+    "mode": "full"
+  },
+  "EW063": {
+    "file_id": "1c04C48gCxZCsEEH6P6CYldnliNESuc9o+1x1GVxEbZVprAXv61cTp9B-rd_dwfvfc0",
+    "sha256": "fea55be7b2e0a8f86c7abf05a9d8e483245756537f400abd941b78166fca6bc0",
+    "name": "ew_brief_22_hypersonic_plasma_sheath_ew.html",
+    "stamp": "2026-12-17--16",
+    "mode": "full"
+  },
+  "EW064": {
+    "file_id": "1yy1FEAlxGB7Ps3Co91pDsoJjILdTzVDG+19vpmSG4WcaMmbju_vdXhZdIjPiLUy4RS",
+    "sha256": "d474fb8f5a9305806f393735def4cc255fc401f8294b1b69ef8b2019379cbd56",
+    "name": "ew_brief_23_programmable_metasurface_stc_ew.html",
+    "stamp": "2026-12-17--16",
+    "mode": "full"
+  },
+  "EW065": {
+    "file_id": "10w7CmyySnFgFTihCxTfswCpEbrz-zs2q+1v_LZJyZ4M-Mccl7hi-HMuvrz9UP-UOly",
+    "sha256": "23e9e2a323cdc170daaf7348f412243849862113d14cf70cda67a7cf220ddd81",
+    "name": "ew_brief_24_submarine_esm_evaporation_duct.html",
+    "stamp": "2026-12-17--17",
+    "mode": "full"
+  },
+  "EW066": {
+    "file_id": "1ZIsgra-9jqYw9Ty79Q7YNz4IEDoE9Ty0+1mcVtNHJKPCUjVRXc21spBayHichY17Yn",
+    "sha256": "737dc2719100c3e41460781a8103bf95497e8c4d6d09246c5bc57ba537e7fcde",
+    "name": "ew_brief_25_polarimetric_ew_crosspol_jamming.html",
+    "stamp": "2026-12-17--18",
+    "mode": "full"
+  },
+  "EW067": {
+    "file_id": "1Khnv7b9cr5W8Ubgz8ypeGVdJ4NGtaLWx+1YYioSnVTalHyG8qdoVpKk8GhbF9P_1og",
+    "sha256": "33c056bb94828ae60663a04d7d57f75dcc74d5e4979bfa09dcfd5519caa69dd0",
+    "name": "ew_brief_26_mmw_atmospheric_window_ew.html",
+    "stamp": "2026-12-17--20",
+    "mode": "full"
+  },
+  "EW068": {
+    "file_id": "1uPiQKvT7vmTFYzsOmaBHCPPWGzM_bH1o+1PgCDaox0ZDMR5rSex1jkecJQ2ksw6c32",
+    "sha256": "6b0301d1c1c26cf4385e1f71891e8bc00ac5159c2a77989f21b92391369440b9",
+    "name": "ew_brief_27_rf_cyber_takeover_cuas.html",
+    "stamp": "2026-12-17--20",
+    "mode": "full"
+  },
+  "EW069": {
+    "file_id": "1yjiJuKiZ9UraToGa3m2EXE2HkAU1QAwY+1QlhMy7SqTNzzVWqrFZDX_DMMUJ4Qd_v1",
+    "sha256": "d20c6337afd82dbf342d0f723f54e0594343f6e7b038607010e61a9321e2fd20",
+    "name": "ew_brief_28_4d_multibeam_tot_ltamds.html",
+    "stamp": "2026-12-17--21",
+    "mode": "full"
+  },
+  "EW070": {
+    "file_id": "10nunhzlCWdQC804cZLlsJcX3_XTmlGUL+12u6_R7fRw5ZdgeUcbnqnXXMhqlYdAdFO",
+    "sha256": "213091fde574f641be2aff38c6532236966181aa31809318b358f0b9617da5be",
+    "name": "ew_brief_29_leo_rf_geolocation_tdoa_fdoa.html",
+    "stamp": "2026-12-17--22",
+    "mode": "full"
+  },
+  "EW071": {
+    "file_id": "1YDnGbgXPyCeet51YNffO4pkdW2Z5pbBz+16YCPkpPPR9qaJUGLRRDkLNbrUe0Qm8rp",
+    "sha256": "8b6ec832e0a34e080ed857171df1e632f0dbc237cd1f18ba1ef803e474134a94",
+    "name": "ew_brief_30_fso_lasercom_oisl_ew.html",
+    "stamp": "2026-12-17--23",
+    "mode": "full"
+  },
+  "EW072": {
+    "file_id": "1B4R97n6rjnOSvzkht3c-WfIHev2cys-S+1_4gyRG0YBvURvy8rGIWrAUe_HUznirbq",
+    "sha256": "9b2dbb383d8a440a362a011e97aa8c3f391dc30d9006b34e64cd68368bfccab4",
+    "name": "ew_brief_31_fda_mimo_mainlobe_drfm.html",
+    "stamp": "2026-12-18--00",
+    "mode": "full"
+  },
+  "EW073": {
+    "file_id": "1sYsAZ9zCNLLVSx-JLhlTA3mP5-M1gRgt+1DlfFkf4yn3uodG7nAEvEJUAT_8QQIcy9",
+    "sha256": "09fe0a46f008a9a57274618be8028525183ff2bedacf42822bf7b3404946b3b5",
+    "name": "ew_brief_32_iff_mode5_isls_fruit_ew.html",
+    "stamp": "2026-12-18--02",
+    "mode": "full"
+  },
+  "EW074": {
+    "file_id": "1MXB1tLb4W4-n7bymBRL2UXaSuzKMeeMV+1EXrN_f-ebedhD00Ze4ebXsCHxIQUZMZY",
+    "sha256": "aa5eb3fef09f7d74b55ba84d80c0b8037e03a45d48a06045e36b574cc4400425",
+    "name": "ew_brief_33_digital_esm_music_superres_df.html",
+    "stamp": "2026-12-18--02",
+    "mode": "full"
+  },
+  "EW075": {
+    "file_id": "1-cimzy9UQCjbKMxxhnHlCFfAr8REFdI8+1-9uwLWLrRWd7Z27KtzCApGeyLTQ8jTL8",
+    "sha256": "0279bcfbf50e8d45f97f5222e2cfb5ee1094dfff1073a427a1b385c5ac8646c0",
+    "name": "ew_brief_34_gnss_osnma_tesla_meaconing.html",
+    "stamp": "2026-12-18--03",
+    "mode": "full"
+  },
+  "EW076": {
+    "file_id": "1KqZlupycCkPh4sm-e6NBm8CT1-YOEeQQ+1HcH5FQqvRlImCD-nXU3mCZo64JjKoFPZ",
+    "sha256": "30b87f2f3e98f6c65977c7fb3bea43a0e51401255a8e6ee4fed5eb00f76ae343",
+    "name": "ew_brief_35_vlf_tacamo_skin_depth_hemp.html",
+    "stamp": "2026-12-18--04",
+    "mode": "full"
+  },
+  "EW077": {
+    "file_id": "18XejGuZqDkOS3Y1Vr-cnig9MoRxN9Txz+1g_vRXi6VDNSPSo9qa576Tauf2i1KSP8X",
+    "sha256": "8d16a6c1c0eee1ed460daf6064dd1b8a609a3d7e12302c125ec7d83800a3b638",
+    "name": "ew_brief_36_troposcatter_blos_ew.html",
+    "stamp": "2026-12-18--05",
+    "mode": "full"
+  },
+  "EW078": {
+    "file_id": "1HE_uTp7ZKjChU7dLRF5K5LhSzFD02CuY+1bTt4gQLgCK-CNBI8IZd-gjNro-hFwVde",
+    "sha256": "ac2138cab0b6fa71873a80d31909fceb907e67b945fb953724bc4f91664cbbea",
+    "name": "ew_brief_37_cyclostationary_lpi_dsss_ew.html",
+    "stamp": "2026-12-18--06",
+    "mode": "full"
+  },
+  "EW079": {
+    "file_id": "1aQ290jd30k5m3-8H2HE7KkzoUQkdEYSw+1fblICdgSUtA57Uy6cie-FejHNJUat4nM",
+    "sha256": "cea1d93849387af38ee7c1793279e4babb1b388b3e6d3186b6910a4ce02b3697",
+    "name": "ew_brief_38_isac_6g_ofdm_radar_ew.html",
+    "stamp": "2026-12-18--07",
+    "mode": "full"
+  },
+  "EW080": {
+    "file_id": "1UhexXdQ4ck60Up_UC4bkbb_WpT0G-TaG+1cdvsrm7uPY-jXyXIW49UEPqoHTpYSx-1",
+    "sha256": "bd19f6a933846c0cd5bb98338a89640c92f2c941909fc410fa08e64a0028c540",
+    "name": "ew_brief_39_noise_radar_nrt_drfm_ew.html",
+    "stamp": "2026-12-18--08",
+    "mode": "full"
+  },
+  "EW081": {
+    "file_id": "1EftUB_qdt-eBwFBBZu0CoGOEbjIWQ6LC+1InXqnG9HEMoP7XpI_ojsdaLL9KL-pr4Z",
+    "sha256": "1a1e2cab1e9882b480db81883cf0c210f98eea0c171a4da34abff8602f2aded1",
+    "name": "ew_brief_40_othr_skywave_ionospheric_ew.html",
+    "stamp": "2026-12-18--09",
+    "mode": "full"
+  },
+  "EW082": {
+    "file_id": "1gitE4RhTcH0tAvEsvVxKu38CBuWEaT-i+1KG8NpMmzNw0Lw6ZCGGfrlCqAqp-h9R7T",
+    "sha256": "b83f02dab3c96d14d8d40621c5380963d601a4d93fc8cf5805bc26d69e6465fc",
+    "name": "ew_brief_41_undersea_acoustic_relay_rock_lobster.html",
+    "stamp": "2026-12-18--10",
+    "mode": "full"
+  },
+  "EW083": {
+    "file_id": "1611gpjAH-SrjVOlGUIjWvKVHCZELf44X+11HUdui5Schmsmt-CC_2U3mRoRGAMLGS_",
+    "sha256": "8a46a4d7dd01932003270215bee782d561ac09a61bdae94c42f139030d69ee7f",
+    "name": "ew_brief_42_hel_thermal_blooming_cuas.html",
+    "stamp": "2026-12-18--11",
+    "mode": "full"
+  },
+  "EW084": {
+    "file_id": "1VzA6oED2-OUW_Q2xhXt2U2GdCOztyIHt+1wMAD_Prmc9XGbqQmxhcEMcLcY3ZtOgJV",
+    "sha256": "25fbfca74e1d06e84f257f0cdaa74ab0ad0597b11fb93a53095d4f03aa818725",
+    "name": "ew_brief_43_proximity_fuze_ew.html",
+    "stamp": "2026-12-18--12",
+    "mode": "full"
+  },
+  "EW085": {
+    "file_id": "1Qz4z2qRLz00eDcG_nISxrfLS508-IRnw+1G_iDHY0hHbesM0giY7okZhFyIdDnxMP7",
+    "sha256": "be4a831d5b926f9c3107b82ba9c4f02d4376cbd826a039b08bda87b7be753449",
+    "name": "ew_brief_44_tempest_emsec_displayport.html",
+    "stamp": "2026-12-18--13",
+    "mode": "full"
+  },
+  "EW086": {
+    "file_id": "1w5LyLBekp4bLjhh_2Oitk71tMyb-Zysu+19GRMGDuCtOu7TlvnEOgiK5oMh5-ZveDV",
+    "sha256": "b765708db0cc14147559e8961e25bd33adbd7d231d6e40c7736878462c880d34",
+    "name": "ew_brief_45_terrain_bounce_multipath_ew.html",
+    "stamp": "2026-12-18--15",
+    "mode": "full"
+  },
+  "EW087": {
+    "file_id": "1F9mMG0ulhNuOU-ncQfv2Ae7kG6wZYbSw+14vNUnJBpGR7Y_NK1zCj-2Ps8TEf-WQox",
+    "sha256": "92f672fb0264f1e4d39925c3c8308fb934b85db87517e7f7904ccf21c72f59e3",
+    "name": "ew_brief_46_ibcs_ifcn_dispersed_iamd_ew.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  },
+  "EW088": {
+    "file_id": "1oWjbmsnQexO8TkcBZc6i80p8Ts-nIiyn+19O9q2XTfxU9VREGoIkHeoKc9K_L1F76C",
+    "sha256": "4153155dee432c2456c692342c7c908e350eb7fae95eb7b22c53c3ae14de4da7",
+    "name": "ew_brief_47_vehicle_cfpv_dome_ew.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  },
+  "EW089": {
+    "file_id": "1UNxF1lvGZbniIRo0HkKMp16mczl07IB_+1ZlaakhHUM9O7bie2eIhfJWkeYl03YFf8",
+    "sha256": "0b5239c66b082ae4bf0bba588d1b07b557f5eb1da175568b8d26612f1dd3b60c",
+    "name": "ew_brief_48_hypersonic_plasma_sheath_ew.html",
+    "stamp": "2026-12-18--17",
+    "mode": "full"
+  },
+  "K055": {
+    "file_id": "1ynD1oE7od4doiJj2IyhtNky6jVCgaR7i+1Td1fuHH7bigxzpRJFIp2_SWH7VqJLhzP",
+    "sha256": "bdcfe6c47ed15151edecc106c7b8796f10fd8b36eca716329094a89e60eb8503",
+    "name": "20261217_11_EP42_nyquist_sampling_aliasing.html",
+    "stamp": "2026-12-17--11",
+    "mode": "full"
+  },
+  "K056": {
+    "file_id": "1njYHyviBeuCP68SgeL1jTNMPY0Rrmmto+1Fn1Nzl6KIKQZ1yScCnNYZTGL1MoqToD8",
+    "sha256": "421234be9f0d5ed611fa78795f2455fe99a18c4980218b7d09f906611660153a",
+    "name": "20261217_13_EP43_jevons_paradox_rebound_effect.html",
+    "stamp": "2026-12-17--13",
+    "mode": "full"
+  },
+  "K057": {
+    "file_id": "1uZeGzP-MP8fztNUWoxnXS0dEadhn19B2+1NQQqNub0T9gtId3JFz1NDVAVCHz3r7_o",
+    "sha256": "cc77332e8f17e2a925e0e638ec8b00e553727216be65c62a8c3fcea072edbc67",
+    "name": "20261217_14_EP44_markov_chains_stationary.html",
+    "stamp": "2026-12-17--14",
+    "mode": "full"
+  },
+  "K058": {
+    "file_id": "1ybDzqCYKmKy5dnwlIhdxBBbaA94g2jpP+1nG6462UjxqStOJDG3sk8pGmprKGIGsCd",
+    "sha256": "bd4f11651fc38a5a5a4df5b23a0349db43a84ce0267b9288b417ec0d67529609",
+    "name": "20261217_15_EP45_chaos_theory_lyapunov_time.html",
+    "stamp": "2026-12-17--15",
+    "mode": "full"
+  },
+  "K059": {
+    "file_id": "1oSLb4XTVh-Mtyb73NYgslpTnAXhAm_Qr+1R091o3PfbHSjtIEigsMm4XJtOG1iCYym",
+    "sha256": "5c2f8655d24eb7856b1f13043e32cb5a333f612730e491303e0cae677038fb90",
+    "name": "20261217_16_EP46_doppler_effect_mach_cone.html",
+    "stamp": "2026-12-17--16",
+    "mode": "full"
+  },
+  "K060": {
+    "file_id": "1uvsLqAs-n6V3CfaIkFqyNEdyvbP6qe41+1iM2dl1QVrLjQkv-lH582--KV28y-lhAy",
+    "sha256": "7f8c784f7d8616314f680965e6d3d413e4366ade4c1e2b66b574acf55e6e88f5",
+    "name": "20261217_17_EP47_path_dependence_lock_in.html",
+    "stamp": "2026-12-17--17",
+    "mode": "full"
+  },
+  "K061": {
+    "file_id": "1nUNuowVixvtfx1P7-QA2BSF6fcP7dLOL+1JAyNNGIVsjiyLcJG6c5Rs1_wM0HfBrDQ",
+    "sha256": "314475558bed0cffe4a996cccb9437854c4b4f71b10bd1ebfc76feb1992d311d",
+    "name": "20261217_18_EP48_henrys_law_decompression_physics.html",
+    "stamp": "2026-12-17--18",
+    "mode": "full"
+  },
+  "K062": {
+    "file_id": "1coikUbgpSiOVbOSoczxxqumBuqN1OxYm+1aD8c9GLemvzCmUBpHHXJADSDdChfk37D",
+    "sha256": "ced5387effa3b334844022ab8f64279cca6f2f3a84d71baf416d1d65659cae22",
+    "name": "20261217_18_EP49_pareto_frontier_tradeoffs.html",
+    "stamp": "2026-12-17--18",
+    "mode": "full"
+  },
+  "K063": {
+    "file_id": "1Etnqg_TNpHpyP8L1QRTPrtEeMx30keYd+1fSx7ofVWsCj8dW7B9ErX6-KHt4qIeENV",
+    "sha256": "15dfe6c3a46b34b3dce9ee557018d2ab607df2a8b4774ee594489b0c940cf4d3",
+    "name": "20261217_20_EP50_gyroscopic_precession_angular_momentum.html",
+    "stamp": "2026-12-17--20",
+    "mode": "full"
+  },
+  "K064": {
+    "file_id": "1TO9L1CP7R85dEYBy6tlPSDY6nXm7bW0A+1qoh-HIf5yDBTjtTiUld0pcYDvyipNxXm",
+    "sha256": "b316dff7cb17ec1604473fd1e635e5b9b5813d43b4cf1b9dd49cc2b825bdce9f",
+    "name": "20261217_21_EP51_spontaneous_synchronization_kuramoto.html",
+    "stamp": "2026-12-17--21",
+    "mode": "full"
+  },
+  "K065": {
+    "file_id": "1rPx3W5LtAE2XV6GLkcl9gEwYGTE8HOiy+1OGr6Amo5nvRuHS7wvOXUKxRSVNTcRTWo",
+    "sha256": "ff865815aee6dbcd3c52b4660d410c766ea484d3c2dcd263a540c4287b6d4516",
+    "name": "20261217_22_EP52_fermat_least_time_snell_law.html",
+    "stamp": "2026-12-17--22",
+    "mode": "full"
+  },
+  "K066": {
+    "file_id": "19XbXJNnBFNDq5yGmFyo6tGVC61komzfd+1qsAo19RW59aRpFzVDk91mYBbFY4AdN0j",
+    "sha256": "3afcfa92bbc1622566d84063da9d74a553ffc5e2e75898ee37530176f7234c0e",
+    "name": "20261217_22_EP53_hamming_distance_error_correction.html",
+    "stamp": "2026-12-17--22",
+    "mode": "full"
+  },
+  "K067": {
+    "file_id": "17PklGM8BhmL7hnRE9kgMHhCo9V-_1AaE+1wkfN9Ckk2gqC5YrbtgICr27uA8uF4MdY",
+    "sha256": "f9c85cff37a1ce650ebb56df204a6fbf59185b04b3a7a9f3028b1924abc32f9f",
+    "name": "20261218_00_EP54_arrows_impossibility_voting_paradoxes.html",
+    "stamp": "2026-12-18--00",
+    "mode": "full"
+  },
+  "K068": {
+    "file_id": "12r4tipku6OtGWI6Y2ZhfRGulTFhmrHe6+1W-ztimsU1jP8MNanvSlRw3ClbmGYXRF4",
+    "sha256": "6a43f7228726e34adf4ecd012691249cbca5cb52fa175a599eec215585e0223e",
+    "name": "20261218_01_EP55_bias_variance_overfitting.html",
+    "stamp": "2026-12-18--01",
+    "mode": "full"
+  },
+  "K069": {
+    "file_id": "1PVnDC9jPzMfKPWzvd1ccKpPX9RuCj3Bx+1bYmMu_StIhJEODXZTIjr-8UpGzl5ep10",
+    "sha256": "a99924cc91e59b742e4920f26287d82c3efebdf734c744266c0442affe5f0191",
+    "name": "20261218_01_EP56_buoyancy_metacenter_stability.html",
+    "stamp": "2026-12-18--01",
+    "mode": "full"
+  },
+  "K070": {
+    "file_id": "1Mz-fjJvt-fq5DDngQFEIMDpw0xwWvl9z+1sWc1Qu3x3DayLqzyYRQp-LpNXcLPDtoK",
+    "sha256": "3860f3afbe3c4d2b592566433be4af8905f44f9ece329ee96ea2a10282f5ea52",
+    "name": "20261218_03_EP57_faraday_lenz_eddy_currents.html",
+    "stamp": "2026-12-18--03",
+    "mode": "full"
+  },
+  "K071": {
+    "file_id": "1Mkcj26vrPXUJRJCMXzYpZWFbz0KxfWJd+1pTiZvDMU2O-NAFTk_pO_7tMPzNgwgQ8o",
+    "sha256": "421ab601fae8be32b9ee28b84068db9d9c39831ed66696dd8bf66d5f15e646dc",
+    "name": "20261218_04_EP58_network_effects_metcalfe_cold_start.html",
+    "stamp": "2026-12-18--04",
+    "mode": "full"
+  },
+  "K072": {
+    "file_id": "1LW_RjHXMKR_h8WLYRkx6NJbMsd5QapkQ+1RmYGjs9y5CiTpfVW3DpFBLtWiCpmrLoS",
+    "sha256": "456b764174760cabf41a806b996a84ad2c1e3f082070e1b4567852714fe8ae01",
+    "name": "20261218_04_EP59_blackbody_radiation_wien_law.html",
+    "stamp": "2026-12-18--04",
+    "mode": "full"
+  },
+  "K073": {
+    "file_id": "1Rqvkiz7GoPELuPKl-UD85XqKYRPetj5q+1WGjS66C8Cgik2uz2EC2BnMSV8NHOWsGW",
+    "sha256": "bd1fb2aad1e343afb25d7f0d14a363c396cc05db14283583de3c51bed887f5ed",
+    "name": "20261218_06_EP60_diffie_hellman_public_key_cryptography.html",
+    "stamp": "2026-12-18--06",
+    "mode": "full"
+  },
+  "K074": {
+    "file_id": "1YVJwAVJDQTYCfu7VxarAewvz8VhXvNz3+1FCkZKxMWPNlkf1Qjx3Ifc-oNHkO7CTyF",
+    "sha256": "3dfd5b35aa4c55605bde93a5b155e3bffecf14a922185f5fac4a41f50135a1e7",
+    "name": "20261218_07_EP61_lindy_effect_bathtub_curve.html",
+    "stamp": "2026-12-18--07",
+    "mode": "full"
+  },
+  "K075": {
+    "file_id": "1l1CujiZloIVRvzvj688_UTHLUctCK9AC+109tp6jTqayvdNhivm5xS1NvZz9LvDS6A",
+    "sha256": "a92a83ba3053de8e11bc9b4aed0dd484666d2f3121c1b95f70f7c6d1444feb05",
+    "name": "20261218_08_EP62_schelling_segregation_emergence.html",
+    "stamp": "2026-12-18--08",
+    "mode": "full"
+  },
+  "K076": {
+    "file_id": "1A4BWQVm0oirOTFSEqQQ3gVloEo_Sp4nE+13O1MmMlSYoGFHXu6cMmvMwJlLTSzjaet",
+    "sha256": "251d35ff1fcfc7a6da9b9c166f297623ae52727e0cb249dcebd354b3590290dd",
+    "name": "20261218_09_EP63_benfords_law_scale_invariance.html",
+    "stamp": "2026-12-18--09",
+    "mode": "full"
+  },
+  "K077": {
+    "file_id": "1cA9cf-EpLoDvVHGKMnzrfq0v6U-tX8n0+1aIZrz61R-8vh03UqFX86yi6PzF3m0PDD",
+    "sha256": "ea9362df76c60e8c283e816c0f355a756e8516401ae66606029be3a8f4d6bc0f",
+    "name": "20261218_10_EP64_order_book_slippage_square_root_impact.html",
+    "stamp": "2026-12-18--10",
+    "mode": "full"
+  },
+  "K078": {
+    "file_id": "1Yp9SfAM44Ga9gZov0KnIddbaZb7tTPKy+1DAaw1L8towWVJeWUJyfqHh1yivlalAZb",
+    "sha256": "7a1b96c866ca8e18541d03860564a9d0b5664009aed269148301a9651241bdd7",
+    "name": "20261218_11_EP65_byzantine_fault_tolerance_consensus.html",
+    "stamp": "2026-12-18--11",
+    "mode": "full"
+  },
+  "K079": {
+    "file_id": "1_PHYY2vBjGo8Su09UJ1523L7eqbxNKAn+1wpQdjKzWmbChirA8CB2KQY8BzJ0-iqIc",
+    "sha256": "a211413b613c52bcdacaffdf081196c7e993745e49015c6b4710c206066b1cbf",
+    "name": "20261218_12_EP66_magnus_effect_rotor_sails.html",
+    "stamp": "2026-12-18--12",
+    "mode": "full"
+  },
+  "K080": {
+    "file_id": "1Rd-fi4c9PZ--gEiPMiQlk6noVMOJCB-m+1k-88Nb45QZMvRxSlHyaNQblfXY9q5iRJ",
+    "sha256": "28fccbdcd59c74c36168fb12cf3ad9fb2ff69f2f30671d538c9547cbebf6a26c",
+    "name": "20261218_13_EP67_brooks_law_conways_law.html",
+    "stamp": "2026-12-18--13",
+    "mode": "full"
+  },
+  "K081": {
+    "file_id": "1BnILenCMnVBtnImNKQxXQCQCImuER40B+1Un4UgOXYGiU-YYnRLtF6UsODRkd1SUPR",
+    "sha256": "d09b59677eddeb02284c705e870d40da7cd7a788ceec1667df68892f6f686ea3",
+    "name": "20261218_14_EP68_impedance_matching_wave_reflection.html",
+    "stamp": "2026-12-18--14",
+    "mode": "full"
+  },
+  "K082": {
+    "file_id": "1uM3-KpyWeVJGxFsvo4v5do6eFtu-slM_+1_eRs6Qs7weeH8KyCZ7-n8vZml_rbdeCS",
+    "sha256": "e20622c7213b483c37ee14e044aff508d6a921852628d5851c2db1e721985f37",
+    "name": "20261218_15_EP69_stress_concentration_fracture_mechanics.html",
+    "stamp": "2026-12-18--15",
+    "mode": "full"
+  },
+  "K083": {
+    "file_id": "1f32GlhEcqW5vaztNeQpqJwSOwwZ_V68A+1_-uZ3hVVdPUMay5EhkHjEYk-NUdB8NB9",
+    "sha256": "27d494a81a47cff171f1d43b0d6322fedb107a9ea9c51abc2dfab30d5e0ec191",
+    "name": "20261218_16_EP70_arrows_impossibility_voting_paradoxes.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  },
+  "K084": {
+    "file_id": "16i1JQLAWo8kSgm6ZpGE_-DgL5w12uOeB+1fTBa_nuUj9Sao2Ss-_5D57xsm1MBiQF4",
+    "sha256": "97cc26f85d3ba84905266e82a1f539163c0a1a3f55083e30ca7ead946cabc1dd",
+    "name": "20261218_16_EP71_inspection_paradox_waiting_time.html",
+    "stamp": "2026-12-18--16",
+    "mode": "full"
+  }
+}
