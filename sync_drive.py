@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import hashlib
+import html
 import io
 import json
 import os
@@ -134,10 +135,24 @@ def discover_series_folders(cfg_list: list[dict], token: str) -> tuple[list[tupl
     return targets, changed
 
 
+def norm_key(stem: str) -> str:
+    s = re.sub(r"^(?:\d{8}_\d{2}_|\d{4}-\d{2}-\d{2}--\d{2}[_-])", "", stem)
+    return re.sub(r"(?:_(?:15s|30s|60s|9x16|16x9|v\d+))+$", "", s, flags=re.I).lower()
+
+
 def collect_candidates(files: list[dict], root_folder_id: str) -> list[dict]:
     cands: list[dict] = []
     by_dir_stem: dict[tuple[str, str], dict[str, dict]] = {}
     by_subdir: dict[str, list[dict]] = {}
+
+    def put_file(f: dict) -> None:
+        p = Path(f["name"])
+        slot = by_dir_stem.setdefault((f["parent_id"], norm_key(p.stem)), {})
+        ext = p.suffix.lower()
+        prev = slot.get(ext)
+        if not prev or (f.get("modifiedTime", ""), f["name"]) > (prev.get("modifiedTime", ""), prev["name"]):
+            slot[ext] = f
+
     for f in files:
         low = f["name"].lower()
         if low.endswith(".zip"):
@@ -146,7 +161,7 @@ def collect_candidates(files: list[dict], root_folder_id: str) -> list[dict]:
             if f["parent_id"] != root_folder_id:
                 by_subdir.setdefault(f["parent_id"], []).append(f)
             else:
-                by_dir_stem.setdefault((f["parent_id"], Path(f["name"]).stem), {})[Path(f["name"]).suffix.lower()] = f
+                put_file(f)
 
     for sub_id, sub_files in sorted(by_subdir.items()):
         htmls = [f for f in sub_files if f["name"].lower().endswith(".html")]
@@ -156,10 +171,11 @@ def collect_candidates(files: list[dict], root_folder_id: str) -> list[dict]:
             cands.append({"kind": "pair", "key_id": f"{htmls[0]['id']}+{mp4s[0]['id']}", "name": stem, "rel": htmls[0]["rel_path"], "created": htmls[0].get("createdTime") or mp4s[0].get("createdTime", ""), "html_file": htmls[0], "mp4_file": mp4s[0]})
         else:
             for f in sub_files:
-                by_dir_stem.setdefault((f["parent_id"], Path(f["name"]).stem), {})[Path(f["name"]).suffix.lower()] = f
+                put_file(f)
 
-    for (_, stem), pair in sorted(by_dir_stem.items()):
+    for _, pair in sorted(by_dir_stem.items()):
         h_f, m_f = pair.get(".html"), pair.get(".mp4")
+        stem = Path((h_f or m_f)["name"]).stem
         if h_f and m_f:
             cands.append({"kind": "pair", "key_id": f"{h_f['id']}+{m_f['id']}", "name": stem, "rel": h_f["rel_path"], "created": h_f.get("createdTime") or m_f.get("createdTime", ""), "html_file": h_f, "mp4_file": m_f})
         elif m_f:
@@ -191,6 +207,9 @@ def parse_stamp(name: str, created_time: str) -> str:
     m = re.match(r"^(\d{4}-\d{2}-\d{2}--\d{2})(?:[_-]|$)", name)
     if m:
         return m.group(1)
+    m2 = re.match(r"^(\d{4})(\d{2})(\d{2})_(\d{2})(?:[_-]|$)", name)
+    if m2:
+        return f"{m2.group(1)}-{m2.group(2)}-{m2.group(3)}--{m2.group(4)}"
     if created_time:
         return dt.datetime.fromisoformat(created_time.replace("Z", "+00:00")).astimezone(TZ_TW).strftime("%Y-%m-%d--%H")
     return dt.datetime.now(TZ_TW).strftime("%Y-%m-%d--%H")
@@ -204,10 +223,11 @@ def parse_title(series: str, stem: str, raw_html: str) -> str:
     if raw_html:
         m = re.search(r"<title>(.*?)</title>", raw_html, re.S | re.I)
         if m:
-            clean = re.sub(r"^(?:[A-Z]+\d+\s*[｜|—–-]\s*)", "", re.sub(r"\s+", " ", m.group(1)).strip(), flags=re.I)
+            raw_t = html.unescape(m.group(1))
+            clean = re.sub(r"^(?:[A-Z]+\d+\s*[｜|—–-]\s*)", "", re.sub(r"\s+", " ", raw_t).strip(), flags=re.I)
             if clean:
                 return clean
-    cleaned = re.sub(r"^\d{4}-\d{2}-\d{2}--\d{2}[_-]?", "", stem)
+    cleaned = re.sub(r"^(?:\d{8}_\d{2}_|\d{4}-\d{2}-\d{2}--\d{2}[_-]?)", "", stem)
     return re.sub(r"_+", " ", cleaned).strip() or stem
 
 

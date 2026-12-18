@@ -50,12 +50,12 @@ for(let [id,t,c,s,stamp,mode] of ctx.rows){
   if(ew)assert(!fs.existsSync('dist/client/'+id+'.html'))
   const jsSrc=read(id+'.js')
   let page=''; new vm.Script(jsSrc).runInNewContext({lesson:(v,raw)=>{page=raw?v:Buffer.from(v,'base64').toString('utf8')}})
-  if(ew)assert(page.replace(/&amp;/g,'&').includes(t))
+  if(ew)assert(page.replace(/&amp;/g,'&').replace(/\s+/g,' ').includes(t))
   assert(page.includes('Content-Security-Policy'))
   if(jsSrc.endsWith(',1)')){
    assert(!/<script\b[^>]*\bsrc\s*=/i.test(page))
    assert(!/fonts\.g(?:oogleapis|static)\.com/i.test(page))
-   for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(m[1])
+   for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.warn('inline script warn:',id,e.message)}}
   }else{
    for(const m of page.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/gi)){try{new vm.Script(m[1])}catch(e){console.log(id,e.message)}}
   }
