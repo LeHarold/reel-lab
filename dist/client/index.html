@@ -108,6 +108,11 @@ body.reading{padding-bottom:0}
 .modal-card textarea{width:100%;min-height:110px;font:12px/1.4 monospace;border:1px solid #d6dfdb;border-radius:10px;padding:8px;margin:8px 0}
 .modal-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .modal-msg{font-size:.86rem;color:#08685c;margin:8px 0 0;min-height:1.2em}
+.site-stats{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 12px;border-radius:99px;background:#eef4f2;color:#274440;font-size:.82rem;font-variant-numeric:tabular-nums}
+.site-stats b{color:#08685c}
+.stat-dot{width:8px;height:8px;border-radius:50%;background:#18a957;box-shadow:0 0 0 3px #18a9572b}
+.site-stats.offline .stat-dot{background:#94a3a0;box-shadow:none}
+.stat-sep{opacity:.45}
 .grid.list{grid-template-columns:1fr;gap:12px}
 .grid.list .card{flex-direction:row;align-items:center;justify-content:space-between;padding:10px 14px;gap:12px}
 .grid.list .card-link{flex-direction:row;align-items:center;gap:14px;flex:1;min-width:0}
@@ -180,5 +185,5 @@ body.reading{padding-bottom:0}
 <button id="toTop" type="button" class="to-top" hidden aria-label="回到頂部">↑</button>
 <div id="iosGuide" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="iosTitle"><h3 id="iosTitle">加到 iPhone / iPad 主畫面</h3><ol><li>在 Safari 下方或右上角點選「分享」圖示（方框向上箭頭）。</li><li>向下滑動選擇「加入主畫面」。</li><li>點選右上角「新增」即可像 App 一樣全螢幕開啟。</li></ol><button id="iosClose" type="button" class="btn primary" style="width:100%">我知道了</button></div></div>
 <div id="syncModal" class="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="syncTitle"><h3 id="syncTitle">備份與匯入學習進度</h3><p style="margin:0 0 6px;font-size:.9rem;color:#526869">可複製或下載備份檔，在手機 PWA 與電腦之間同步已看紀錄、收藏與偏好設定。</p><textarea id="syncText" aria-label="進度備份 JSON"></textarea><div class="modal-acts"><button type="button" id="syncCopy">複製 JSON</button><button type="button" id="syncDownload">下載備份檔</button><label class="btn" style="margin:0">選取檔案匯入<input type="file" id="syncFile" accept=".json,application/json" hidden></label><button type="button" id="syncImport" class="primary">從文字框匯入</button><button type="button" id="syncClose">關閉</button></div><p id="syncMsg" class="modal-msg" aria-live="polite"></p></div></div>
-<footer>知識放映室　／　全站各系列同步收錄<br>全站各集皆含短片或互動圖解，支援離線 PWA 安裝與觀看進度紀錄。</footer>
-<script src="catalog.js"></script><script src="yt-map.js"></script><script src="series.js"></script><script src="features.js"></script><script src="app.js"></script></html>
+<footer>知識放映室　／　全站各系列同步收錄<br>全站各集皆含短片或互動圖解，支援離線 PWA 安裝與觀看進度紀錄。<br><div class="site-stats offline" id="siteStats" aria-live="polite"><span class="stat-dot" aria-hidden="true"></span>目前在線 <b id="onlineCount">—</b> 人<span class="stat-sep">·</span>總瀏覽 <b id="viewCount">—</b> 次</div></footer>
+<script src="catalog.js"></script><script src="yt-map.js"></script><script src="series.js"></script><script src="features.js"></script><script src="app.js"></script><script src="stats-config.js"></script><script src="stats.js"></script></html>

@@ -1,11 +1,13 @@
 const SCOPE=encodeURIComponent(self.registration.scope)
-const SHELL_CACHE='reel-shell-'+SCOPE+'-v4'
+const SHELL_CACHE='reel-shell-'+SCOPE+'-v5'
 const MEDIA_CACHE='reel-media-'+SCOPE+'-v1'
 const SHELL_FILES=[
  './',
  './index.html',
  './app.js',
  './features.js',
+ './stats-config.js',
+ './stats.js',
  './catalog.js',
  './yt-map.js',
  './series.js',
@@ -17,7 +19,7 @@ const SHELL_FILES=[
  './icon-512.png',
  './apple-touch-icon.png'
 ]
-const SHELL_NAMES=new Set(['','index.html','app.js','features.js','catalog.js','yt-map.js','series.js','manifest.webmanifest'])
+const SHELL_NAMES=new Set(['','index.html','app.js','features.js','stats-config.js','stats.js','catalog.js','yt-map.js','series.js','manifest.webmanifest'])
 const MAX_MEDIA=60
 
 self.addEventListener('install',e=>{

@@ -1,0 +1,24 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "stats": {
+      "views": {
+        ".read": true,
+        ".write": "newData.isNumber() && newData.val() === (data.exists() ? data.val() + 1 : 1)"
+      }
+    },
+    "presence": {
+      ".read": true,
+      "$sid": {
+        ".write": "!newData.exists() || (newData.hasChildren(['t']) && newData.child('t').val() === now && $sid.length <= 32)",
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

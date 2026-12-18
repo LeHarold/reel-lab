@@ -26,7 +26,7 @@ for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
 }
 const swSrc=read('sw.js')
 new vm.Script(swSrc)
-assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js')&&swSrc.includes('features.js'))
+assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js')&&swSrc.includes('features.js')&&swSrc.includes('stats.js')&&swSrc.includes('stats-config.js'))
 
 for(let [id,t,c,s,stamp,mode] of ctx.rows){
  assert(stamp)
@@ -153,4 +153,31 @@ assert(!simEl.dynHero.hidden&&simEl.cards.innerHTML.includes('✦ 圖解'))
 simCtx.location.hash='#HDA001';simCtx.route()
 assert(!simEl.view.innerHTML.includes('<video')&&simEl.view.innerHTML.includes('#HDA001/read'))
 
-console.log(ctx.rows.length+' routes OK')
+// Stats module checks (countOnline + mocked Firebase REST calls)
+const stEl={},stCalls=[]
+const stCtx={console,Date,Math,Object,Number,Promise,JSON,Set,encodeURIComponent,setTimeout,clearTimeout,setInterval,clearInterval}
+vm.createContext(stCtx)
+vm.runInContext(read('stats-config.js')+';'+read('stats.js'),stCtx)
+const coRes=stCtx.countOnline({a:{t:100000},b:{t:40000},old:{t:10000}},150000,120000,130000)
+assert.equal(coRes.online,2);assert.deepEqual(coRes.stale,['old'])
+const stCtl=stCtx.initSiteStats({
+ config:{firebaseDbUrl:'https://demo.firebasedatabase.app',heartbeatMs:60000,activeWindowMs:120000,stalePruneMs:180000,timeoutMs:5000},
+ doc:{hidden:false,getElementById:id=>stEl[id]??={textContent:'',className:''}},
+ win:{location:{protocol:'https:'},sessionStorage:{d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v}}},
+ fetchFn:async(url,opts={})=>{
+  stCalls.push([opts.method||'GET',url,opts.body||''])
+  if(url.endsWith('/stats/views.json'))return {ok:true,json:async()=>128}
+  if(url.includes('/presence/')&&opts.method==='PUT')return {ok:true,json:async()=>({t:500000})}
+  if(url.endsWith('/presence.json'))return {ok:true,json:async()=>({me:{t:500000},peer:{t:450000},stale1:{t:100000}})}
+  return {ok:true,json:async()=>null}
+ }
+})
+stCtl.ready.then(()=>{
+ stCtl.stop()
+ assert.equal(stEl.viewCount.textContent,'128')
+ assert.equal(stEl.onlineCount.textContent,'2')
+ assert.equal(stEl.siteStats.className,'site-stats')
+ assert(stCalls.some(([m,u,b])=>m==='PUT'&&u.endsWith('/stats/views.json')&&b.includes('increment')))
+ assert(stCalls.some(([m,u])=>m==='DELETE'&&u.includes('stale1')))
+ console.log(ctx.rows.length+' routes OK')
+})
