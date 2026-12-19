@@ -1,9 +1,9 @@
 function canAccessEpisode(user,epId,ytMap){
- if(!user||user.enabled===false)return false
- if(user.role==='admin'||user.role==='plus')return true
+ if(user&&user.enabled===false)return false
+ if(user&&(user.role==='admin'||user.role==='plus'))return true
  if(ytMap&&ytMap[epId])return true
  const code=(String(epId||'').match(/^([A-Z]+)/)||['',''])[1]
- return Array.isArray(user.allowedSeries)&&user.allowedSeries.includes(code)
+ return Boolean(user&&Array.isArray(user.allowedSeries)&&user.allowedSeries.includes(code))
 }
 
 function mapAuthError(raw){
@@ -28,19 +28,26 @@ function normalizeProfile(uid,email,raw){
  return {uid,email:p.email||email||'',name:p.name||(p.email||email||'').split('@')[0]||'會員',role,allowedSeries,enabled:p.enabled!==false}
 }
 
-function createAuthManager({config,fetchFn,storage,onChange}){
- const STORE_KEY='reel_auth'
- let session=null,mockUser=null
+function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
+ const STORE_KEY='reel_auth',EMAIL_KEY='reel_last_email'
+ let session=null,mockUser=null,persist=true
+ const rm=(s,k)=>{if(!s)return;try{s.removeItem(k)}catch(e){console.warn('auth storage clear failed',e)}}
  const save=()=>{
-  if(!storage)return
   try{
-   if(session)storage.setItem(STORE_KEY,JSON.stringify(session))
-   else storage.removeItem(STORE_KEY)
+   const target=persist?storage:sessionStore,other=persist?sessionStore:storage
+   if(session){if(target)target.setItem(STORE_KEY,JSON.stringify(session));rm(other,STORE_KEY)}
+   else{rm(storage,STORE_KEY);rm(sessionStore,STORE_KEY)}
   }catch(e){console.warn('auth storage write failed',e)}
  }
  const load=()=>{
-  if(!storage)return null
-  try{return JSON.parse(storage.getItem(STORE_KEY)||'null')}catch(e){console.warn('auth storage parse failed',e);return null}
+  for(const [s,isPersist] of [[sessionStore,false],[storage,true]]){
+   if(!s)continue
+   try{
+    const raw=s.getItem(STORE_KEY)
+    if(raw){persist=isPersist;return JSON.parse(raw)}
+   }catch(e){console.warn('auth storage parse failed',e)}
+  }
+  return null
  }
  const emit=()=>{if(onChange)onChange(getUser())}
  const getUser=()=>{
@@ -107,8 +114,9 @@ function createAuthManager({config,fetchFn,storage,onChange}){
    return null
   }
  }
- const signIn=async(email,password)=>{
+ const signIn=async(email,password,remember=true)=>{
   mockUser=null
+  persist=remember!==false
   const cleanEmail=String(email||'').trim()
   if(!cleanEmail||!password)throw Error('請輸入電子郵件與密碼')
   const data=await reqJson(`${config.authApi}/accounts:signInWithPassword?key=${encodeURIComponent(config.apiKey)}`,{
@@ -120,6 +128,7 @@ function createAuthManager({config,fetchFn,storage,onChange}){
   try{
    const profile=await fetchProfile(session.uid,session.idToken)
    session.profile=profile
+   if(storage){try{if(persist)storage.setItem(EMAIL_KEY,cleanEmail);else storage.removeItem(EMAIL_KEY)}catch(e){console.warn('email remember failed',e)}}
    save();emit()
    return profile
   }catch(e){

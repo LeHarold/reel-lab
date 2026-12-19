@@ -137,19 +137,11 @@ assert(elements.dash.innerHTML.includes('總進度'))
 const bRes=vm.runInContext("backupCtrl.importBackup(JSON.stringify({seen:['CN001'],favs:['HDA001']}))",ctx)
 assert(bRes.seen>=1&&vm.runInContext("seenSet.has('CN001')&&favSet.has('HDA001')",ctx))
 
-// RBAC & guest single-episode trial checks
-// 1. Guest (unauthenticated)
+// RBAC & public basic browsing checks
+// 1. Unauthenticated visitor defaults to basic (YouTube-only, no login wall)
 vm.runInContext('authMgr.setMockUser(null)',ctx)
 ctx.location.hash='#K';ctx.route()
-assert(!elements.authGate.hidden&&elements.home.hidden)
-ctx.location.hash='#HDA014';ctx.route()
-assert(elements.authGate.hidden&&elements.home.hidden&&elements.view.innerHTML.includes('登入解鎖完整放映室'))
-assert(!elements.view.innerHTML.includes('← HDA013')&&!elements.view.innerHTML.includes('HDA015 →'))
-ctx.location.hash='#HDA014/read';ctx.route()
-assert(elements.view.innerHTML.includes('<iframe id="frame"')&&!elements.view.innerHTML.includes('bar-step'))
-
-// 2. Basic user (YouTube-only)
-vm.runInContext("authMgr.setMockUser({uid:'u2',email:'b@test',name:'Basic',role:'basic',allowedSeries:[],enabled:true})",ctx)
+assert(elements.authGate.hidden&&!elements.home.hidden&&elements.authBtn.textContent.includes('Plus'))
 ctx.location.hash='#EW001';ctx.route()
 assert(elements.view.innerHTML.includes('youtube-nocookie.com/embed/'))
 ctx.location.hash='#EW001/read';ctx.route()
@@ -157,11 +149,13 @@ assert(elements.view.innerHTML.includes('<iframe id="frame"'))
 ctx.location.hash='#CN';ctx.route()
 assert(elements.cards.innerHTML.includes('class="card locked')&&elements.cards.innerHTML.includes('即將上映')&&!elements.cards.innerHTML.includes('href="#CN001"'))
 ctx.location.hash='#CN001';ctx.route()
-assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
+assert(elements.view.innerHTML.includes('即將上映')&&elements.view.innerHTML.includes('登入 Plus 解鎖')&&!elements.view.innerHTML.includes('<video'))
 ctx.location.hash='#CN001/read';ctx.route()
 assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
+ctx.location.hash='#login';ctx.route()
+assert(!elements.authGate.hidden&&elements.home.hidden)
 
-// 3. Basic user with extra allowedSeries:['HDA']
+// 2. Basic user with extra allowedSeries:['HDA']
 vm.runInContext("authMgr.setMockUser({uid:'u3',email:'h@test',name:'Hda',role:'basic',allowedSeries:['HDA'],enabled:true})",ctx)
 ctx.location.hash='#HDA014';ctx.route()
 assert(elements.view.innerHTML.includes('HDA014.mp4'))
@@ -212,14 +206,16 @@ const stCtl=stCtx.initSiteStats({
   return {ok:true,json:async()=>null}
  }
 })
-// Auth manager mocked REST checks (signIn, disabled rejection, adminCreateUser)
+// Auth manager mocked REST checks (signIn remember/session, adminCreateUser)
 const auCalls=[],auStore={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v},removeItem(k){delete this.d[k]}}
+const auSess={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v},removeItem(k){delete this.d[k]}}
 const auCtx={console,Date,Number,JSON,Array,Object,String,encodeURIComponent,setTimeout,clearTimeout}
 vm.createContext(auCtx)
 vm.runInContext(read('auth.js'),auCtx)
 const auMgr=auCtx.createAuthManager({
  config:{apiKey:'k',dbUrl:'https://db.test',authApi:'https://auth.test',tokenApi:'https://tok.test',timeoutMs:5000},
  storage:auStore,
+ sessionStore:auSess,
  fetchFn:async(url,opts={})=>{
   auCalls.push([opts.method||'GET',url,opts.body||''])
   if(url.includes('signInWithPassword'))return {ok:true,text:async()=>JSON.stringify({localId:'adm1',email:'adm@test',idToken:'tokAdm',refreshToken:'refAdm',expiresIn:'3600'})}
@@ -234,8 +230,11 @@ const auMgr=auCtx.createAuthManager({
 Promise.all([
  stCtl.ready,
  (async()=>{
-  const adm=await auMgr.signIn('adm@test','secret123')
+  await auMgr.signIn('adm@test','secret123',false)
+  assert(auSess.d.reel_auth&&!auStore.d.reel_auth)
+  const adm=await auMgr.signIn('adm@test','secret123',true)
   assert.equal(adm.role,'admin')
+  assert(auStore.d.reel_auth&&!auSess.d.reel_auth&&auStore.d.reel_last_email==='adm@test')
   const created=await auMgr.adminCreateUser({email:'new@test',password:'pw123456',name:'Bob',role:'plus',allowedSeries:[]})
   assert.equal(created.uid,'new1');assert.equal(created.role,'plus')
   assert.equal(auMgr.getUser().uid,'adm1')

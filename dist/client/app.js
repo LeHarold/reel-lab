@@ -25,7 +25,7 @@ const store={
 const seenSet=new Set(store.json('reel_seen',[])),favSet=new Set(store.json('reel_favs',[]))
 function saveSet(k,set){store.set(k,JSON.stringify([...set]))}
 let series='',cat='全部',lastY=0,globalSearch=false,readTimer=null,curCtx={},backupCtrl=null,dynLatest='',layout=store.get('reel_layout','grid')==='list'?'list':'grid'
-const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,onChange:()=>{syncAuthUI();route()}})
+const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:()=>{syncAuthUI();route()}})
 const epUnlocked=id=>canAccessEpisode(authMgr.getUser(),id,typeof ytMap!=='undefined'?ytMap:{})
 function syncDash(){if(typeof renderDashboard==='function')renderDashboard({el:$('dash'),catalog,series,seenSet,favSet,seriesCfg,epSeries,epNum,canAccess:epUnlocked,onOpenBackup:()=>backupCtrl?.open()})}
 function syncHeroLocks(){
@@ -38,10 +38,10 @@ function syncAuthUI(){
  const u=authMgr.getUser(),roleLabel={admin:'管理者',plus:'Plus',basic:'一般'}
  if($('userPill')){$('userPill').hidden=!u;if(u)$('userPill').textContent=`${roleLabel[u.role]||'一般'} · ${u.name}`}
  if($('adminBtn'))$('adminBtn').hidden=!u||u.role!=='admin'
- if($('lucky'))$('lucky').hidden=!u
- if($('authBtn')){$('authBtn').hidden=false;$('authBtn').textContent=u?'登出':'🔐 登入'}
+ if($('lucky'))$('lucky').hidden=false
+ if($('authBtn')){$('authBtn').hidden=false;$('authBtn').textContent=u?'登出':'🔐 Plus 登入'}
 }
-if($('authBtn'))$('authBtn').onclick=()=>{if(authMgr.getUser())authMgr.signOut();location.hash='login'}
+if($('authBtn'))$('authBtn').onclick=()=>{if(authMgr.getUser()){authMgr.signOut();route()}else location.hash='login'}
 if($('sort')&&['id-asc','id-desc','date-desc','date-asc'].includes(store.get('reel_sort',''))) $('sort').value=store.get('reel_sort','id-asc')
 if($('layout'))$('layout').textContent=layout==='list'?'⊞ 卡片':'☰ 清單'
 function renderCats(){
@@ -161,18 +161,18 @@ function lesson(s,raw){
 async function route(){
  if(readTimer){clearTimeout(readTimer);readTimer=null}
  const [key,mode]=location.hash.slice(1).toUpperCase().split('/'),r=catalog.find(a=>a[0]===key),v=$('view')
- const user=authMgr.getUser(),guest=!!r&&!user
+ const user=authMgr.getUser()
  syncAuthUI()
- if(!user&&!r){
+ if(!user&&key==='LOGIN'){
   $('home').hidden=true;v.hidden=true;v.replaceChildren();if($('authGate'))$('authGate').hidden=false
-  document.body.className='';document.title='登入 · 知識放映室';curCtx={};scrollTo(0,0);return
+  document.body.className='';document.title='登入 Plus 會員 · 知識放映室';curCtx={};scrollTo(0,0);return
  }
  if($('authGate'))$('authGate').hidden=true
  if(user&&key==='LOGIN'){location.hash='K';return}
  const act=activeSeries()
  const next=r?epSeries(r[0]):act.some(s=>s.code===key)?key:'K'
  const cfg=seriesCfg(next),name=cfg.name
- if(user&&series!==next){
+ if(series!==next){
   series=next;lastY=0;cat='全部'
   if(!globalSearch)$('q').value=''
   if($('kind'))$('kind').selectedIndex=0
@@ -182,17 +182,19 @@ async function route(){
   $('q').placeholder='搜尋'+name+'主題或 '+next+' 編號'
   $('label').textContent=globalSearch?'全站搜尋':name
   filter()
- }else if(user&&!$('home').hidden&&r)lastY=scrollY
+ }else if(!$('home').hidden&&r)lastY=scrollY
  $('home').hidden=!!r;v.hidden=!r;v.replaceChildren();document.body.className=''
  document.title=(r?r[1]:name)+' · '+'知識放映室'
  if(!r){curCtx={};if(!$('home').hidden)filter();scrollTo(0,lastY);return}
  scrollTo(0,0)
- if(!guest&&!epUnlocked(r[0])){
-  curCtx={};v.innerHTML=`<div class="detail-nav"><a class="btn back-link" href="#${series}">☷ 回到${name}</a></div><article class="locked-view"><span class="tag">🔒 即將上映</span><h1>${r[1]}</h1><p>本集目前僅開放 Plus 會員搶先觀看影片與互動圖解筆記。</p><a class="btn primary" href="#${series}">回到${name}</a></article>`;return
+ if(!epUnlocked(r[0])){
+  curCtx={}
+  const unlockBtn=!user?'<a class="btn primary" href="#login">🔐 登入 Plus 解鎖</a>':''
+  v.innerHTML=`<div class="detail-nav"><a class="btn back-link" href="#${series}">☷ 回到${name}</a></div><article class="locked-view"><span class="tag">🔒 即將上映</span><h1>${r[1]}</h1><p>本集目前僅開放 Plus 會員搶先觀看影片與互動圖解筆記。</p><div class="actions" style="justify-content:center">${unlockBtn}<a class="btn" href="#${series}">回到${name}</a></div></article>`;return
  }
  const [id,t,c,desc,date,excerpt,live]=r,mMode=mediaMode(r),s=(mMode==='brief'||mMode==='excerpt')?desc:null
  const hasRead=mMode==='full'||mMode==='page'||mMode==='remix',hasVideo=mMode==='full'||mMode==='video'||mMode==='remix'
- const [prev,nxt]=guest?[null,null]:neighbors(id)
+ const [prev,nxt]=neighbors(id)
  curCtx={id,prev:prev?.[0]||'',nxt:nxt?.[0]||'',hasRead,reading:hasRead&&mode==='READ'}
  const api='/api/v1/episodes/'+id,poster=live?(live.poster?api+'/poster':''):id+'.jpg',movie=live?api+'/video':id+'.mp4'
  const ytId=!live&&typeof ytMap!=='undefined'&&ytMap[id],rate=store.get('reel_rate','1')
@@ -204,9 +206,9 @@ async function route(){
  const share='<button type="button" id="share">分享單集</button><input hidden readonly id="url" aria-label="單集網址">'
  if(hasRead&&mode==='READ'){
  document.body.className='reading'
- const barNav=guest?'<div class="bar-nav"><a class="btn primary" href="#login">🔐 登入</a></div>':`<div class="bar-nav">${prev?`<a class="btn bar-step" href="#${prev[0]}/read" title="${prev[0]} ${prev[1]}" aria-label="上一集 ${prev[0]}">‹</a>`:''}${nxt?`<a class="btn bar-step" href="#${nxt[0]}/read" title="${nxt[0]} ${nxt[1]}" aria-label="下一集 ${nxt[0]}">›</a>`:''}<a class="btn" href="#${series}">${name}</a></div>`
+ const barNav=`<div class="bar-nav">${prev?`<a class="btn bar-step" href="#${prev[0]}/read" title="${prev[0]} ${prev[1]}" aria-label="上一集 ${prev[0]}">‹</a>`:''}${nxt?`<a class="btn bar-step" href="#${nxt[0]}/read" title="${nxt[0]} ${nxt[1]}" aria-label="下一集 ${nxt[0]}">›</a>`:''}<a class="btn" href="#${series}">${name}</a></div>`
  v.innerHTML=`<div class="bar"><a class="btn" href="#${id}">回單集</a><b>${id}　${t}</b>${barNav}</div><div class="frame-wrap"><div id="frameLoader" class="frame-loader">載入互動圖解中…</div><iframe id="frame" data-id="${id}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="${t}"></iframe></div>`
- if(!guest&&typeof setTimeout==='function')readTimer=setTimeout(()=>toggleSeen(id,true),10000)
+ if(typeof setTimeout==='function')readTimer=setTimeout(()=>toggleSeen(id,true),10000)
  const frame=$('frame'),fl=$('frameLoader')
  if(frame)frame.onload=()=>{if(fl)fl.hidden=true}
  if(remix(r)){ frame.src=id+'.html';return }
@@ -219,18 +221,16 @@ async function route(){
  }
  const fav=favSet.has(id),seen=seenSet.has(id)
  const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">${live?"上架時間":"原始時段"}　${date.replace('--',' ')} 時</div>`
- const topNav=guest?'<a class="btn primary" href="#login">🔐 登入解鎖完整放映室</a>':`<a class="btn back-link" href="#${series}">☷ 回到${name}</a>`
- const guestNote=guest?'<div class="guest-banner">訪客試看模式：目前僅可瀏覽此單集，登入後可解鎖完整放映室。</div>':''
- const stepNav=guest?'':`<div class="nav-pair">${prev?`<a class="btn" href="#${prev[0]}" aria-label="上一集 ${prev[0]}">← ${prev[0]}</a>`:''}${nxt?`<a class="btn" href="#${nxt[0]}" aria-label="下一集 ${nxt[0]}">${nxt[0]} →</a>`:''}</div>`
- const ctrlActions=guest?'':`<button type="button" id="favBtn" aria-pressed="${fav}">${fav?'★ 已收藏':'☆ 加入收藏'}</button><button type="button" id="markSeen" aria-pressed="${seen}">${seen?'✓ 已看過':'標記已看'}</button>`
- const kbHint=guest?'':`<p class="kb-hint">快捷鍵：← / → 切換上下集${hasRead?' · R 開啟圖解':''} · F 收藏</p>`
+ const stepNav=`<div class="nav-pair">${prev?`<a class="btn" href="#${prev[0]}" aria-label="上一集 ${prev[0]}">← ${prev[0]}</a>`:''}${nxt?`<a class="btn" href="#${nxt[0]}" aria-label="下一集 ${nxt[0]}">${nxt[0]} →</a>`:''}</div>`
+ const ctrlActions=`<button type="button" id="favBtn" aria-pressed="${fav}">${fav?'★ 已收藏':'☆ 加入收藏'}</button><button type="button" id="markSeen" aria-pressed="${seen}">${seen?'✓ 已看過':'標記已看'}</button>`
+ const kbHint=`<p class="kb-hint">快捷鍵：← / → 切換上下集${hasRead?' · R 開啟圖解':''} · F 收藏</p>`
  const bodyHtml=s
   ?`<article>${intro}<div class="actions">${ctrlActions}${share}</div><p>${s}</p>${excerpt?'<h2>原文節選</h2>'+excerpt.map(x=>'<p>'+x+'</p>').join(''):''}<div class="notice">${excerpt?'本頁節錄原互動文章的部分段落。':'本頁為重新撰寫的科普背景簡介。'}未收錄原影片與互動頁。</div></article>`
   :(!hasVideo
    ?`<article>${intro}<div class="actions"><a class="btn primary" href="#${id}/read">開啟互動圖解</a>${ctrlActions}${share}</div><p class="notice">本集為純互動圖解頁面，點擊上方按鈕即可進入互動體驗。</p></article>`
    :`<div class="detail">${player}<div>${intro}${remix(r)?'<p style="margin-top:16px">'+desc+'</p><p class="notice">影片與互動圖解均為重新製作的科普版，採用合成旁白。</p>':''}<div class="actions">${hasRead?`<a class="btn primary" href="#${id}/read">開啟互動圖解</a>`:''}${ytLink}${ctrlActions}${share}</div>${kbHint}</div></div>`)
- v.innerHTML=`<div class="detail-nav">${topNav}${stepNav}</div>${guestNote}`+bodyHtml
- const markSeenUI=()=>{if(guest)return;if(!seenSet.has(id))toggleSeen(id,true);if($('markSeen')){$('markSeen').textContent='✓ 已看過';$('markSeen').setAttribute('aria-pressed','true')}}
+ v.innerHTML=`<div class="detail-nav"><a class="btn back-link" href="#${series}">☷ 回到${name}</a>${stepNav}</div>`+bodyHtml
+ const markSeenUI=()=>{if(!seenSet.has(id))toggleSeen(id,true);if($('markSeen')){$('markSeen').textContent='✓ 已看過';$('markSeen').setAttribute('aria-pressed','true')}}
  if($('favBtn'))$('favBtn').onclick=()=>{toggleFav(id);const on=favSet.has(id);$('favBtn').textContent=on?'★ 已收藏':'☆ 加入收藏';$('favBtn').setAttribute('aria-pressed',String(on))}
  if($('markSeen'))$('markSeen').onclick=()=>{const on=toggleSeen(id);$('markSeen').textContent=on?'✓ 已看過':'標記已看';$('markSeen').setAttribute('aria-pressed',String(on))}
  if(typeof bindPlayerEnhancements==='function')bindPlayerEnhancements({root:v,title:t,onMarkSeen:markSeenUI,store})
@@ -240,7 +240,7 @@ async function route(){
   try{await navigator.clipboard.writeText(location.href);b.textContent='已複製連結'}catch{const u=$('url');u.hidden=false;u.value=location.href;u.select();b.textContent='請複製下方網址'}
  }
 }
-if(typeof initLoginUI==='function')initLoginUI({auth:authMgr})
+if(typeof initLoginUI==='function')initLoginUI({auth:authMgr,store})
 if(typeof initAdminModal==='function')initAdminModal({auth:authMgr,getSeriesList:()=>typeof seriesList!=='undefined'?seriesList:[]})
 if(typeof initBackupModal==='function')backupCtrl=initBackupModal({store,seenSet,favSet,saveSet,onRestored:()=>{renderTabs();filter()}})
 if(typeof initKeyboardShortcuts==='function')initKeyboardShortcuts({getContext:()=>curCtx})

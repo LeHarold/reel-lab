@@ -25,17 +25,24 @@ function syncHeroCta(heroEl,epId,unlocked,label='▶　觀看短片'){
  slot.innerHTML=unlocked?`<a class="btn primary" href="#${epId}">${label}</a>`:'<span class="locked-btn">🔒 即將上映（Plus 搶先看）</span>'
 }
 
-function initLoginUI({auth}){
+function initLoginUI({auth,store}){
  const form=document.getElementById('loginForm'),emailEl=document.getElementById('loginEmail')
  const passEl=document.getElementById('loginPass'),msgEl=document.getElementById('loginMsg')
+ const remEl=document.getElementById('rememberMe'),togBtn=document.getElementById('togglePw')
  const resetBtn=document.getElementById('resetPassBtn'),subBtn=document.getElementById('loginSubmit')
+ if(emailEl&&!emailEl.value&&store){const saved=store.get('reel_last_email','');if(saved)emailEl.value=saved}
+ if(togBtn&&passEl)togBtn.onclick=()=>{const show=passEl.type==='password';passEl.type=show?'text':'password';togBtn.textContent=show?'隱藏':'顯示';togBtn.setAttribute('aria-pressed',String(show))}
  const setMsg=(t,err)=>{if(msgEl){msgEl.textContent=t||'';msgEl.style.color=err?'#b42318':'#08685c'}}
  if(form)form.onsubmit=async e=>{
   e.preventDefault();setMsg('')
+  const email=emailEl?.value||'',pass=passEl?.value||'',remember=remEl?remEl.checked!==false:true
   if(subBtn)subBtn.disabled=true
   try{
-   await auth.signIn(emailEl?.value||'',passEl?.value||'')
-   if(passEl)passEl.value=''
+   await auth.signIn(email,pass,remember)
+   if(remember&&typeof window!=='undefined'&&typeof PasswordCredential!=='undefined'&&navigator.credentials?.store){
+    navigator.credentials.store(new PasswordCredential({id:email.trim(),password:pass})).catch(err=>console.warn('credential store skipped',err))
+   }
+   if(passEl){passEl.value='';passEl.type='password';if(togBtn){togBtn.textContent='顯示';togBtn.setAttribute('aria-pressed','false')}}
    if(location.hash.toUpperCase()==='#LOGIN')location.hash='K'
   }catch(err){setMsg(err?.message||'登入失敗',true)}finally{if(subBtn)subBtn.disabled=false}
  }
