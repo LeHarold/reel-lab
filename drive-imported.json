@@ -1824,5 +1824,103 @@
     "name": "20261219_11_EP89_lagrange_points_three_body_equilibrium.html",
     "stamp": "2026-12-19--11",
     "mode": "full"
+  },
+  "HDA022": {
+    "file_id": "1QkUcevPNY_8H5rAJtZjxq7v7hSGG6CMu+1oZUsVcNhHHsFKZkhKRQghpq5mducKwMo",
+    "sha256": "270d6961945b9cb1be3c7ce2b3e46130f1c8887e54d0c5d221ca5acab05e658f",
+    "name": "20261219_23_EP22_daytrips_frankfurt_mainz_heidelberg_rhine.html",
+    "stamp": "2026-12-19--23",
+    "mode": "full"
+  },
+  "CN059": {
+    "file_id": "1ogz1a6QAU-QCiYWpYRJfN2AcntBIIByw+1B3OjOQyHYGbwSQBHAJYuzzcgr8o0zdLl",
+    "sha256": "c815c226188b0390a4732bc529b80dcda36d3c66e7567f4456a63caa73f9e215",
+    "name": "20261219_22_EP59_WingLoong1_GJ1.html",
+    "stamp": "2026-12-19--22",
+    "mode": "full"
+  },
+  "CN060": {
+    "file_id": "1qO3nxZMR4PhK5sQ2KX8hs5fkrRzusyiQ+1Dr2oiWOPWpdJELD6KM3y2RGyKIAkRFoH",
+    "sha256": "8e81637ff4059544e1977bb83d4dde081ca416728aa0f8957c7f028b63f8bb28",
+    "name": "20261219_23_EP60_XueLong2_Icebreaker.html",
+    "stamp": "2026-12-19--23",
+    "mode": "full"
+  },
+  "CN061": {
+    "file_id": "1TxshC7hjcEuTXk__3_6DfVL5xgHWhjyr+1mMVtvseXmPzl_53Ghu264atG5TJVLVDy",
+    "sha256": "c3a1fa721a702fa3c5ade1b8182062eb90b17060217e0cf7679a83112c882b6e",
+    "name": "20261220_00_EP61_JL10_Falcon.html",
+    "stamp": "2026-12-20--00",
+    "mode": "full"
+  },
+  "CN062": {
+    "file_id": "1dTIO3P2zmmgj9-lMo-XO5DdQEhXhCvLW+1KQdw3SqTU5LVHK9_iDnUkyfP4Eaedek2",
+    "sha256": "7607ced57c17b9674a75eb4092f9994d5618924f472473dc6f35ba6c90107adb",
+    "name": "20261220_01_EP62_Type052C_LuyangII.html",
+    "stamp": "2026-12-20--01",
+    "mode": "full"
+  },
+  "GEW059": {
+    "file_id": "1xDj0gNAda4uFA1ajf5D9FqnV9MRQuNfr+1xpCkwi9Q5SWnwAGlaUVTs_6tZ-5chBwe",
+    "sha256": "4b117ab5b3bf73815ef76e084ef84a1b04354a03f1066d27f3797c19a1d92f54",
+    "name": "EP59_USAF_EC130H_CompassCall.html",
+    "stamp": "2026-12-19--22",
+    "mode": "full"
+  },
+  "GEW060": {
+    "file_id": "1BtLk22TXspRIvM7VqEvali5sLtbtjH_9+1WqH54MwaxaWntY0-5_ORSvGm3grr-f3K",
+    "sha256": "9d277addc8140d5d93e4c45676b4ac555dd57d2373d720e31893bfb47cbed9a0",
+    "name": "EP60_RAAF_MC55A_Peregrine.html",
+    "stamp": "2026-12-19--23",
+    "mode": "full"
+  },
+  "GEW061": {
+    "file_id": "1FQ-B2eMHf8rHoutwvGfGzBVflxRPiISC+18UJkM9PFQGVjkRmrjc-xXQTrqmRQbU_k",
+    "sha256": "0966d9720d419e067bf598632928905d04b5b570bb0baf8e844f8a2a1f47d85b",
+    "name": "EP61_Russia_Su24MP_FencerF.html",
+    "stamp": "2026-12-20--00",
+    "mode": "full"
+  },
+  "TA014": {
+    "file_id": "1x9qYYjHb28B9iR9QRH2z2wm6QTOgPhiw+1aV9Xge4Q0Y63-SFByVpWPM1mC9ZqOoEH",
+    "sha256": "ec43744b41d685c02eba6761bf65508ccbd6ad1ba4e979ff45e4afda9d38be05",
+    "name": "EP14_日本_沖繩那霸基地與宮古海峽緊急升空前沿陣地_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-19--23",
+    "mode": "full"
+  },
+  "TA015": {
+    "file_id": "1DXMchZHNRLR5izSPV4Ou5Kgrg5CaPwm3+1nmv7fb-M-6Y1BMqVHnm2BPpMiRYErGoT",
+    "sha256": "cf21569d89788fcda6d89d978e4dba0c6c6d4d1eb07908f0aa4340b4c21e64e3",
+    "name": "EP15_日本_橫須賀美日聯合海軍基地與西太平洋航母母港_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-20--00",
+    "mode": "full"
+  },
+  "EW117": {
+    "file_id": "1L0Ss50IrYht-9747yVhBJOqq_UygMCrN+1AsxLVUYfQLsPYxWloDtz4-DAdT7xzkzi",
+    "sha256": "d0007314681a09392a96b4bce1cbfe9f658bcd1853cd7af2e3c3568eaaed448b",
+    "name": "ew_brief_76_low_band_vhf_counter_stealth_ngjlb_ew.html",
+    "stamp": "2026-12-19--22",
+    "mode": "full"
+  },
+  "EW118": {
+    "file_id": "1ZYL55nUS47b2zN3SWBVfJRXRIA1TwI3O+1a5j3UvZ9nxZIvzEaS3zLVDGkXjrDqAkD",
+    "sha256": "06cf2eb7a365a2a4a7ac185c78eaf9815d7eef86060fde565e7dd057b906f31b",
+    "name": "ew_brief_77_sewip_crosseye_monopulse_ew.html",
+    "stamp": "2026-12-19--23",
+    "mode": "full"
+  },
+  "EW119": {
+    "file_id": "1ZadprFdQ_8viWpxDuNpQKQLBCcLvJf1D+1ngAmGHVfVbrqN2MNUFBWgFx7W_KgiXLF",
+    "sha256": "31bd777d9c8b5e3e872af53e8a12e8dd2753c9ad3aebd6cc19e560181aa74ca1",
+    "name": "ew_brief_78_rydberg_quantum_rf_ew.html",
+    "stamp": "2026-12-20--00",
+    "mode": "full"
+  },
+  "EW120": {
+    "file_id": "1qG7aasYLoBMje3rWvUPH_CszbGP5_ScM+1NSm8oz_YOFs9G5KVAX3EVSJSQ6QVPVGS",
+    "sha256": "c684620eab538ca00f97d0414f457e3e47d3d876a9777b399fd33b55f13c8ebe",
+    "name": "ew_brief_79_crpa_null_steering_stap_ew.html",
+    "stamp": "2026-12-20--01",
+    "mode": "full"
   }
 }

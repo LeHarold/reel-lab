@@ -810,5 +810,33 @@
   "zip": "ew_brief_75_lraew_standin_horizon_burnthrough_ew.html",
   "sha256": "5b57d834857af487bceaec6388657623deb9009734bbefb49587cd6d3bed7960",
   "version": "original"
+ },
+ "EW117": {
+  "title": "低頻段反匿蹤共振散射與 NGJ-LB 孔徑物理攻防",
+  "stamp": "2026-12-19--22",
+  "zip": "ew_brief_76_low_band_vhf_counter_stealth_ngjlb_ew.html",
+  "sha256": "d0007314681a09392a96b4bce1cbfe9f658bcd1853cd7af2e3c3568eaaed448b",
+  "version": "original"
+ },
+ "EW118": {
+  "title": "艦載交叉眼干擾與單脈衝波前扭曲攻防（SEWIP Block 3 × SOEA）",
+  "stamp": "2026-12-19--23",
+  "zip": "ew_brief_77_sewip_crosseye_monopulse_ew.html",
+  "sha256": "06cf2eb7a365a2a4a7ac185c78eaf9815d7eef86060fde565e7dd057b906f31b",
+  "version": "original"
+ },
+ "EW119": {
+  "title": "里德堡原子量子射頻接收機：打破朱氏極限與零金屬隱匿電戰（AFRL DRYNET × EIT / AT 分裂）",
+  "stamp": "2026-12-20--00",
+  "zip": "ew_brief_78_rydberg_quantum_rf_ew.html",
+  "sha256": "31bd777d9c8b5e3e872af53e8a12e8dd2753c9ad3aebd6cc19e560181aa74ca1",
+  "version": "original"
+ },
+ "EW120": {
+  "title": "CRPA 可控接收方向圖天線與衛星導航空時調零攻防（N−1 自由度 × STAP × MUSIC 反欺騙）",
+  "stamp": "2026-12-20--01",
+  "zip": "ew_brief_79_crpa_null_steering_stap_ew.html",
+  "sha256": "c684620eab538ca00f97d0414f457e3e47d3d876a9777b399fd33b55f13c8ebe",
+  "version": "original"
  }
 }
