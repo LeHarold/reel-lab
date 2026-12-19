@@ -1,9 +1,9 @@
 function canAccessEpisode(user,epId,ytMap){
- if(user&&user.enabled===false)return false
- if(user&&(user.role==='admin'||user.role==='plus'))return true
+ if(!user||user.enabled===false)return false
+ if(user.role==='admin'||user.role==='plus')return true
  if(ytMap&&ytMap[epId])return true
  const code=(String(epId||'').match(/^([A-Z]+)/)||['',''])[1]
- return Boolean(user&&Array.isArray(user.allowedSeries)&&user.allowedSeries.includes(code))
+ return Array.isArray(user.allowedSeries)&&user.allowedSeries.includes(code)
 }
 
 function mapAuthError(raw){
