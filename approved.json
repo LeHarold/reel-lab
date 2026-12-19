@@ -394,5 +394,13 @@
  "K099": [
   "林迪效應、威布爾風險率與時間存活學 — The Lindy Effect & Weibull Hazard",
   "e813a501f4d660b96e6bfc9f73e044fb0ab328aa33bba3c8b430e39ee4477200"
+ ],
+ "K100": [
+  "迪菲-赫爾曼金鑰交換與單向密碼學 — Diffie-Hellman Key Exchange & One-Way Cryptography",
+  "c1bdaa3e6fec6bf6f552efae9ecdf40d3b5b8f15a03497e97395157c121c6885"
+ ],
+ "K101": [
+  "拉格朗日點、三體引力平衡與星際停泊軌道 — Lagrange Points & Three-Body Equilibrium",
+  "5b6a6c56eaefb6e940f904c7f74b09400d6f7937eb0eb171feedb63c91423ad4"
  ]
 }

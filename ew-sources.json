@@ -726,5 +726,89 @@
   "zip": "ew_brief_63_viper_shield_drwr_pfb_ew.html",
   "sha256": "87d0985ab479288b95ce0904b20449433032691f784265a6986a800ef75bd975",
   "version": "original"
+ },
+ "EW105": {
+  "title": "徒步電戰背包與多基線相干測向：TLS-Manpack、相位模糊與相關干涉儀",
+  "stamp": "2026-12-19--10",
+  "zip": "ew_brief_64_manpack_df_correlative_interferometer_ew.html",
+  "sha256": "24d5ab8f788e5b97801dc388a08972cf02eed1baffe8074a9c0a35f95daa5c13",
+  "version": "original"
+ },
+ "EW106": {
+  "title": "跳頻跟隨干擾幾何橢圓與部分頻帶干擾最佳化",
+  "stamp": "2026-12-19--11",
+  "zip": "ew_brief_65_fhss_follower_ellipse_pbnj_ew.html",
+  "sha256": "a477d935e643a2fa5e2102c87314e1ec34d5eb1bdd5e276eb91042caf0de0d9c",
+  "version": "original"
+ },
+ "EW107": {
+  "title": "直接射頻取樣與高階奈奎斯特區間攻防",
+  "stamp": "2026-12-19--12",
+  "zip": "ew_brief_66_direct_rf_nyquist_sfdr_ew.html",
+  "sha256": "4ed5bade4e279aa91706fc54caa8447e7610fa22a8d0599b54b22a4a11aee9f2",
+  "version": "original"
+ },
+ "EW108": {
+  "title": "射頻指紋反制與對抗學習：DPD 偽冒、I/Q 與 PA 記憶效應，及 2026 SEI-SHIELD",
+  "stamp": "2026-12-19--14",
+  "zip": "ew_brief_67_rf_fingerprint_spoofing_dpd_seishield_ew.html",
+  "sha256": "6478fd41fceffb899f5477f3639fe5ae6d6b3374aba12c0bc640904bce9ed829",
+  "version": "original"
+ },
+ "EW109": {
+  "title": "美軍 Anubis AI 電戰重編與脈衝解交織底層原理",
+  "stamp": "2026-12-19--14",
+  "zip": "ew_brief_68_anubis_mdf_pdw_deinterleaving_ew.html",
+  "sha256": "534f148ac74fed1798603b7f9ce567ef86e971331d9594636f7cd7f18458b960",
+  "version": "original"
+ },
+ "EW110": {
+  "title": "反輻射飛彈閃爍誘餌物理與 SiAW 多模末導破局",
+  "stamp": "2026-12-19--15",
+  "zip": "ew_brief_69_siaw_arm_blinking_decoy_ew.html",
+  "sha256": "0608b126388853b777fc63a8a98a7ad298d210841251df2899647015c8537daa",
+  "version": "original"
+ },
+ "EW111": {
+  "title": "認知電戰閉迴路學習與對抗賽局：MAB、EXP3 與 Stackelberg 智慧干擾博弈",
+  "stamp": "2026-12-19--16",
+  "zip": "ew_brief_70_cognitive_ew_bandit_stackelberg.html",
+  "sha256": "f5ad8512ad1e28e28c0944ea7975125fbeca113bdfbb3e71b0d061ec874bfbf6",
+  "version": "original"
+ },
+ "EW112": {
+  "title": "追蹤閘門拖引與動量一致性攻防：協同 RGPO／VGPO vs. 前緣追蹤（LET）",
+  "stamp": "2026-12-19--17",
+  "zip": "ew_brief_71_rgpo_vgpo_let_kinematic_ew.html",
+  "sha256": "9855f2c849cea61ca6b9e64f7ff899a876c5d7e674178f15e80c43f6097ba764",
+  "version": "original"
+ },
+ "EW113": {
+  "title": "星載 SAR 白色條紋干擾與二維壓縮攻防（Sentinel-1 RFI × 子空間抗干擾）",
+  "stamp": "2026-12-19--18",
+  "zip": "ew_brief_72_spaceborne_sar_rfi_jamming_ew.html",
+  "sha256": "eb6f22b4e4c4ec6eed0f09ffad96af7e0fd42b323cf29d7a54cc2507f3e30de6",
+  "version": "original"
+ },
+ "EW114": {
+  "title": "自適應旁瓣對消（ASLC）與隨機相位跳變分散式干擾攻防",
+  "stamp": "2026-12-19--20",
+  "zip": "ew_brief_73_aslc_random_phase_distributed_ew.html",
+  "sha256": "fa947955f965ae66cf1690ff5bd953ae3a72a51508193a2e1002b152bdbaafad",
+  "version": "original"
+ },
+ "EW115": {
+  "title": "拖曳式與拋棄式主動雷達誘餌：破解循干擾歸向（HOJ）與單脈衝質心攻防",
+  "stamp": "2026-12-19--20",
+  "zip": "ew_brief_74_towed_expendable_decoy_hoj_ew.html",
+  "sha256": "3e09ad304d5b96c73d5cb83fb6963a0dc39a2b9f3f694869ae5ec9672ac66d99",
+  "version": "original"
+ },
+ "EW116": {
+  "title": "美軍 LRAEW 無人機空載電戰：4/3 無線電視距與近距突防燒穿物理",
+  "stamp": "2026-12-19--21",
+  "zip": "ew_brief_75_lraew_standin_horizon_burnthrough_ew.html",
+  "sha256": "5b57d834857af487bceaec6388657623deb9009734bbefb49587cd6d3bed7960",
+  "version": "original"
  }
 }
