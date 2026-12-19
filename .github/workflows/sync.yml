@@ -2,7 +2,7 @@ name: Sync Google Drive & YouTube
 
 on:
   schedule:
-    - cron: '0 1 * * *'
+    - cron: '17 1,13 * * *'
   workflow_dispatch:
     inputs:
       run_drive:

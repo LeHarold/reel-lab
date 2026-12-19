@@ -215,6 +215,11 @@ def parse_stamp(name: str, created_time: str) -> str:
     return dt.datetime.now(TZ_TW).strftime("%Y-%m-%d--%H")
 
 
+def extract_ep_tag(name: str) -> str:
+    m = re.search(r"(?:^|[_\W])EP\.?(\d+)(?:[_\W]|$)", name, re.I)
+    return f"EP{int(m.group(1)):02d}" if m else ""
+
+
 def parse_title(series: str, stem: str, raw_html: str) -> str:
     if series == "EW" and raw_html:
         t = extract_ew_title(raw_html)
@@ -228,7 +233,8 @@ def parse_title(series: str, stem: str, raw_html: str) -> str:
             clean = re.sub(r"\s*(?:[—–-]\s*(?:中國載具每小時科普|全球電戰載具每小時科普)|[|｜]\s*(?:全球電戰載具每小時科普|Codex\s*互動圖解筆記)|互動式科普學習頁)\s*$", "", clean).strip()
             if clean:
                 return clean
-    cleaned = re.sub(r"^(?:\d{8}_\d{2}_|\d{4}-\d{2}-\d{2}--\d{2}[_-]?)", "", stem)
+    cleaned = re.sub(r"^(?:\d{8}(?:_\d{2})?_|\d{4}-\d{2}-\d{2}--\d{2}[_-]?)", "", stem)
+    cleaned = re.sub(r"(?:_(?:15s|30s|60s|9x16|16x9|v\d+))+$", "", cleaned, flags=re.I)
     return re.sub(r"_+", " ", cleaned).strip() or stem
 
 
@@ -300,6 +306,14 @@ def main() -> int:
     skipped = imported.get("_skipped", [])
     imp_entries = [v for k, v in imported.items() if k != "_skipped" and isinstance(v, dict)]
     known_ids = {v.get("file_id") for v in imp_entries + skipped if v.get("file_id")}
+    known_ep_tags: set[tuple[str, str]] = set()
+    for ep_k, v in imported.items():
+        if ep_k == "_skipped" or not isinstance(v, dict):
+            continue
+        mk = re.match(r"^([A-Z]+)", ep_k)
+        tag = extract_ep_tag(v.get("name", ""))
+        if mk and tag:
+            known_ep_tags.add((mk.group(1), tag))
     known_hashes = (
         {v.get("sha256") for v in imp_entries + skipped if v.get("sha256")}
         | {v.get("sha256") for v in ew_sources.values() if v.get("sha256")}
@@ -314,9 +328,24 @@ def main() -> int:
     added: list[str] = []
     for s_cfg, fid in targets:
         code = s_cfg["code"]
-        for cand in collect_candidates(list_folder_recursive(fid, token), fid):
+        raw_cands = collect_candidates(list_folder_recursive(fid, token), fid)
+        latest_by_ep: dict[str, dict] = {}
+        cands: list[dict] = []
+        for cand in raw_cands:
             if cand["key_id"] in known_ids:
                 continue
+            tag = extract_ep_tag(cand["name"])
+            if tag:
+                if (code, tag) in known_ep_tags:
+                    continue
+                prev = latest_by_ep.get(tag)
+                if not prev or (cand["created"], cand["name"]) > (prev["created"], prev["name"]):
+                    latest_by_ep[tag] = cand
+            else:
+                cands.append(cand)
+        cands.extend(sorted(latest_by_ep.values(), key=lambda x: (extract_ep_tag(x["name"]), x["name"])))
+        for cand in cands:
+            tag = extract_ep_tag(cand["name"])
             payload = read_payload(cand, token)
             if not payload or payload[3] in known_hashes:
                 continue
@@ -352,6 +381,8 @@ def main() -> int:
             next_num[code] = n
             known_ids.add(cand["key_id"])
             known_hashes.add(sha)
+            if tag:
+                known_ep_tags.add((code, tag))
 
     if args.dry_run:
         return 0
