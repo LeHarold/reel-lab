@@ -1238,15 +1238,15 @@
     "mode": "full"
   },
   "TA001": {
-    "file_id": "1HKOMu5cPWAVXyeKS_EJ4BQyZJv8aNtwc+11ZCsQ5_fwc6_d-FD8ijH2MRxQH8CPndI",
-    "sha256": "ab71c918f890d163a8c11d77bfed2134d1587f914e072ec526f2aa56f843ea70",
+    "file_id": "1hHPUSfyyKspb6-6DxR9o7vXzOAzLP-sj+11ZCsQ5_fwc6_d-FD8ijH2MRxQH8CPndI",
+    "sha256": "a36207b224874468a050f2e1f164d116353d548b0e5b9ee8f9652dd25053e9ce",
     "name": "EP01_美國_關島安德森空軍基地與薩德陣地_剖析各國軍隊及陣地.html",
     "stamp": "2026-12-18--23",
     "mode": "full"
   },
   "TA002": {
-    "file_id": "1GD1Xv6kR0VLuE2pI9GwxQYMC3QIyprYE+1NTmDsC0CxBZXvwH01Y9qZtJUArXEELQN",
-    "sha256": "3acd7e81bb921067780fa5a0bd57647271484f6333ba339c420ea46da75a9a50",
+    "file_id": "1G_3Sh4wo_fgeQuyBj67nn_7HXkAzWNtU+1NTmDsC0CxBZXvwH01Y9qZtJUArXEELQN",
+    "sha256": "aea6d10c46bfa22b993f1fca170c26b2f95fb75f4334a632ac39c2c05fdfd116",
     "name": "EP02_中國_東部戰區福建龍田基地與沿海防空陣地_剖析各國軍隊及陣地.html",
     "stamp": "2026-12-19--08",
     "mode": "full"
@@ -1466,6 +1466,13 @@
     "sha256": "e813a501f4d660b96e6bfc9f73e044fb0ab328aa33bba3c8b430e39ee4477200",
     "name": "20261219_09_EP87_lindy_effect_weibull_hazard.html",
     "stamp": "2026-12-19--09",
+    "mode": "full"
+  },
+  "TA003": {
+    "file_id": "1Nhdt8EGiWfIRwfXEGJfVo6_WQI7CVhlG+1OU-9bPBl9Fjc7enAUC7xDM6zad1eXrfC",
+    "sha256": "34dff54be8d20ad53e3a87ac5f763b2bd93cc44c6228d9cfbe6a0bd1207033d4",
+    "name": "EP03_中國_南部戰區海南三亞榆林龍坡海軍基地_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-19--11",
     "mode": "full"
   }
 }
