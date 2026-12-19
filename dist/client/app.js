@@ -187,6 +187,9 @@ async function route(){
  document.title=(r?r[1]:name)+' · '+'知識放映室'
  if(!r){curCtx={};if(!$('home').hidden)filter();scrollTo(0,lastY);return}
  scrollTo(0,0)
+ if(guest&&!(typeof ytMap!=='undefined'&&ytMap[r[0]])){
+  curCtx={};v.innerHTML=`<div class="detail-nav"><a class="btn primary" href="#login">🔐 登入觀看</a></div><article class="locked-view"><span class="tag">🔒 即將上映</span><h1>${r[1]}</h1><p>本集目前僅開放授權會員與 Plus 會員搶先觀看影片與互動圖解筆記。</p><div class="actions" style="justify-content:center"><a class="btn primary" href="#login">🔐 登入觀看</a></div></article>`;return
+ }
  if(!guest&&!epUnlocked(r[0])){
   curCtx={};v.innerHTML=`<div class="detail-nav"><a class="btn back-link" href="#${series}">☷ 回到${name}</a></div><article class="locked-view"><span class="tag">🔒 即將上映</span><h1>${r[1]}</h1><p>本集目前僅開放 Plus 會員搶先觀看影片與互動圖解筆記。</p><a class="btn primary" href="#${series}">回到${name}</a></article>`;return
  }

@@ -136,15 +136,19 @@ const bRes=vm.runInContext("backupCtrl.importBackup(JSON.stringify({seen:['CN001
 assert(bRes.seen>=1&&vm.runInContext("seenSet.has('CN001')&&favSet.has('HDA001')",ctx))
 
 // RBAC & guest single-episode trial checks
-// 1. Guest (unauthenticated)
+// 1. Guest (unauthenticated): direct-URL trial restricted strictly to YouTube episodes
 vm.runInContext('authMgr.setMockUser(null)',ctx)
 ctx.location.hash='#K';ctx.route()
 assert(!elements.authGate.hidden&&elements.home.hidden)
-ctx.location.hash='#HDA014';ctx.route()
+ctx.location.hash='#EW001';ctx.route()
 assert(elements.authGate.hidden&&elements.home.hidden&&elements.view.innerHTML.includes('登入解鎖完整放映室'))
-assert(!elements.view.innerHTML.includes('← HDA013')&&!elements.view.innerHTML.includes('HDA015 →'))
-ctx.location.hash='#HDA014/read';ctx.route()
+assert(!elements.view.innerHTML.includes('← EW000')&&!elements.view.innerHTML.includes('EW002 →'))
+ctx.location.hash='#EW001/read';ctx.route()
 assert(elements.view.innerHTML.includes('<iframe id="frame"')&&!elements.view.innerHTML.includes('bar-step'))
+ctx.location.hash='#HDA014';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&elements.view.innerHTML.includes('href="#login"')&&!elements.view.innerHTML.includes('<video'))
+ctx.location.hash='#HDA014/read';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&elements.view.innerHTML.includes('href="#login"')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
 
 // 2. Basic user (YouTube-only)
 vm.runInContext("authMgr.setMockUser({uid:'u2',email:'b@test',name:'Basic',role:'basic',allowedSeries:[],enabled:true})",ctx)

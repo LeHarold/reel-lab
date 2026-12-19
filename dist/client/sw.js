@@ -1,5 +1,5 @@
 const SCOPE=encodeURIComponent(self.registration.scope)
-const SHELL_CACHE='reel-shell-'+SCOPE+'-v8'
+const SHELL_CACHE='reel-shell-'+SCOPE+'-v9'
 const MEDIA_CACHE='reel-media-'+SCOPE+'-v1'
 const SHELL_FILES=[
  './',
