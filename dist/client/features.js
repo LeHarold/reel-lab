@@ -5,16 +5,45 @@ function getSeriesCategories(code,rows){
  return cats.length>1?['全部',...cats]:[]
 }
 
-function renderDashboard({el,catalog,series,seenSet,favSet,seriesCfg,epSeries,epNum,onOpenBackup}){
+function renderDashboard({el,catalog,series,seenSet,favSet,seriesCfg,epSeries,epNum,canAccess,onOpenBackup}){
  if(!el)return
- const total=catalog.length,seenCount=seenSet.size,pct=total?Math.round(seenCount*100/total):0
- const inS=catalog.filter(r=>epSeries(r[0])===series)
- const sSeen=inS.filter(r=>seenSet.has(r[0])).length,cfg=seriesCfg(series)
- const next=inS.slice().sort((a,b)=>epNum(a[0])-epNum(b[0])).find(r=>!seenSet.has(r[0]))||catalog.find(r=>!seenSet.has(r[0]))
- el.innerHTML=`<div class="dash-main"><div class="dash-stat"><b>總進度 ${seenCount} / ${total} 集（${pct}%）</b><span>${cfg.name} ${sSeen}/${inS.length} · 收藏 ${favSet.size}</span></div><div class="dash-bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div><div class="dash-acts"><button type="button" id="nextUnseen" ${next?'data-go="'+next[0]+'"':'disabled'}>${next?'▶ 接著看 '+next[0]:'✓ 全數已看'}</button><button type="button" id="syncBtn">⇄ 備份進度</button></div>`
+ const unlocked=canAccess?catalog.filter(r=>canAccess(r[0])):catalog
+ const total=unlocked.length,seenCount=unlocked.filter(r=>seenSet.has(r[0])).length,pct=total?Math.round(seenCount*100/total):0
+ const inS=catalog.filter(r=>epSeries(r[0])===series),inSOpen=canAccess?inS.filter(r=>canAccess(r[0])):inS
+ const sSeen=inSOpen.filter(r=>seenSet.has(r[0])).length,cfg=seriesCfg(series)
+ const next=inSOpen.slice().sort((a,b)=>epNum(a[0])-epNum(b[0])).find(r=>!seenSet.has(r[0]))||unlocked.find(r=>!seenSet.has(r[0]))
+ const openNote=total<catalog.length?`（已開放 ${total}/${catalog.length}）`:''
+ el.innerHTML=`<div class="dash-main"><div class="dash-stat"><b>總進度 ${seenCount} / ${total} 集（${pct}%）${openNote}</b><span>${cfg.name} ${sSeen}/${inSOpen.length} · 收藏 ${favSet.size}</span></div><div class="dash-bar" aria-hidden="true"><i style="width:${pct}%"></i></div></div><div class="dash-acts"><button type="button" id="nextUnseen" ${next?'data-go="'+next[0]+'"':'disabled'}>${next?'▶ 接著看 '+next[0]:'✓ 全數已看'}</button><button type="button" id="syncBtn">⇄ 備份進度</button></div>`
  const go=el.querySelector?.('#nextUnseen'),sync=el.querySelector?.('#syncBtn')
  if(go&&next)go.onclick=()=>{location.hash=next[0]}
  if(sync&&onOpenBackup)sync.onclick=onOpenBackup
+}
+
+function syncHeroCta(heroEl,epId,unlocked,label='▶　觀看短片'){
+ const slot=heroEl?.querySelector?.('.hero-cta')
+ if(!slot)return
+ slot.innerHTML=unlocked?`<a class="btn primary" href="#${epId}">${label}</a>`:'<span class="locked-btn">🔒 即將上映（Plus 搶先看）</span>'
+}
+
+function initLoginUI({auth}){
+ const form=document.getElementById('loginForm'),emailEl=document.getElementById('loginEmail')
+ const passEl=document.getElementById('loginPass'),msgEl=document.getElementById('loginMsg')
+ const resetBtn=document.getElementById('resetPassBtn'),subBtn=document.getElementById('loginSubmit')
+ const setMsg=(t,err)=>{if(msgEl){msgEl.textContent=t||'';msgEl.style.color=err?'#b42318':'#08685c'}}
+ if(form)form.onsubmit=async e=>{
+  e.preventDefault();setMsg('')
+  if(subBtn)subBtn.disabled=true
+  try{
+   await auth.signIn(emailEl?.value||'',passEl?.value||'')
+   if(passEl)passEl.value=''
+   if(location.hash.toUpperCase()==='#LOGIN')location.hash='K'
+  }catch(err){setMsg(err?.message||'登入失敗',true)}finally{if(subBtn)subBtn.disabled=false}
+ }
+ if(resetBtn)resetBtn.onclick=async()=>{
+  setMsg('')
+  try{await auth.sendReset(emailEl?.value||'');setMsg('已寄出重設密碼信件，請檢查您的信箱。')}catch(err){setMsg(err?.message||'寄送失敗',true)}
+ }
+ return {setMsg}
 }
 
 function initBackupModal({store,seenSet,favSet,saveSet,onRestored}){

@@ -2,7 +2,8 @@ const fs=require('fs'),assert=require('assert'),vm=require('vm')
 const read=n=>fs.readFileSync('dist/client/'+n,'utf8'), elements={}
 const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(ctx)
-vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('features.js')+';'+read('app.js'),ctx)
+vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('features.js')+';'+read('app.js'),ctx)
+vm.runInContext("authMgr.setMockUser({uid:'u1',email:'p@test',name:'Plus',role:'plus',allowedSeries:[],enabled:true})",ctx)
 
 const kCount=ctx.rows.filter(x=>x[0].startsWith('K')).length
 const ewCount=ctx.rows.filter(x=>x[0].startsWith('EW')).length
@@ -26,7 +27,7 @@ for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
 }
 const swSrc=read('sw.js')
 new vm.Script(swSrc)
-assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js')&&swSrc.includes('features.js')&&swSrc.includes('stats.js')&&swSrc.includes('stats-config.js'))
+assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js')&&swSrc.includes('features.js')&&swSrc.includes('stats.js')&&swSrc.includes('stats-config.js')&&swSrc.includes('auth.js')&&swSrc.includes('auth-config.js')&&swSrc.includes('admin.js'))
 
 for(let [id,t,c,s,stamp,mode] of ctx.rows){
  assert(stamp)
@@ -136,11 +137,50 @@ assert(elements.dash.innerHTML.includes('總進度'))
 const bRes=vm.runInContext("backupCtrl.importBackup(JSON.stringify({seen:['CN001'],favs:['HDA001']}))",ctx)
 assert(bRes.seen>=1&&vm.runInContext("seenSet.has('CN001')&&favSet.has('HDA001')",ctx))
 
+// RBAC & guest single-episode trial checks
+// 1. Guest (unauthenticated)
+vm.runInContext('authMgr.setMockUser(null)',ctx)
+ctx.location.hash='#K';ctx.route()
+assert(!elements.authGate.hidden&&elements.home.hidden)
+ctx.location.hash='#HDA014';ctx.route()
+assert(elements.authGate.hidden&&elements.home.hidden&&elements.view.innerHTML.includes('登入解鎖完整放映室'))
+assert(!elements.view.innerHTML.includes('← HDA013')&&!elements.view.innerHTML.includes('HDA015 →'))
+ctx.location.hash='#HDA014/read';ctx.route()
+assert(elements.view.innerHTML.includes('<iframe id="frame"')&&!elements.view.innerHTML.includes('bar-step'))
+
+// 2. Basic user (YouTube-only)
+vm.runInContext("authMgr.setMockUser({uid:'u2',email:'b@test',name:'Basic',role:'basic',allowedSeries:[],enabled:true})",ctx)
+ctx.location.hash='#EW001';ctx.route()
+assert(elements.view.innerHTML.includes('youtube-nocookie.com/embed/'))
+ctx.location.hash='#EW001/read';ctx.route()
+assert(elements.view.innerHTML.includes('<iframe id="frame"'))
+ctx.location.hash='#CN';ctx.route()
+assert(elements.cards.innerHTML.includes('class="card locked')&&elements.cards.innerHTML.includes('即將上映')&&!elements.cards.innerHTML.includes('href="#CN001"'))
+ctx.location.hash='#CN001';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
+ctx.location.hash='#CN001/read';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
+
+// 3. Basic user with extra allowedSeries:['HDA']
+vm.runInContext("authMgr.setMockUser({uid:'u3',email:'h@test',name:'Hda',role:'basic',allowedSeries:['HDA'],enabled:true})",ctx)
+ctx.location.hash='#HDA014';ctx.route()
+assert(elements.view.innerHTML.includes('HDA014.mp4'))
+ctx.location.hash='#HDA014/read';ctx.route()
+assert(elements.view.innerHTML.includes('<iframe id="frame"'))
+ctx.location.hash='#CN001';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
+
+// 4. Admin user
+vm.runInContext("authMgr.setMockUser({uid:'adm',email:'a@test',name:'Admin',role:'admin',allowedSeries:[],enabled:true})",ctx)
+ctx.location.hash='#CN001';ctx.route()
+assert(elements.adminBtn.hidden===false&&elements.view.innerHTML.includes('CN001.mp4'))
+
 // Simulated multi-series + video-only (CN001) & page-only (HDA001) checks
 const simEl={},simCtx={document:{getElementById:id=>simEl[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(simCtx)
 const simCatalog=[['K001','測試K','自然科學','','2026-12-09--22'],['EW001','測試EW','電磁與科技','','2026-12-09--22'],['CN001','測試純影片','中國載具科普','','2026-12-18--10','video'],['HDA001','測試純圖解','德國遊學指南','','2026-12-18--11','page']]
-vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';'+read('yt-map.js')+';'+read('series.js')+';'+read('features.js')+';'+read('app.js'),simCtx)
+vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';'+read('yt-map.js')+';'+read('series.js')+';'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('features.js')+';'+read('app.js'),simCtx)
+vm.runInContext("authMgr.setMockUser({uid:'s1',email:'s@test',name:'Sim',role:'plus',allowedSeries:[],enabled:true})",simCtx)
 assert(simEl.seriesNav.innerHTML.includes('href="#CN"')&&simEl.seriesNav.innerHTML.includes('href="#HDA"'))
 simCtx.location.hash='#CN';simCtx.route()
 assert(!simEl.dynHero.hidden&&simEl.dynHero.innerHTML.includes('CN001')&&simEl.cards.innerHTML.includes('▶ 純影片'))
@@ -172,7 +212,36 @@ const stCtl=stCtx.initSiteStats({
   return {ok:true,json:async()=>null}
  }
 })
-stCtl.ready.then(()=>{
+// Auth manager mocked REST checks (signIn, disabled rejection, adminCreateUser)
+const auCalls=[],auStore={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v},removeItem(k){delete this.d[k]}}
+const auCtx={console,Date,Number,JSON,Array,Object,String,encodeURIComponent,setTimeout,clearTimeout}
+vm.createContext(auCtx)
+vm.runInContext(read('auth.js'),auCtx)
+const auMgr=auCtx.createAuthManager({
+ config:{apiKey:'k',dbUrl:'https://db.test',authApi:'https://auth.test',tokenApi:'https://tok.test',timeoutMs:5000},
+ storage:auStore,
+ fetchFn:async(url,opts={})=>{
+  auCalls.push([opts.method||'GET',url,opts.body||''])
+  if(url.includes('signInWithPassword'))return {ok:true,text:async()=>JSON.stringify({localId:'adm1',email:'adm@test',idToken:'tokAdm',refreshToken:'refAdm',expiresIn:'3600'})}
+  if(url.endsWith('/users/adm1.json?auth=tokAdm'))return {ok:true,text:async()=>JSON.stringify({email:'adm@test',name:'Admin',role:'admin',enabled:true})}
+  if(url.includes('accounts:signUp'))return {ok:true,text:async()=>JSON.stringify({localId:'new1',email:'new@test'})}
+  if(url.includes('/users/new1.json?auth=tokAdm')&&opts.method==='PUT')return {ok:true,text:async()=>opts.body}
+  if(url.includes('/users/dis1.json'))return {ok:true,text:async()=>JSON.stringify({email:'d@test',role:'basic',enabled:false})}
+  return {ok:true,text:async()=>'null'}
+ }
+})
+
+Promise.all([
+ stCtl.ready,
+ (async()=>{
+  const adm=await auMgr.signIn('adm@test','secret123')
+  assert.equal(adm.role,'admin')
+  const created=await auMgr.adminCreateUser({email:'new@test',password:'pw123456',name:'Bob',role:'plus',allowedSeries:[]})
+  assert.equal(created.uid,'new1');assert.equal(created.role,'plus')
+  assert.equal(auMgr.getUser().uid,'adm1')
+  assert(auCalls.some(([m,u])=>m==='PUT'&&u.includes('/users/new1.json?auth=tokAdm')))
+ })()
+]).then(()=>{
  stCtl.stop()
  assert.equal(stEl.viewCount.textContent,'128')
  assert.equal(stEl.onlineCount.textContent,'2')
@@ -180,4 +249,4 @@ stCtl.ready.then(()=>{
  assert(stCalls.some(([m,u,b])=>m==='PUT'&&u.endsWith('/stats/views.json')&&b.includes('increment')))
  assert(stCalls.some(([m,u])=>m==='DELETE'&&u.includes('stale1')))
  console.log(ctx.rows.length+' routes OK')
-})
+}).catch(e=>{stCtl.stop();console.error(e);process.exit(1)})
