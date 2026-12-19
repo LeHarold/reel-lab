@@ -70,5 +70,17 @@
     "portrait": true,
     "has_categories": true,
     "drive_folder_id": "1UAFc-39dV4WGeZjD7ONikiKt2o8mrF89"
+  },
+  {
+    "code": "TA",
+    "name": "剖析各國軍隊及陣地",
+    "drive_folders": [
+      "剖析各國軍隊及陣地"
+    ],
+    "drive_folder_id": "1EWtQJv4Morqdt7rwRYxDs8Lv0a5LTscl",
+    "color": "#4c5b75",
+    "bg": "#eaedf3",
+    "portrait": true,
+    "has_categories": false
   }
 ]

@@ -330,5 +330,69 @@
  "K083": [
   "檢驗悖論與公車等待之謎 — The Inspection Paradox & Length-Biased Sampling",
   "97cc26f85d3ba84905266e82a1f539163c0a1a3f55083e30ca7ead946cabc1dd"
+ ],
+ "K084": [
+  "亨利定律、氣體過飽和與減壓機制 — Henry's Law & Decompression",
+  "9bb731a2aa9d50113a16321a4a6e5e768f1b02e568c7a03a2b750f1510c78273"
+ ],
+ "K085": [
+  "費馬原理、司乃耳定律與最速降線 — Fermat's Principle, Snell's Law & The Brachistochrone",
+  "bec24e817f05f68ea5cc23b662cf13c04c518d2bcf9f96d8be4bc2767a5667c4"
+ ],
+ "K086": [
+  "自發同步與倉本模型 — Spontaneous Synchronization & The Kuramoto Model",
+  "d0911946c54f17afc17a30e4f2b484fb4a2c1f09714bc8fa283b0835b1c91c72"
+ ],
+ "K087": [
+  "獎賞預測誤差與間歇性強化 — Reward Prediction Error & Variable-Ratio Loops",
+  "d0b6d6c91b7096a0e41af5d37615b5da3dadc5045e1b1598a2d347bedfdd4fc3"
+ ],
+ "K088": [
+  "多樣性預測定理與群體智慧 — Diversity Prediction Theorem & Wisdom of Crowds",
+  "ada32c4d7dbc55ad6d5d2fadfc06dd25f404a973dc2c728817c9dd1b85a89f45"
+ ],
+ "K089": [
+  "法拉第籠、趨膚效應與電磁屏蔽 — Faraday Cage, Skin Effect & EM Shielding",
+  "e5d09512e63fb34cac847b950e9aac26dc27a16581779d5921537589fce03dee"
+ ],
+ "K090": [
+  "被動輻射冷卻與大氣之窗 — Passive Radiative Sky Cooling & The Atmospheric Window",
+  "604e1355f6d7e5444968dbfadfda178fb4c677d859137ce87e4658cc5115ab0d"
+ ],
+ "K091": [
+  "霍特林法則與空間競爭 — Hotelling's Law & Spatial Competition",
+  "c3042ba09658c346f9e0ef93a4c05e12b7963a8eb126ab764035e49570b095b9"
+ ],
+ "K092": [
+  "逆流熱交換與梯度原理 — Countercurrent Exchange & Heat/Mass Transfer",
+  "58dbde45855bbffe69cdb095f35c746c0dd91bde2d241c1cd4139e43ed8fe6c0"
+ ],
+ "K093": [
+  "表面張力、拉普拉斯壓與毛細效應 — Surface Tension, Young-Laplace Pressure & Capillary Action",
+  "92f82e9d28748c24294cdea28a0d2070e3f0d8c851fd3e3c1e2aa6c13b55fbb7"
+ ],
+ "K094": [
+  "光學偏振、布魯斯特角與馬呂斯定律 — Polarization, Brewster's Angle & Malus's Law",
+  "3470044ab501a0bdf7bc05cdd85da72eb3888295217ef55dbe97059b4da6d045"
+ ],
+ "K095": [
+  "穩定配對、延遲接受演算法與市場設計 — Stable Matching, Gale-Shapley & Market Design",
+  "fde6ab1b21ea8582e1af8fc447a2b51e9d09e11ed975441ba0ee95204489b3c0"
+ ],
+ "K096": [
+  "陀螺效應、角動量守恆與進動 — Gyroscopic Precession & Conservation of Angular Momentum",
+  "1638885981abfbbf27e54af1f84fe7cb2524adb6f2e31b7ecf1c01295a39e433"
+ ],
+ "K097": [
+  "本福特定律與尺度不變性 — Benford's Law & Scale Invariance",
+  "6a0cddc634cdafb13cce345600fd2ad2cf5211b7a8f3ca70978d3cffaf5e29b3"
+ ],
+ "K098": [
+  "壓電效應、石英晶振與換能器 — Piezoelectric Effect, Quartz Oscillators & Transducers",
+  "d4d22e6bf60773d373057b0688b5a5ec4aa5bc5dd0eeb81d8d490178fd171ac3"
+ ],
+ "K099": [
+  "林迪效應、威布爾風險率與時間存活學 — The Lindy Effect & Weibull Hazard",
+  "e813a501f4d660b96e6bfc9f73e044fb0ab328aa33bba3c8b430e39ee4477200"
  ]
 }

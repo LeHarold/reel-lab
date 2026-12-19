@@ -621,5 +621,110 @@
   "zip": "ew_brief_48_hypersonic_plasma_sheath_ew.html",
   "sha256": "0b5239c66b082ae4bf0bba588d1b07b557f5eb1da175568b8d26612f1dd3b60c",
   "version": "original"
+ },
+ "EW090": {
+  "title": "高干擾空域的敵我識別戰：IFF Mode 5、1090 MHz 阻塞與 NCTR 渦輪葉片指紋",
+  "stamp": "2026-12-18--18",
+  "zip": "ew_brief_49_iff_mode5_nctr_jem_cid_ew.html",
+  "sha256": "cd143189fe02f601364e91fe3c3336c014a2a7463bf3bc3999b98f725678a839",
+  "version": "original"
+ },
+ "EW091": {
+  "title": "裝甲主動防護雷達的電戰悖論：1/R² 電偵暴露、LPI 功率縮放與被動紅外觸發",
+  "stamp": "2026-12-18--19",
+  "zip": "ew_brief_50_aps_radar_lpi_em_signature_ew.html",
+  "sha256": "66b6b827daa17591d5f502b7258ca67e8b356e9e48a3224dc9172d8e923d1b47",
+  "version": "original"
+ },
+ "EW092": {
+  "title": "海上反無人機蜂群雷達、K 分布海雜波與 CFAR 遮蔽干擾攻防",
+  "stamp": "2026-12-18--20",
+  "zip": "ew_brief_51_maritime_cuas_cfar_seaclutter.html",
+  "sha256": "1f39d55894fd36968a817fb91ac518e8f2df037861238626e5423cbcf69f7140",
+  "version": "original"
+ },
+ "EW093": {
+  "title": "前向散射雷達（FSR）與巴比涅原理：為何吸波匿蹤塗層在 180° 徹底失效？",
+  "stamp": "2026-12-18--21",
+  "zip": "ew_brief_52_forward_scatter_babinet_stealth_fence.html",
+  "sha256": "bf579b722e5ce0a3a8de70ffe2b289b5916ada4113106acd360ad562d11923c3",
+  "version": "original"
+ },
+ "EW094": {
+  "title": "機載下視反無人機與二維 STAP：從角度—都卜勒雜波脊線揪出低空慢速目標",
+  "stamp": "2026-12-18--22",
+  "zip": "ew_brief_53_airborne_amti_stap_clutter_ridge.html",
+  "sha256": "21ae8449aa8ee9a45fc8e51630f1fc1e0d374400c0e7e4c6a7730106f0c4104b",
+  "version": "original"
+ },
+ "EW095": {
+  "title": "美軍五億美元 Dronebuster 背後：PNT 衛星欺騙相關峰拖離與手持 C-UAS 電戰",
+  "stamp": "2026-12-19--00",
+  "zip": "ew_brief_54_cuas_pnt_spoofing_dronebuster.html",
+  "sha256": "d18985150a25278d66726a00b485ac7c3f25094c4e8d91d615a010617ae3b903",
+  "version": "original"
+ },
+ "EW096": {
+  "title": "GPS M-Code 分裂頻譜 BOC(10,5) 與低軌 LEO PNT（Iridium STL）雙重抗干擾",
+  "stamp": "2026-12-19--01",
+  "zip": "ew_brief_55_mcode_boc_leo_pnt_stl.html",
+  "sha256": "dc0a6dbfd36dc0aa9bea880fcc3e79121e42053f0cdbb770f3ba0290ba3f8066",
+  "version": "original"
+ },
+ "EW097": {
+  "title": "天基紅外線預警（OPIR）與極音速暗弱目標追蹤",
+  "stamp": "2026-12-19--02",
+  "zip": "ew_brief_56_opir_space_ir_missile_warning.html",
+  "sha256": "808f3b33c2f8142ea4ad167e41a8bd536dbfcf83aa1a007dd78c45c5584edcaf",
+  "version": "original"
+ },
+ "EW098": {
+  "title": "雷射預警接收機（LWR）、繞射同調辨識與 STANAG 3733 脈衝誘騙戰",
+  "stamp": "2026-12-19--03",
+  "zip": "ew_brief_57_lwr_sal_prf_laser_ew.html",
+  "sha256": "2fbeba77f0c0debbc16d4f2587a5b66836730e0ac8011f3223efa3c876c35838",
+  "version": "original"
+ },
+ "EW099": {
+  "title": "海事 ISAR 逆合成孔徑成像與 DRFM 艦影欺騙電戰",
+  "stamp": "2026-12-19--04",
+  "zip": "ew_brief_58_isar_ship_imaging_deception_ew.html",
+  "sha256": "7b4c948c19b621a9605059c32913bb4072479e304b43bade3d7c140b203eda19",
+  "version": "original"
+ },
+ "EW100": {
+  "title": "護航干擾（ESJ）、主波束角度遮蔽與韓國 KF-21EJ",
+  "stamp": "2026-12-19--05",
+  "zip": "ew_brief_59_escort_jamming_mainlobe_kf21ej.html",
+  "sha256": "cc4ed716b370376fe359a16afadf0a6ee89360e1e2a98156d8d1506a75f55019",
+  "version": "original"
+ },
+ "EW101": {
+  "title": "海事幽靈船與 AIS 欺騙戰：荷姆茲 18/21 假航跡、VHF GMSK 漏洞與多源暗船獵殺",
+  "stamp": "2026-12-19--07",
+  "zip": "ew_brief_60_ais_spoofing_dark_vessels_ew.html",
+  "sha256": "d0c42fea9e812c07866f674863167b6b4f967e15e24284798abef4f964a40dcf",
+  "version": "original"
+ },
+ "EW102": {
+  "title": "脈衝都卜勒 PRF 兩難與盲速攻防：中 PRF 交錯波形、中國剩餘定理與抗超前 DRFM 欺騙",
+  "stamp": "2026-12-19--08",
+  "zip": "ew_brief_61_pulse_doppler_prf_blind_speed_ew.html",
+  "sha256": "a3cc0af9f90c90d39b5a512dd2b421aef0754ed3326716a90eb6093775e06317",
+  "version": "original"
+ },
+ "EW103": {
+  "title": "高功率微波（HPM）前／後門耦合、Wunsch-Bell 熱燒毀與 2026 反蜂群射頻誘餌攻防",
+  "stamp": "2026-12-19--08",
+  "zip": "ew_brief_62_hpm_coupling_wunsch_bell_ew.html",
+  "sha256": "cfb05ca8d573d378cf1ad106151f24722be60263f3bbdd0ec658458f5838fbe7",
+  "version": "original"
+ },
+ "EW104": {
+  "title": "戰機全數位電戰護盾：AN/ALQ-254 Viper Shield、多相濾波器組與同時訊號解構",
+  "stamp": "2026-12-19--09",
+  "zip": "ew_brief_63_viper_shield_drwr_pfb_ew.html",
+  "sha256": "87d0985ab479288b95ce0904b20449433032691f784265a6986a800ef75bd975",
+  "version": "original"
  }
 }
