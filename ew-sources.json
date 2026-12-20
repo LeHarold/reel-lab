@@ -838,5 +838,89 @@
   "zip": "ew_brief_79_crpa_null_steering_stap_ew.html",
   "sha256": "c684620eab538ca00f97d0414f457e3e47d3d876a9777b399fd33b55f13c8ebe",
   "version": "original"
+ },
+ "EW121": {
+  "title": "GaN 高功率電戰功放物理與多載波互調陷阱（Soctera 氮化物革新 × PAE 熱牆 × OIP3 / DPD）",
+  "stamp": "2026-12-20--02",
+  "zip": "ew_brief_80_gan_ew_pae_imd3_thermal_ew.html",
+  "sha256": "3b9906374d77bd039312890d496e9070edc1598781c5486629c707ff561d886d",
+  "version": "original"
+ },
+ "EW122": {
+  "title": "瞬時測頻（IFM）接收機的雙訊號致盲與幻影頻率攻防",
+  "stamp": "2026-12-20--03",
+  "zip": "ew_brief_81_ifm_simultaneous_signal_ew.html",
+  "sha256": "8c09790ab783d08728ccf019a05716c04abef89ad3aeef284b95ab5c215e575f",
+  "version": "original"
+ },
+ "EW123": {
+  "title": "隨伴干擾（EJ）與防區外干擾（SOJ）的主旁瓣燒穿走廊物理（2026 KF-21 EJ × Global 6500）",
+  "stamp": "2026-12-20--04",
+  "zip": "ew_brief_82_escort_vs_soj_burnthrough_ew.html",
+  "sha256": "087243b20a279cc80b244e962221da1be969911db844f8b2561a562ca17918df",
+  "version": "original"
+ },
+ "EW124": {
+  "title": "同頻全雙工電戰（STAR）與 100+ dB 三級自干擾消除（SIC）",
+  "stamp": "2026-12-20--06",
+  "zip": "ew_brief_83_star_self_interference_cancellation_ew.html",
+  "sha256": "77a657c0955583f164522efb41de9cefe3b5ac783a4a9cd775acaf37e02ec592",
+  "version": "original"
+ },
+ "EW125": {
+  "title": "現代戰艦箔條雲（Chaff）攻防：半波長偶極共振、綻放動力學與都卜勒／極化真假鑑別",
+  "stamp": "2026-12-20--06",
+  "zip": "ew_brief_84_chaff_dipole_resonance_doppler_ew.html",
+  "sha256": "efe9caeed4f4a329e912c36e43aa3c9c4667aa7c25833b9bc6ea2322ec5ef393",
+  "version": "original"
+ },
+ "EW126": {
+  "title": "無源相干定位（PCL）與雙基地被動雷達：直達波消除、前向散射反匿蹤與反光纖無人機攻防",
+  "stamp": "2026-12-20--07",
+  "zip": "ew_brief_85_passive_radar_pcl_dsi_ew.html",
+  "sha256": "f1c570854632e82822d1c1a334bd036d52bbf645b21c47ba40981557b88032f4",
+  "version": "original"
+ },
+ "EW127": {
+  "title": "交叉極化干擾與雙極化雷達適應性對消（Cross-Pol Jamming × Dual-Pol APC）",
+  "stamp": "2026-12-20--08",
+  "zip": "ew_brief_86_cross_pol_jamming_dual_pol_apc_ew.html",
+  "sha256": "d6ffc8ba1376c81f339d8bfc2f4002bbde47fe3ce889fc41a0107999618dfd8b",
+  "version": "original"
+ },
+ "EW128": {
+  "title": "GPS M-Code BOC(10,5) 分裂頻譜與導航戰藍軍反制攻防",
+  "stamp": "2026-12-20--09",
+  "zip": "ew_brief_87_mcode_boc_split_spectrum_navwar_ew.html",
+  "sha256": "3b7a34593b680d71a05cdabb8d341c2f361e189dbf0a02cbf391a358d570e2a8",
+  "version": "original"
+ },
+ "EW129": {
+  "title": "微都卜勒特徵擷取、葉片閃爍／HERM 諧波線與反無人機 DRFM 欺騙攻防",
+  "stamp": "2026-12-20--11",
+  "zip": "ew_brief_88_micro_doppler_blade_flash_herm_cuas_ew.html",
+  "sha256": "4da160cc513c7ac11075474bdf95a356bbc756274c9e8f486b636f72b9ca189b",
+  "version": "original"
+ },
+ "EW130": {
+  "title": "光電紅外線電戰（EO/IR EW）：成像紅外尋標器抗干擾、雙波段色溫比與閉迴路 DIRCM 雷射干擾",
+  "stamp": "2026-12-20--11",
+  "zip": "ew_brief_89_eoir_iir_seeker_spectral_flare_dircm_ew.html",
+  "sha256": "209b67080c22f3a52564de8d91cb18cb963a0a300cc07290515c89f76f10c7de",
+  "version": "original"
+ },
+ "EW131": {
+  "title": "間歇採樣轉發干擾（ISRJ）：脈衝內切片重播、Sinc 假目標梳與 2026 時頻破局",
+  "stamp": "2026-12-20--13",
+  "zip": "ew_brief_90_isrj_intrapulse_drfm_eccm_ew.html",
+  "sha256": "ef37c709af24627f6f3fcdf59ca212208639268fb03fda3a255179b2bc14f84e",
+  "version": "original"
+ },
+ "EW132": {
+  "title": "高功率微波（HPM）反蜂群攻防：前門／後門電磁耦合、縫隙諧振與 Wunsch-Bell 失效物理",
+  "stamp": "2026-12-20--13",
+  "zip": "ew_brief_91_hpm_front_back_door_coupling_ew.html",
+  "sha256": "22c263db54426975e38acc80db860e3bb1cd4ed65d5b4a30e4e48a5537532ee6",
+  "version": "original"
  }
 }
