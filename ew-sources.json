@@ -922,5 +922,82 @@
   "zip": "ew_brief_91_hpm_front_back_door_coupling_ew.html",
   "sha256": "22c263db54426975e38acc80db860e3bb1cd4ed65d5b4a30e4e48a5537532ee6",
   "version": "original"
+ },
+ "EW133": {
+  "title": "FMCW 調頻連續波雷達去斜率拉伸處理與反無人機微雷達電戰攻防",
+  "stamp": "2026-12-20--22",
+  "zip": "ew_brief_100_fmcw_stretch_processing_ew.html",
+  "sha256": "73173ede6cc002cc74e783da12ef2e24edd2a581ee7944bafa1aa4fe32518a76",
+  "version": "original"
+ },
+ "EW134": {
+  "title": "頻率選擇表面與吸收透波雷達罩（FSS／FSR）：帶內透射、雙基地 RCS 抑制與寬頻電戰掃描攻防",
+  "stamp": "2026-12-20--23",
+  "zip": "ew_brief_101_fss_fsr_stealth_radome_ew.html",
+  "sha256": "13eb022dffce1e7f4687b2f7d7420b99f55df8ff99a01c1e79e46567ef58cfeb",
+  "version": "original"
+ },
+ "EW135": {
+  "title": "超寬頻相控陣「波束斜視」與微波光子真實時間延遲（Photonic TTD）",
+  "stamp": "2026-12-21--00",
+  "zip": "ew_brief_102_photonic_ttd_beam_squint_ew.html",
+  "sha256": "39e2adc471b6fd9318790b2d16fe123e3a85c4fac51fce5ac68b820f3c77564d",
+  "version": "original"
+ },
+ "EW136": {
+  "title": "衛星彎管轉發器「功率竊取」與 TWTA 捕獲效應攻防",
+  "stamp": "2026-12-20--14",
+  "zip": "ew_brief_92_satcom_transponder_power_robbing_twta_ew.html",
+  "sha256": "460f8711b48a5d29e3733b51e1818a800fb0500e22553048237dc33f26bd9bc4",
+  "version": "original"
+ },
+ "EW137": {
+  "title": "DRFM 量化雜散諧波與抖動抗偵測（1-bit 至 8-bit 相位量化鬼影與低成本無人載台電戰攻防）",
+  "stamp": "2026-12-20--15",
+  "zip": "ew_brief_93_drfm_quantization_spurs_dithering_ew.html",
+  "sha256": "54c119ac90b99d6df3aa5809aecdaa1a7692524df5b281b78edff6c08f9d1a37",
+  "version": "original"
+ },
+ "EW138": {
+  "title": "分散式多基地雷達與卡西尼卵形線幾何攻防（RXTX Horizon Defender × 空間分集反欺騙）",
+  "stamp": "2026-12-20--16",
+  "zip": "ew_brief_94_multistatic_cassini_spatial_ew.html",
+  "sha256": "9aa2ccb16ed5fec8b1a48dfa23b7b1c50b2b76bb5cca41d6f967bc2002ac7aea",
+  "version": "original"
+ },
+ "EW139": {
+  "title": "金剛石 NV 色心向量磁力儀與地磁異常導航（MagNav × 量子塞曼分裂 × Tolles-Lawson）",
+  "stamp": "2026-12-20--17",
+  "zip": "ew_brief_95_diamond_nv_magnav_vector_apnt_ew.html",
+  "sha256": "2b7e26e35c9e462d3813bbcb0bee8b7bdee788156ebb6ccc236e485b1ce91218",
+  "version": "original"
+ },
+ "EW140": {
+  "title": "無射頻自由空間光學量子金鑰分發（FSO-QKD）與光電抗干擾攻防",
+  "stamp": "2026-12-20--18",
+  "zip": "ew_brief_96_fso_qkd_rf_denied_optical_jamming_ew.html",
+  "sha256": "c4c3caa55a723c9bf97edb80e5158454116ee6a9cb9b3770c8ed8dae7f0e2be1",
+  "version": "original"
+ },
+ "EW141": {
+  "title": "同載台雷達與電戰互操作性：透視消隱、限幅恢復與僚機頻譜去衝突",
+  "stamp": "2026-12-20--19",
+  "zip": "ew_brief_97_look_through_blanking_cosite_ew.html",
+  "sha256": "91349ce538997e987d3e2a0d8f8570dec0cd9101d58d3cdeacdf3b9a0ca33743",
+  "version": "original"
+ },
+ "EW142": {
+  "title": "直接射頻採樣（Direct RF Sampling）、高階奈奎斯特區折疊與孔徑抖動攻防",
+  "stamp": "2026-12-20--20",
+  "zip": "ew_brief_98_direct_rf_sampling_nyquist_jitter_ew.html",
+  "sha256": "0d964505fc9883040d42814ebd6db128328c2aac51d9a3670a183e1e900113a8",
+  "version": "original"
+ },
+ "EW143": {
+  "title": "對抗式射頻擾動與認知電戰 AI 欺騙（Adversarial RF × Cognitive AMC）",
+  "stamp": "2026-12-20--21",
+  "zip": "ew_brief_99_adversarial_rf_cognitive_amc_ew.html",
+  "sha256": "c27e86d8d21b1c144a04c236e2d608819d595c24467e986f5a9ff3aca554eb59",
+  "version": "original"
  }
 }
