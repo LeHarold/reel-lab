@@ -999,5 +999,110 @@
   "zip": "ew_brief_99_adversarial_rf_cognitive_amc_ew.html",
   "sha256": "c27e86d8d21b1c144a04c236e2d608819d595c24467e986f5a9ff3aca554eb59",
   "version": "original"
+ },
+ "EW144": {
+  "title": "正交時頻空間（OTFS）與延遲—都卜勒域電戰攻防",
+  "stamp": "2026-12-21--02",
+  "zip": "ew_brief_103_otfs_delay_doppler_jamming_ew.html",
+  "sha256": "1726772623a67c48645b3b407b8de5562f652b7757dc75262bf9c5dcc2c414d9",
+  "version": "original"
+ },
+ "EW145": {
+  "title": "壓縮感知寬頻電戰接收機與稀疏度破壞干擾（MWC 次奈奎斯特 × 相變崩潰攻防）",
+  "stamp": "2026-12-21--02",
+  "zip": "ew_brief_104_compressive_sensing_mwc_ew.html",
+  "sha256": "b3b50f1aba3cea9dcbe54539ef8efdd52dd3a98744c5f63385659c1d2a84ed2e",
+  "version": "original"
+ },
+ "EW146": {
+  "title": "分數階傅立葉變換（FrFT）與時頻分析：雜訊底層下的 LPI 調頻雷達與無人機 Chirp 鏈路攔截",
+  "stamp": "2026-12-21--03",
+  "zip": "ew_brief_105_frft_wvd_lpi_chirp_ew.html",
+  "sha256": "264f5283fb66f7190277c5a0e752cbb94781cf3e012d0a256d498aa1be73722d",
+  "version": "original"
+ },
+ "EW147": {
+  "title": "共頻重疊訊號盲源分離（BSS／ICA）：白化、負熵最大化與密集頻譜攻防",
+  "stamp": "2026-12-21--04",
+  "zip": "ew_brief_106_blind_source_separation_ica_ew.html",
+  "sha256": "a77ac648b70dbf066ea04d177384f16ef4e9bce003d34b6797873de1584b76e8",
+  "version": "original"
+ },
+ "EW148": {
+  "title": "循環平穩訊號處理與頻譜相關函數（SCF）：突破 SNR 牆盲抓 LPI 隱匿鏈路",
+  "stamp": "2026-12-21--05",
+  "zip": "ew_brief_107_cyclostationary_scf_lpi_ew.html",
+  "sha256": "f5ea198962b89c81f94ce58f1b13a3a2187197dc7305cba9f34d682d17ae9481",
+  "version": "original"
+ },
+ "EW149": {
+  "title": "AESA 數位移相器量化旁瓣、Ruze 誤差極限與空間相位抖動抗電戰偵測",
+  "stamp": "2026-12-21--06",
+  "zip": "ew_brief_108_aesa_quantization_lobes_dithering_ew.html",
+  "sha256": "2c57df9c2b0f91fd0a3f0cd86844aba8c363b5676d167120dee04bb3732b178f",
+  "version": "original"
+ },
+ "EW150": {
+  "title": "寬頻 GaN 電戰功放非線性失真（IMD3／OIP3）與數位預失真（DPD）攻防",
+  "stamp": "2026-12-21--07",
+  "zip": "ew_brief_109_gan_pa_imd3_dpd_ew.html",
+  "sha256": "37c4c9787ed1d46c5b5e098c007662204b04977a8ac4dc7201c3ff3a1c6d6905",
+  "version": "original"
+ },
+ "EW151": {
+  "title": "多基線相位干涉儀與超解析度測向（MUSIC／前後向空間平滑抗同調多路徑）",
+  "stamp": "2026-12-21--09",
+  "zip": "ew_brief_110_music_interferometer_spatial_smoothing_ew.html",
+  "sha256": "e9325b36c14e5e0ac0096e84faa1c0d3dd508a282c5dbe3d3d02d6c127f5be14",
+  "version": "original"
+ },
+ "EW152": {
+  "title": "協議感知電戰與 RF 網路接管（前導碼狙擊 × 捕獲效應 × 2026 JIATF-401）",
+  "stamp": "2026-12-21--09",
+  "zip": "ew_brief_111_protocol_aware_cyber_ew_takeover.html",
+  "sha256": "155d13035c13c30df558060004e11cacf0d3dec4a1e6fd20d288bd3978b642b9",
+  "version": "original"
+ },
+ "EW153": {
+  "title": "追蹤級電戰與互動多模型濾波（IMM-Kalman / JPDA）攻防",
+  "stamp": "2026-12-21--10",
+  "zip": "ew_brief_112_imm_kalman_jpda_track_ew.html",
+  "sha256": "5ca177abceddb2b8ac91256e7e133c7d3677498e260b953bc0dd7868295cd483",
+  "version": "original"
+ },
+ "EW154": {
+  "title": "雷達模糊函數（WAF）、脈衝壓縮編碼與失配濾波抗旁瓣攻防",
+  "stamp": "2026-12-21--11",
+  "zip": "ew_brief_113_ambiguity_function_mismatched_filter_ew.html",
+  "sha256": "d6bab3f5ae6e4faa204a1c6b7dfad7c9fd03c0489876ac72e5e60e9bd162f6c4",
+  "version": "original"
+ },
+ "EW155": {
+  "title": "時間反演電磁波聚焦與多徑超解析攻防（TRM × DORT × 物理層反截獲）",
+  "stamp": "2026-12-21--12",
+  "zip": "ew_brief_114_time_reversal_multipath_focusing_ew.html",
+  "sha256": "2b07136fa9506dea47202cbe631b8366186466cdb6f2ff548df3b2854e4075a0",
+  "version": "original"
+ },
+ "EW156": {
+  "title": "4D 時間調變陣列（TMA）與次奈秒 RF 切換攻防",
+  "stamp": "2026-12-21--14",
+  "zip": "ew_brief_115_time_modulated_4d_array_ew.html",
+  "sha256": "7a6002ee88b058c20e0fac8002009511596a039847fdbdabc3563112f401e400",
+  "version": "original"
+ },
+ "EW157": {
+  "title": "雷達旁瓣消隱（SLB）與保護通道盲區攻防（Maisel 邏輯 × SLC／GLRT 破局）",
+  "stamp": "2026-12-21--15",
+  "zip": "ew_brief_116_sidelobe_blanking_guard_channel_ew.html",
+  "sha256": "a0d36023fe1b1ca7dac27a1211bb2c6027e35b96670be9603cfeaef24d03db0b",
+  "version": "original"
+ },
+ "EW158": {
+  "title": "諧波雷達與非線性結點偵測（2f₀ 半導體 PN 結 × 3f₀ 鏽蝕判別 × 1/R⁶ 距離牆）",
+  "stamp": "2026-12-21--15",
+  "zip": "ew_brief_117_harmonic_radar_nljd_semiconductor_ew.html",
+  "sha256": "4fd35f668347f405ca13b91cd45c0681957098c54949fe6fc5f1af406978b4b7",
+  "version": "original"
  }
 }
