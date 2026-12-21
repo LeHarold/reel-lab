@@ -1104,5 +1104,103 @@
   "zip": "ew_brief_117_harmonic_radar_nljd_semiconductor_ew.html",
   "sha256": "4fd35f668347f405ca13b91cd45c0681957098c54949fe6fc5f1af406978b4b7",
   "version": "original"
+ },
+ "EW159": {
+  "title": "惡意智慧超表面（Malicious RIS／Disco IRS）零輻射被動干擾與空間狙擊",
+  "stamp": "2026-12-21--16",
+  "zip": "ew_brief_118_malicious_ris_disco_irs_passive_jamming_ew.html",
+  "sha256": "341fe4bc883eb9744419a701f77d5167069cb9230d50d7f104bc8513d8232a2b",
+  "version": "original"
+ },
+ "EW160": {
+  "title": "逆向反射陣列（Van Atta × 相位共軛 Pon Array）與雙基地反制",
+  "stamp": "2026-12-21--17",
+  "zip": "ew_brief_119_retrodirective_van_atta_pon_ew.html",
+  "sha256": "7c245590d1709368388d76e6f56e4e045306f39d7a5c0c80ce0fa5d751ffb134",
+  "version": "original"
+ },
+ "EW161": {
+  "title": "第五代成像紅外尋標器與 ROIC 捲簾條紋干擾（EA-18G × AIM-9X × QCL 脈衝編碼）",
+  "stamp": "2026-12-21--18",
+  "zip": "ew_brief_120_roic_banding_qcl_iir_seeker_ew.html",
+  "sha256": "0b30beab176c41dcf826c322a7da1556a6d6030f4532283f04c9162ad31341c6",
+  "version": "original"
+ },
+ "EW162": {
+  "title": "自適應陣列 MVDR 訊號自消與對角載入抗干擾（Self-Nulling & Diagonal Loading RAB）",
+  "stamp": "2026-12-21--19",
+  "zip": "ew_brief_121_mvdr_self_nulling_diagonal_loading_ew.html",
+  "sha256": "d4986718502db5a91643e63d592b1b8769d63fd9e72467a2195fa54a45c5f502",
+  "version": "original"
+ },
+ "EW163": {
+  "title": "零射頻（Zero-RF）反光纖無人機被動聲學陣列與 GCC-PHAT 定位",
+  "stamp": "2026-12-21--20",
+  "zip": "ew_brief_122_zero_rf_acoustic_bpf_gcc_phat_cuas.html",
+  "sha256": "b303e1885c96ca69f08e3478a3d360c61c285546b21439bc84d1ab7a4c647d75",
+  "version": "original"
+ },
+ "EW164": {
+  "title": "正交極化干擾（XPJ）、康登旁瓣與單脈衝尋標器極化攻防",
+  "stamp": "2026-12-21--21",
+  "zip": "ew_brief_123_cross_polarization_jamming_condon_lobes_ew.html",
+  "sha256": "1cf28b02610cac4ec4940ece4bc4540b2debc56570fc13eb758be7e332c81f8e",
+  "version": "original"
+ },
+ "EW165": {
+  "title": "GNSS 同步牽引欺騙（Lift-Off）與相關峰歪斜偵測（SQM）",
+  "stamp": "2026-12-21--22",
+  "zip": "ew_brief_124_gnss_lift_off_spoofing_sqm_ew.html",
+  "sha256": "ff4619bca453c116d080d1f3441be1839b41656ebc17489f484bc7ad7f32a79b",
+  "version": "original"
+ },
+ "EW166": {
+  "title": "互易混頻與本振相噪阻塞（Reciprocal Mixing & LO Phase Noise EW）",
+  "stamp": "2026-12-21--23",
+  "zip": "ew_brief_125_reciprocal_mixing_phase_noise_blocking_ew.html",
+  "sha256": "eedd9f8374d24a89308a150a70e343b0e388401ddd01d48a2fea6499edc85e81",
+  "version": "original"
+ },
+ "EW167": {
+  "title": "對流層波導超視距 GNSS 干擾與折射率 M 剖面物理",
+  "stamp": "2026-12-22--00",
+  "zip": "ew_brief_126_tropospheric_ducting_gnss_m_profile_ew.html",
+  "sha256": "52ae8a50bda2192ed81e8b72b3740e60b36056e5137d8e0024ea5b74c08bb00f",
+  "version": "original"
+ },
+ "EW168": {
+  "title": "PIN 二極體限幅器「尖峰洩漏」與載子壽命恢復死區攻防",
+  "stamp": "2026-12-22--01",
+  "zip": "ew_brief_127_pin_limiter_spike_leakage_recovery_ew.html",
+  "sha256": "e6acbf5c3bd79f579a27b30e71197b17cc11cf44fcdbb8e789a395777f1a9809",
+  "version": "original"
+ },
+ "EW169": {
+  "title": "步進頻率合成寬頻雷達（SFW / HRRP）速度散焦與隨機跳步抗干擾",
+  "stamp": "2026-12-22--03",
+  "zip": "ew_brief_128_stepped_freq_hrrp_defocusing_ew.html",
+  "sha256": "21309a86fa050fdc7409b59bdee83ce2ef19b0d2818bf16954e1399a3afb2699",
+  "version": "original"
+ },
+ "EW170": {
+  "title": "射頻硬體在迴路（RF-HILS）閉環電戰驗證：暗室靜區與三喇叭角合成",
+  "stamp": "2026-12-22--03",
+  "zip": "ew_brief_129_rf_hils_closed_loop_anechoic_ew.html",
+  "sha256": "76a3fa1d72dd6380c237ef55bd1f847cdaf313116f4300bfa7e87bae9c742d57",
+  "version": "original"
+ },
+ "EW171": {
+  "title": "移動電戰車「鏽蝕螺栓效應」與被動互調（PIM）自盲攻防",
+  "stamp": "2026-12-22--04",
+  "zip": "ew_brief_130_passive_intermodulation_rusty_bolt_ew.html",
+  "sha256": "90705c5dce41d2441f1e36694d0f9506c9a3ace99052c9d70673247dd96a6e35",
+  "version": "original"
+ },
+ "EW172": {
+  "title": "正交解調 I/Q 不平衡與鏡像鬼影攻防（Viper Shield × ReconneX 寬頻盲校準）",
+  "stamp": "2026-12-22--05",
+  "zip": "ew_brief_131_iq_imbalance_image_rejection_ew.html",
+  "sha256": "c4586ab59162f88505dc858daf35bf13e4e70758fd1f95b399532885d0ebdc59",
+  "version": "original"
  }
 }
