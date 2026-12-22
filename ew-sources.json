@@ -1272,5 +1272,89 @@
   "zip": "ew_brief_141_multi_octave_imd2_suboctave_preselector_ew.html",
   "sha256": "3da9b936e373121da4cef608cf02e1bf6c23a16b34ebd33cfd662ee12c6bb1f9",
   "version": "original"
+ },
+ "EW183": {
+  "title": "羅特曼透鏡（Rotman Lens）被動多波束電戰陣列：三焦點真時間延遲、離軸像差與虛擬埠反射攻防",
+  "stamp": "2026-12-22--17",
+  "zip": "ew_brief_142_rotman_lens_multibeam_aberration_ew.html",
+  "sha256": "91956028d59fa498c203341047979a0d63ef707d6c9701701268f41d0f53a117",
+  "version": "original"
+ },
+ "EW184": {
+  "title": "相干旁瓣對消器（CSLC）自由度飽和與寬頻延遲失配攻防",
+  "stamp": "2026-12-22--17",
+  "zip": "ew_brief_143_cslc_dof_dispersion_ew.html",
+  "sha256": "e0122c22fa2bdd37877290b2290d68c191349ffa32dd93310bfb49e7fb4aaf66",
+  "version": "original"
+ },
+ "EW185": {
+  "title": "目標 RCS 統計起伏（Swerling I–IV）與頻率捷變去相關攻防",
+  "stamp": "2026-12-22--18",
+  "zip": "ew_brief_144_swerling_rcs_freq_agility_ew.html",
+  "sha256": "f5e697e96e99418c63d3b3eda81a93b1d620c0f3c3f3c5992e4b63c017ce4ee5",
+  "version": "original"
+ },
+ "EW186": {
+  "title": "長時相干積累與 Keystone 變換：反匿蹤／極音速雷達距離走動校正與電戰攻防",
+  "stamp": "2026-12-22--19",
+  "zip": "ew_brief_145_keystone_ltci_range_migration_ew.html",
+  "sha256": "74a48a83291eb889ab34a720a2c50e8fd6989c63bd4e86bb4ea6c6c424b8076c",
+  "version": "original"
+ },
+ "EW187": {
+  "title": "貓眼效應主動雷射偵搜與光電眩盲（反射頻靜默光流無人機攻防）",
+  "stamp": "2026-12-22--20",
+  "zip": "ew_brief_146_cats_eye_laser_counter_optics_ew.html",
+  "sha256": "4b4d0dbcc570bf40d68e1f290da7efa800cfa28316e2df80209dc85f325465e6",
+  "version": "original"
+ },
+ "EW188": {
+  "title": "天線罩瞄準線誤差斜率（RES）與主動雷達飛彈寄生姿態迴路攻防",
+  "stamp": "2026-12-22--21",
+  "zip": "ew_brief_147_radome_boresight_error_slope_ew.html",
+  "sha256": "bb93db8be9e6f3833d1c394aaa0b91adc756d6a83109b3a1eefb7d347869b343",
+  "version": "original"
+ },
+ "EW189": {
+  "title": "背包式超短脈衝雷射光電反制：克爾成絲、超連續白光譜與非線性光限幅攻防",
+  "stamp": "2026-12-22--22",
+  "zip": "ew_brief_148_uspl_kerr_supercontinuum_eo_ew.html",
+  "sha256": "b1a1c63c4753be05274d904437b734546c48b938b929c245c92477c885406fe8",
+  "version": "original"
+ },
+ "EW190": {
+  "title": "時間交錯式 ADC（TI-ADC）失配雜散與超寬頻直採電戰接收機盲校準攻防",
+  "stamp": "2026-12-22--23",
+  "zip": "ew_brief_149_ti_adc_interleaving_spurs_ew.html",
+  "sha256": "788d9f4c7e4436bbdf3296eb8ef61d6b9f854fbc3c5bacc246e39c6ec50b19e6",
+  "version": "original"
+ },
+ "EW191": {
+  "title": "艦載多基線相位干涉儀（BLI）解模糊與 TDOA 混合測向攻防",
+  "stamp": "2026-12-23--01",
+  "zip": "ew_brief_150_shipboard_bli_tdoa_ambiguity_ew.html",
+  "sha256": "db6e939996c02bc8fa85b1cec30661dfd1aa586556196b5427dfbeac53d5b0b2",
+  "version": "original"
+ },
+ "EW192": {
+  "title": "先追蹤再偵測（TBD）與動態規劃／霍夫變換：從雜訊干擾中撈出 3 dB 匿蹤無人機蜂群",
+  "stamp": "2026-12-23--01",
+  "zip": "ew_brief_151_tbd_dp_hough_dim_swarm_ew.html",
+  "sha256": "ab5099f032e5fb1dd02e457d0ccf0d92ab638796e22c3237752997b25509951e",
+  "version": "original"
+ },
+ "EW193": {
+  "title": "雷達目標閃爍效應（Glint）與艦載 Shakti 質心誘騙攻防",
+  "stamp": "2026-12-23--02",
+  "zip": "ew_brief_152_radar_glint_shakti_centroid_ew.html",
+  "sha256": "b54fa3fa2d5933be7e2578d25bee9717a6f15d5a0e6103034ec94aaa64e2a255",
+  "version": "original"
+ },
+ "EW194": {
+  "title": "低軌衛星（LEO）S 曲線都卜勒追蹤與星地可逆干擾攻防",
+  "stamp": "2026-12-23--03",
+  "zip": "ew_brief_153_leo_reversible_doppler_nulling_ew.html",
+  "sha256": "4031cd5509b0ee8fa88ba44d5ebd80522a3dafa1567cf4150e3c82c243b8ee81",
+  "version": "original"
  }
 }
