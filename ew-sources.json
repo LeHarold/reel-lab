@@ -1202,5 +1202,75 @@
   "zip": "ew_brief_131_iq_imbalance_image_rejection_ew.html",
   "sha256": "c4586ab59162f88505dc858daf35bf13e4e70758fd1f95b399532885d0ebdc59",
   "version": "original"
+ },
+ "EW173": {
+  "title": "OFDM 導頻與同步信號「精準斬首干擾」與 AI 原生無導頻波形攻防",
+  "stamp": "2026-12-22--06",
+  "zip": "ew_brief_132_ofdm_pilot_sync_surgical_jamming_ew.html",
+  "sha256": "eb98e63afbc25ad9fef9e9925bf646ed0c2cfa2ae9bbf4e50600180d44515fae",
+  "version": "original"
+ },
+ "EW174": {
+  "title": "都市繞射陰影、菲涅爾區阻斷與近距防空電戰鏈路破局（ITU-R P.526 × 扎波羅熱實戰）",
+  "stamp": "2026-12-22--07",
+  "zip": "ew_brief_133_urban_diffraction_fresnel_ew.html",
+  "sha256": "8117bdc42f42216515f642bdcb5247c0960a6618b236714814206f79f0aecb43",
+  "version": "original"
+ },
+ "EW175": {
+  "title": "方向調變（DM）與零空間人工雜訊（AN）：空中攪碎旁瓣星座圖的實體層安全攻防",
+  "stamp": "2026-12-22--08",
+  "zip": "ew_brief_134_directional_modulation_an_pls_ew.html",
+  "sha256": "641f9ade2dc82e4bf2461e7d2e261353f5fe1e6962fd1f2a8b3fe3e863bfd480",
+  "version": "original"
+ },
+ "EW176": {
+  "title": "地面導航信標（Ariadna）雙曲線定位、+60 dB 鏈路優勢與反信標電戰",
+  "stamp": "2026-12-22--09",
+  "zip": "ew_brief_135_terrestrial_beacon_tdoa_gdop_ew.html",
+  "sha256": "87d51b89dbbaf9c02490f12187db92b6ea8f970272990bc0cefefe786a91bd3a",
+  "version": "original"
+ },
+ "EW177": {
+  "title": "開集未知輻射源偵測（OOD）與「單日多更」認知電戰重編程",
+  "stamp": "2026-12-22--10",
+  "zip": "ew_brief_136_open_set_ood_rapid_mdf_ew.html",
+  "sha256": "1b49bbee2f1651965da526a4a72af3360204bbf67cc6f17e5d8f856840f6da42",
+  "version": "original"
+ },
+ "EW178": {
+  "title": "盲適應性恆模波束成形（CMA／LSCMA）與恆模捕獲效應攻防",
+  "stamp": "2026-12-22--11",
+  "zip": "ew_brief_137_cma_blind_beamforming_capture_ew.html",
+  "sha256": "8d47840f7289d3acd53706a4d4d6056ca525bff09556345fa8c94b82bd272a9e",
+  "version": "original"
+ },
+ "EW179": {
+  "title": "緊湊電戰測向陣列的互耦失真與盲校準（MCM × Friedlander–Weiss）",
+  "stamp": "2026-12-22--13",
+  "zip": "ew_brief_138_array_mutual_coupling_blind_calibration_ew.html",
+  "sha256": "70c5d5a00d7bb6ba8f0de736fe2a06f0619594b71f0eefc27008b04fd8408a3c",
+  "version": "original"
+ },
+ "EW180": {
+  "title": "掠海飛彈雷達高度計（4.2–4.4 GHz RadAlt）欺騙干擾與 LPI 抗干擾攻防",
+  "stamp": "2026-12-22--13",
+  "zip": "ew_brief_139_radalt_sea_skimming_agpo_ew.html",
+  "sha256": "9004ce8c226fdc6dccd11a1bd83067fb79c33d7b7374a2edd13f7f0b437d866c",
+  "version": "original"
+ },
+ "EW181": {
+  "title": "AESA 掃描損耗、柵瓣陷阱與斜盤寬視場攻防（Gripen E Raven ES-05 ±100°）",
+  "stamp": "2026-12-22--14",
+  "zip": "ew_brief_140_aesa_scan_loss_swashplate_grating_ew.html",
+  "sha256": "ec7682556655ba32acd20d136a27d1be63e6cc3b2ad5d3ad585fd5dc09e582df",
+  "version": "original"
+ },
+ "EW182": {
+  "title": "多倍頻程超寬頻電戰前端的二階互調（IMD2）陷阱與次倍頻程預選濾波陣列",
+  "stamp": "2026-12-22--15",
+  "zip": "ew_brief_141_multi_octave_imd2_suboctave_preselector_ew.html",
+  "sha256": "3da9b936e373121da4cef608cf02e1bf6c23a16b34ebd33cfd662ee12c6bb1f9",
+  "version": "original"
  }
 }
