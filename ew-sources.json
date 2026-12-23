@@ -1356,5 +1356,82 @@
   "zip": "ew_brief_153_leo_reversible_doppler_nulling_ew.html",
   "sha256": "4031cd5509b0ee8fa88ba44d5ebd80522a3dafa1567cf4150e3c82c243b8ee81",
   "version": "original"
+ },
+ "EW195": {
+  "title": "圓錐掃描、隱蔽 COSRO 與反增益／掃頻方波角度欺騙",
+  "stamp": "2026-12-23--04",
+  "zip": "ew_brief_154_conical_scan_cosro_ssw_ew.html",
+  "sha256": "e21dfb323e09e51ab4f8a8a24484685c868daca2214a64417bde922c7d58d034",
+  "version": "original"
+ },
+ "EW196": {
+  "title": "行進間車載反無人機雷達的本車運動雜波展寬與跨模態電戰融合",
+  "stamp": "2026-12-23--05",
+  "zip": "ew_brief_155_otm_cuas_ego_motion_clutter_ew.html",
+  "sha256": "e960043580a3452b971a8252dd0080520110755b13efe51dee74ac6754241420",
+  "version": "original"
+ },
+ "EW197": {
+  "title": "微波遮蔽干擾絲（MOC）吸收隱身物理與反艦尋標器攻防",
+  "stamp": "2026-12-23--06",
+  "zip": "ew_brief_156_microwave_obscurant_chaff_ew.html",
+  "sha256": "14a713af50f0e8423c83ad6cf3d93a8f90e0b88a9a562b87042e26eb94e8fee0",
+  "version": "original"
+ },
+ "EW198": {
+  "title": "分散式里德伯量子射頻感測網（DRYNET）：光纖相干分發與零互耦次波長測向",
+  "stamp": "2026-12-23--07",
+  "zip": "ew_brief_157_drynet_distributed_rydberg_array_ew.html",
+  "sha256": "bec8022f0107d3d3c9b8b0a92f57f724908860f7cb02751e22e82dd70c41f08c",
+  "version": "original"
+ },
+ "EW199": {
+  "title": "多相編碼與科斯塔斯跳頻雷達（Polyphase P4 × Costas LPI）",
+  "stamp": "2026-12-23--08",
+  "zip": "ew_brief_158_polyphase_p4_costas_lpi_ew.html",
+  "sha256": "1478a3484e45f1a3adfb6610b4f45aa32def336d7d82ba34aa7507efbca0ea3e",
+  "version": "original"
+ },
+ "EW200": {
+  "title": "掃描對掃描截獲機率（Scan-on-Scan POI）與週期鎖死陷阱",
+  "stamp": "2026-12-23--09",
+  "zip": "ew_brief_159_scan_on_scan_poi_window_ew.html",
+  "sha256": "b1a894cbddef38ad9c1701352823d5391b449214f2a4755b4c666fb3233ec389",
+  "version": "original"
+ },
+ "EW201": {
+  "title": "數位通道化接收機與多相濾波器組（PFB）：100% POI 與 80 dB 動態範圍破解高密度戰場脈衝",
+  "stamp": "2026-12-23--10",
+  "zip": "ew_brief_160_pfb_digital_channelizer_esm_ew.html",
+  "sha256": "2d1db667e1b86d2597c25e53948bbb2e90bcc679154ab3d619f34649a23628f3",
+  "version": "original"
+ },
+ "EW202": {
+  "title": "狄克-菲克斯（Dicke-Fix）寬限窄接收機：反直覺抗掃頻振鈴與硬限幅捕獲攻防",
+  "stamp": "2026-12-23--12",
+  "zip": "ew_brief_161_dicke_fix_limiter_cfar_ew.html",
+  "sha256": "2309ad38f28c4029e90a34265a88375112153fe649ad204878f80313c72f86af",
+  "version": "original"
+ },
+ "EW203": {
+  "title": "接收機自動增益控制（AGC）俘獲與泵浦攻擊：低佔空比致盲、IAGC 與對數接收機抗飽和攻防",
+  "stamp": "2026-12-23--12",
+  "zip": "ew_brief_162_agc_pumping_capture_iagc_ew.html",
+  "sha256": "69c3b26d2bf21491a19c195e752a76bb582fd4e015bce4203b2a243a6da72541",
+  "version": "original"
+ },
+ "EW204": {
+  "title": "純方位目標運動分析（BOTMA）與載台機動可觀測性（靜默 ESM 被動測距攻防）",
+  "stamp": "2026-12-23--13",
+  "zip": "ew_brief_163_botma_passive_ranging_observability_ew.html",
+  "sha256": "ae18b7460e0927b559478a13779424cfc44443ffc219e79c09bda93fe6bf8f2f",
+  "version": "original"
+ },
+ "EW205": {
+  "title": "線性調頻雷達「距離—都卜勒耦合」與 DRFM 頻移超前假目標攻防",
+  "stamp": "2026-12-23--14",
+  "zip": "ew_brief_164_lfm_range_doppler_coupling_sfj_ew.html",
+  "sha256": "252eb9f6b7275c2d355e8817de3ea753990152303c6df1c1882ea72f6e2cb28a",
+  "version": "original"
  }
 }

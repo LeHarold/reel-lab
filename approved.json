@@ -402,5 +402,21 @@
  "K101": [
   "拉格朗日點、三體引力平衡與星際停泊軌道 — Lagrange Points & Three-Body Equilibrium",
   "5b6a6c56eaefb6e940f904c7f74b09400d6f7937eb0eb171feedb63c91423ad4"
+ ],
+ "K102": [
+  "廣義相對論進動、重力時間膨脹與史瓦西半徑 — General Relativity, Schwarzschild Precession & Time Dilation",
+  "3b311b06ee8acb9db57df0bee6000887a33b2237ab7e49b09a3b03398441c4e1"
+ ],
+ "K103": [
+  "超級聖嬰、沃克環流與比耶克內斯正回饋 — Super El Niño, Walker Circulation & Bjerknes Feedback",
+  "ecc4559771965732a8066adb31fd897c095527b368d9870cf5d15595826766b8"
+ ],
+ "K104": [
+  "火箭方程式的暴政與星艦「雙接回收」奇蹟 — Tsiolkovsky Rocket Equation & Full Reusability",
+  "a222f9abbc6abbba95f691b62218c7896baa11e0ca363620bc8d9692b0201737"
+ ],
+ "K105": [
+  "黑體輻射、史蒂芬-波茲曼定律與太空 AI 散熱 — Blackbody Radiation & Orbital Thermal Rejection",
+  "2e7ffa4d00af9f19efc2e14fb7d1e752275a91b9683d232d35aacd900ea6ac23"
  ]
 }
