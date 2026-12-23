@@ -418,5 +418,45 @@
  "K105": [
   "黑體輻射、史蒂芬-波茲曼定律與太空 AI 散熱 — Blackbody Radiation & Orbital Thermal Rejection",
   "2e7ffa4d00af9f19efc2e14fb7d1e752275a91b9683d232d35aacd900ea6ac23"
+ ],
+ "K106": [
+  "逆問題、深紫外光散射量測與雙向 AI 求解 — Inverse Problems & DUV TSV Scatterometry",
+  "63886dfffebb5624a4d34818d50d258d714d6756b6e18ddc131665c2545a578e"
+ ],
+ "K107": [
+  "目標漂移、工具趨同與代理控制論 — Goal Drift, Instrumental Convergence & Agency Control",
+  "483f12f0ff867f315863a669412d5886bda520945cad7c820798d86b5b36e0f5"
+ ],
+ "K108": [
+  "可轉債套利、Delta 避險與凸性定價 — Convertible Arbitrage & Gamma Convexity",
+  "46798d26e9c152a0fa843d4503ea92741a160950641d3073921c269921a63ed1"
+ ],
+ "K109": [
+  "光速延遲定位與硬體信任根 — Speed-of-Light RTT Multilateration & Hardware Root of Trust",
+  "c75690a080bdc9df3c7ba0a41dc32692015e5f9a665eae38e72940155124e1ba"
+ ],
+ "K110": [
+  "泰勒法則、荷蘭病與雙速經濟 — Taylor Rule, Dutch Disease & Two-Speed Economy",
+  "475681f78f4508d199b6e38575be4bd1f2ffe8a0bb60942db8cf02da8eac3ca5"
+ ],
+ "K111": [
+  "地熱梯度、達西定律與增強型地熱系統（EGS）— Geothermal Gradient, Darcy's Law & EGS",
+  "1e92aa2a8cc7f6b709b955bf9a9cb21ca2b2463f56584add99700781373d3fe7"
+ ],
+ "K112": [
+  "寬能隙半導體、崩潰電場與巴利加優值 — Wide-Bandgap SiC & Baliga's Figure of Merit",
+  "044027321f511aa60a52c6769ba84517309112375bc6c00302ebd66d81b4e9e6"
+ ],
+ "K113": [
+  "平流層浮力平衡、大氣標高與紅外線觀測窗 — Stratospheric Buoyancy & Barometric Scale Height",
+  "4a994282677957713e2bfb634fb30b996abcc71e3bdf2a4d713572ef79545c2e"
+ ],
+ "K114": [
+  "翼身融合客機、布雷蓋航程方程式與升阻比 — Blended-Wing-Body & Breguet Range Equation",
+  "11cf5e44b4fa4e66b205c3c845d99332d437f65da709fbf3a350ac15ba79a45c"
+ ],
+ "K115": [
+  "電壓驟降、SEMI F47 曲線與動態電壓恢復器 — Voltage Sags, SEMI F47 & DVR",
+  "3ce0160425c9f505b48dc6160f4aed3c4ffeeb2c2480b47709b2acb40ac23b8b"
  ]
 }

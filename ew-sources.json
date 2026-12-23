@@ -1433,5 +1433,89 @@
   "zip": "ew_brief_164_lfm_range_doppler_coupling_sfj_ew.html",
   "sha256": "252eb9f6b7275c2d355e8817de3ea753990152303c6df1c1882ea72f6e2cb28a",
   "version": "original"
+ },
+ "EW206": {
+  "title": "距離相關效應（Range Correlation）與雜波下能見度（SCV）極限：機載震動相位雜訊與光電振盪器（OEO）攻防",
+  "stamp": "2026-12-23--15",
+  "zip": "ew_brief_165_range_correlation_scv_oeo_ew.html",
+  "sha256": "8587ac9be1ea5325181de0567226a1a58cf7d6c89ec25e1882c61b2c411ea145",
+  "version": "original"
+ },
+ "EW207": {
+  "title": "CRPA 抗干擾陣列的「群延遲與載波相位偏差」陷阱：STAP 非線性相位歪斜與共軛對稱無失真調零",
+  "stamp": "2026-12-23--16",
+  "zip": "ew_brief_166_crpa_stap_group_delay_bias_ew.html",
+  "sha256": "ff53f215122d69dcc986234865989cf1802f55ec9352e612943cab5530c0cb69",
+  "version": "original"
+ },
+ "EW208": {
+  "title": "艦隊級雷達指紋共享的隱形殺手：次取樣相干脈衝對齊、跨接收機域偏移與開放集拒止攻防",
+  "stamp": "2026-12-23--17",
+  "zip": "ew_brief_167_sub_sample_sei_cross_receiver_domain_shift_ew.html",
+  "sha256": "bcbd79028611e10f484cb0db53bb3d72649cd467ef5a8a56c23d5c7eb8f68872",
+  "version": "original"
+ },
+ "EW209": {
+  "title": "多干擾機測向交會「幽靈目標」爆發與 S-D 分配去鬼影（LOB Ghosting × Deghosting）",
+  "stamp": "2026-12-23--18",
+  "zip": "ew_brief_168_lob_ghost_deghosting_sd_assignment_ew.html",
+  "sha256": "246192bfaaa147e76d7d8901516f6eac3dd12c70d1470e035eda68e6f5aa9579",
+  "version": "original"
+ },
+ "EW210": {
+  "title": "量子照明雷達（Quantum Illumination）破隱身迷思與 +6 dB 量子極限",
+  "stamp": "2026-12-23--19",
+  "zip": "ew_brief_169_quantum_illumination_radar_6db_limit_ew.html",
+  "sha256": "e9f896fd28c365877ba54fa9ccbc9500c09e6833fa01b6c8fff2aa4525787b7d",
+  "version": "original"
+ },
+ "EW211": {
+  "title": "SMArt 155 末敏彈與 94 GHz 被動毫米波輻射計冷天空反射攻防",
+  "stamp": "2026-12-23--20",
+  "zip": "ew_brief_170_smart155_mmw_radiometer_cold_sky_ew.html",
+  "sha256": "8ab2e53e472a183dfa577e2ce2dd3437a9da1a250ffc7062c499608c5cf50dcb",
+  "version": "original"
+ },
+ "EW212": {
+  "title": "海雜波 K 分佈重尾與潛艦潛望鏡瞬時截獲攻防（P-8A I3B2 × AN/APY-10）",
+  "stamp": "2026-12-23--21",
+  "zip": "ew_brief_171_p8a_sea_spike_kdist_periscope_ew.html",
+  "sha256": "ce3652c0bebab56aaf384ed63ce443a730ca95cbaae70faecb4a43a7b3230d1d",
+  "version": "original"
+ },
+ "EW213": {
+  "title": "數位 ESM 脈衝去交錯攻防：L3Harris ReconneX、SDIF／CDIF 與 PRI 變換",
+  "stamp": "2026-12-23--22",
+  "zip": "ew_brief_172_reconnex_pulse_deinterleaving_sdif_pri_ew.html",
+  "sha256": "5d3f0de86a510d16f61023b0195bd6f2715141746a039d8ed4e8ec80e9ed4d29",
+  "version": "original"
+ },
+ "EW214": {
+  "title": "反砲兵雷達地平線柵欄、阻力修正彈道反推與電戰存活攻防（2026 丹麥 Saab Arthur D）",
+  "stamp": "2026-12-23--23",
+  "zip": "ew_brief_173_arthur_d_ballistic_backprojection_wlr_ew.html",
+  "sha256": "f8127ba3402313bdcb19fde6b2918e70b165b6ea2e8ce5b82118fe2489d83910",
+  "version": "original"
+ },
+ "EW215": {
+  "title": "緊耦合 GNSS/INS 卡爾曼新息卡方檢定與慢斜坡欺騙毒化攻防",
+  "stamp": "2026-12-24--00",
+  "zip": "ew_brief_174_gnss_ins_kalman_innovation_ramp_spoofing_ew.html",
+  "sha256": "2f04761dbacc3ed2243cfcbcb942e86b330cd34f1986bc7cf5b113e8bac66777",
+  "version": "original"
+ },
+ "EW216": {
+  "title": "GNSS 拒止下的時鐘保持漂移與同步崩潰攻防（Silent Swarm 2027 × 艾倫偏差 × CSAC）",
+  "stamp": "2026-12-24--01",
+  "zip": "ew_brief_175_gnss_denied_clock_holdover_adev_ew.html",
+  "sha256": "1b6ae65fb64c6acd172ad7a8e5911b8b7e2c0ffa7a91f9864b25986f5d00d644",
+  "version": "original"
+ },
+ "EW217": {
+  "title": "飛彈逼近告警（MAWS）日盲紫外物理極限與共軸雷達確認攻防",
+  "stamp": "2026-12-24--02",
+  "zip": "ew_brief_176_uv_maws_radar_confirmation_ew.html",
+  "sha256": "42b6b4cf5afd6ea5ac5eb4eee4eb8f3d280ab2ea005cfda7ba1722ac94472e0c",
+  "version": "original"
  }
 }

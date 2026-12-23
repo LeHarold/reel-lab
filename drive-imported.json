@@ -4820,5 +4820,460 @@
     "name": "20261223_15_EP93_stefan_boltzmann_orbital_radiative_cooling.html",
     "stamp": "2026-12-23--15",
     "mode": "full"
+  },
+  "HDA084": {
+    "file_id": "1bOKC6S-iQdDn-ODma9T4XLKKPPikPKgW+1kFQoX0pHJhmXbCwQRRZWr19XLu1bfg33",
+    "sha256": "a58ea148e447fd9ec8027d8f03b15fa793470b2e780d8756ec128ea70dabc68e",
+    "name": "20261223_16_EP84_augsburg_fuggerei_goldener_saal_unesco_water.html",
+    "stamp": "2026-12-23--16",
+    "mode": "full"
+  },
+  "HDA085": {
+    "file_id": "1WwzCY3aC-EajSDMcZgLa6BuKUhAzvvFe+1h14mfWogRQmwJ_GtvLoNp90Vi8Cmyl0U",
+    "sha256": "3236ec8566a511b7815159ad37ce74f08e86de650f44156124ccb6f6222ca8a0",
+    "name": "20261223_18_EP85_regensburg_steinerne_bruecke_dom_wurstkuchl_walhalla.html",
+    "stamp": "2026-12-23--18",
+    "mode": "full"
+  },
+  "HDA086": {
+    "file_id": "1c72R3Cfh7J28xvMcCLRCU_7cZIJRo9tj+19e3FLKc2wSYr1BALi8ha4YKAf_KtTSa_",
+    "sha256": "2df1906887efcafd7e596bd64c8a4629b7d84a057237a2ed7e97f8c25115f898",
+    "name": "20261223_18_EP86_passau_dreifluesseeck_dom_veste_oberhaus.html",
+    "stamp": "2026-12-23--18",
+    "mode": "full"
+  },
+  "HDA087": {
+    "file_id": "1X2I77aL2r7jNwy_1Nzrft31vGliCH2YA+1GcPEo459gXm0t5zutKesZG00NjabjttY",
+    "sha256": "931b59307490064b0aacafaa30aa70d4511ead10fd5f1aafdc886ee916e8c513",
+    "name": "20261223_21_EP87_fuessen_neuschwanstein_marienbruecke_alpsee.html",
+    "stamp": "2026-12-23--21",
+    "mode": "full"
+  },
+  "HDA088": {
+    "file_id": "1_-3cuSTnywYn4g_EdhTITvFVTXHgKP47+1pUQYRjWMNEg19UYGNPQTQ3SI879Ng6fm",
+    "sha256": "c2d948ab81c75f431c4844386c8f13b4df5af12b79407ebfc3b4c854d577ed19",
+    "name": "20261223_22_EP88_garmisch_partenkirchen_partnachklamm_eibsee.html",
+    "stamp": "2026-12-23--22",
+    "mode": "full"
+  },
+  "HDA089": {
+    "file_id": "1t_W3HRVvXVCe6I_B10oNA5sdMeZZGu3S+1BSm06d1lKu0ucKMRHNzPNJpW2oRhG4wv",
+    "sha256": "6ea8cde11137c4283915c8250ef1cf419682c87ab5a377c00866caece48f5aa8",
+    "name": "20261223_23_EP89_berchtesgaden_koenigssee_st_bartholomae_obersee.html",
+    "stamp": "2026-12-23--23",
+    "mode": "full"
+  },
+  "HDA090": {
+    "file_id": "1avs_OToNl8prRxwUo0jcsAim58pUH58w+1e6ye9o3kLiWfvqISi71Zi3bMZ1TZIDsr",
+    "sha256": "9e90650b4064f42fa64cc9189132fcd45bd98de67970607a73b8fe397fd670fa",
+    "name": "20261224_01_EP90_chiemsee_herrenchiemsee_fraueninsel.html",
+    "stamp": "2026-12-24--01",
+    "mode": "full"
+  },
+  "CN144": {
+    "file_id": "1D4xeocPq-5qRFFB1mDoBOyxVvnW5nBxN+11Rqr_hy3b_MQIoYqOqzLl9Rvym8gKeJj",
+    "sha256": "f475224eab60909aa5f3d431567d861276b8592e02db25513ee14b46e776bfd3",
+    "name": "20261223_15_EP144_Type86_ZBD86_IFV.html",
+    "stamp": "2026-12-23--15",
+    "mode": "full"
+  },
+  "CN145": {
+    "file_id": "14YaK9fj7e7djF6fi-6XEMWkrvZSfQI3i+1g2fQ2xzr9x4qaYO2kSA-8X_IuOqWsJ7W",
+    "sha256": "2682785ad928f8ba6863b1506b63df3cf06daf88b3aa9c182a1fef2e8e8e7926",
+    "name": "20261223_16_EP145_HQ6A_CHSA6.html",
+    "stamp": "2026-12-23--16",
+    "mode": "full"
+  },
+  "CN146": {
+    "file_id": "1uwQpKQ9IBQDDvatd2lL3gBlsWEEYgqKR+1DCJCUBc2mzO8jOeK3dXne7j6uUuDTA8l",
+    "sha256": "b256648ccea1d4c9600df2060db645959c5a495add72053c413f154c15fa3fac",
+    "name": "20261223_17_EP146_Shenyang_J5_Fresco.html",
+    "stamp": "2026-12-23--17",
+    "mode": "full"
+  },
+  "CN147": {
+    "file_id": "1Ubu12WGgwV3sjIB7ezH4vVg8J1WD2PRK+1FQ_a2RJ7k1GSONF-IP5GHJRa9okO4OjL",
+    "sha256": "b29228096e08360022550696e800fceb11b91493d8b1915a38e1f9bdd1742476",
+    "name": "20261223_18_EP147_Type033_Romeo_Submarine.html",
+    "stamp": "2026-12-23--18",
+    "mode": "full"
+  },
+  "CN148": {
+    "file_id": "1w4JWlH8BS-d9mSgjg3I0teJgmekw3NeS+1KScY4cKjtdo8qlK9lJXueU57h4Fku_9V",
+    "sha256": "27232019c7c600cfb8ce87296c76cd66dee42d96b4cf5cfc15578d346f691bac",
+    "name": "20261223_19_EP148_PHL81_MLRS.html",
+    "stamp": "2026-12-23--19",
+    "mode": "full"
+  },
+  "CN149": {
+    "file_id": "1kqrmywSKoSuUODKtOgAWHnTRqOrdah1d+1GfCvoRdL69o6abs9VFuBaxcYTwEWpNBB",
+    "sha256": "a1c5324d87ad32386f2b36735c20d2be2fe5e6831fc0e1b708e12120d8a87cba",
+    "name": "20261223_20_EP149_HQ10_CIWS_SAM.html",
+    "stamp": "2026-12-23--20",
+    "mode": "full"
+  },
+  "CN150": {
+    "file_id": "1N-qNjYDgFMVAnEwnTSM8fpTNOVaIc2UU+18VZDZEbi3gYmaP5AZ1WQBu5S6WRw5HwG",
+    "sha256": "4d748490b53d454c156c8b137173312cca44c070e36941a2e4f11032ef35cdd3",
+    "name": "20261223_21_EP150_Nanchang_Y5_Colt.html",
+    "stamp": "2026-12-23--21",
+    "mode": "full"
+  },
+  "CN151": {
+    "file_id": "1QWfd6tsUhLoEHKEcjdhG823tlTlj-5Yb+1N-FgThpqmXLWxewhXLq3pHx1ywCTHtj4",
+    "sha256": "92ddab949da27046881966b1f4053a43aed6d6688bf055a2d7d1df5ba66d5c84",
+    "name": "20261223_22_EP151_CR450_HSR.html",
+    "stamp": "2026-12-23--22",
+    "mode": "full"
+  },
+  "CN152": {
+    "file_id": "1UEm_1xa7tqjuT5Ju9PQRckLhWpDAIW70+1XZyWm27cUbwKtP9Zb2IE6_hj3JvjAxvP",
+    "sha256": "ce4d8c19de373b845c40cd424f8ecbd0bcddd283147d1cf9b2ef82ca1b99dc39",
+    "name": "20261223_23_EP152_Type053H1G_JianghuV.html",
+    "stamp": "2026-12-23--23",
+    "mode": "full"
+  },
+  "CN153": {
+    "file_id": "1UlGV6oEztoylkBiMK2z_29-pYzIvAAGP+1dZol6NUiZALiWGsXG7WpVZb1iXK31DaD",
+    "sha256": "e2945e70a843c2b2932a28498c3e034dd85b9b746a725ad3da78d7dcf5462675",
+    "name": "20261224_01_EP153_PLZ45_Howitzer.html",
+    "stamp": "2026-12-24--01",
+    "mode": "full"
+  },
+  "CN154": {
+    "file_id": "10oQJhdTM9rdE3UKlPbjS9N7FbJ6AgWWR+1lFaIjAiihLnU4f1QGKxsZA310qKiKpUa",
+    "sha256": "6ffb5bed56bf0407353bdbcc26a57d7815eb3b8293d15da5e435ffe6b79d275a",
+    "name": "20261224_02_EP154_YJ18_ASCM.html",
+    "stamp": "2026-12-24--02",
+    "mode": "full"
+  },
+  "CN155": {
+    "file_id": "15UdTg2M5-JQAI6CZy3fptujW8fYajW6c+1snBskO_Q3F1pUmlP3A6xZhE8sKbhzgWw",
+    "sha256": "fc20a7614c4e3f41f55e32c86df207dffd5ea6034b32ac804bd53dfe3894fcea",
+    "name": "20261224_03_EP155_J15_FlyingShark.html",
+    "stamp": "2026-12-24--03",
+    "mode": "full"
+  },
+  "GEW146": {
+    "file_id": "10j1fpmxlDgfslFTLsunQPqogCNAwpTHc+1bsEHGTqLje9al8o5oFLdkWrPINjY_qbi",
+    "sha256": "79856d0d44cfdca16e85b539503d7f879b6de6a6a948612e28228d284219b582",
+    "name": "EP146_RCAF_CE144A_Challenger.html",
+    "stamp": "2026-12-23--16",
+    "mode": "full"
+  },
+  "GEW147": {
+    "file_id": "11Z8xAKm5Lcp1lHXKaAyNmbfHQyAghvTh+1NEZ9LuqJz5SNgqLffv3tmb0lEOk-rIir",
+    "sha256": "221f44e5d1045734b9706551979c3c518d00baf42dba079be147359be1caf259",
+    "name": "EP147_USAF_E4B_Nightwatch.html",
+    "stamp": "2026-12-23--16",
+    "mode": "full"
+  },
+  "GEW148": {
+    "file_id": "11-uvl77bQfa058RzRpqNhC-tQxAZmVAt+1duRtjh2PwQh7TLk_UwJJoVoryZuD7X1M",
+    "sha256": "179f859a0c8107c496a5ef45f109110d4067d9f16f66d3f7adbc5fe8849d1db0",
+    "name": "EP148_China_YuanWang_Class.html",
+    "stamp": "2026-12-23--17",
+    "mode": "full"
+  },
+  "GEW149": {
+    "file_id": "1rkT6zIeSnaJEzTq_5nUrAjQdkIWEh3F_+1EzLAXbAjWw8wKQCFpRR4BvvhgsaOS2Bh",
+    "sha256": "a1008e6e19e981af5443a7b423d4c28b3aad4a831ec17ac2933adb9a7ca5266a",
+    "name": "EP149_USAF_EC47_ElectricGoon.html",
+    "stamp": "2026-12-23--19",
+    "mode": "full"
+  },
+  "GEW150": {
+    "file_id": "1S3aJdb7t6_UVHjoLD0di8JSuKqteFVky+1jAg56KsWW9oER0gxWqARqsZP83MV8sZL",
+    "sha256": "6623b7cb471a96b22548171d251de80d6b21ac00eb87e23aa0077a55bad03c6e",
+    "name": "EP150_Russia_1L269_Krasukha2.html",
+    "stamp": "2026-12-23--19",
+    "mode": "full"
+  },
+  "GEW151": {
+    "file_id": "1lVycRSCKWC7JNjJ0iCO54m1c7a3XrsvW+1C58pMa435bb8dJfc0b5z1nQZx_Q2hFwp",
+    "sha256": "e359d3c05cc87bb69b8b26a914586f848b1eea7cc8a2bbfd8b1e3bf864725c46",
+    "name": "EP151_USN_EP3J_Orion.html",
+    "stamp": "2026-12-23--20",
+    "mode": "full"
+  },
+  "GEW152": {
+    "file_id": "1s9P98B5Wm15W-tvZPABtm0i8SH2jOfT2+1CtoARM9PbX_4aVeZunK6kwScnLTAtYjl",
+    "sha256": "cc9b95ba3c2c17474adc6c599b8936c79f5ebc2618184751771c415d02b304d0",
+    "name": "EP152_Germany_HFB320_Hansa_Jet_ECM.html",
+    "stamp": "2026-12-23--21",
+    "mode": "full"
+  },
+  "GEW153": {
+    "file_id": "1L2Vz1SA8PdbDgDctu_rag2vQDggXhwhq+14Zo8IiHreFfRgha7DHOyafAYHnlutT39",
+    "sha256": "c1422b180cf58112f6fa3bba7a56216897c72188ad1694ce14edde42a51f9fc6",
+    "name": "EP153_USAF_RB47H_Stratojet.html",
+    "stamp": "2026-12-23--22",
+    "mode": "full"
+  },
+  "GEW154": {
+    "file_id": "1YbiyqVr7LsqgRQ_N3lhJ52zoVRXi-XoE+1BXli2qLTbWNa_XcrMVNbv2e56mrdcTu5",
+    "sha256": "275b17b08866a9c097bb02e59eadafc011a4da578551a2e09528599af90d4956",
+    "name": "EP154_Russia_Project861M_Moma.html",
+    "stamp": "2026-12-23--23",
+    "mode": "full"
+  },
+  "GEW155": {
+    "file_id": "1Rt5lUpSxuyAZ0LxnV65aHk9bYEAuXr_W+1e4QtV9xtsiCn41khETh_8oUQitVnFHIm",
+    "sha256": "70e0d0c89d2b640b988d77522ea007ab15e60d0a6f82af38b2341a336bf3c931",
+    "name": "EP155_Russia_An26RT_RTR_CurlB.html",
+    "stamp": "2026-12-24--01",
+    "mode": "full"
+  },
+  "GEW156": {
+    "file_id": "1Lzw-KZJr9UWPHrra5OZSVIOgGpwSQTks+1S-Uf-kJ7Ot1oEDmLuU-eet9goWg0LccT",
+    "sha256": "c73e5a3b5a66146f224246699cae1128ed6be945fb7d23965a549b16a9a2e1b8",
+    "name": "EP156_Chile_EB707_Condor.html",
+    "stamp": "2026-12-24--01",
+    "mode": "full"
+  },
+  "GEW157": {
+    "file_id": "13-wphR_1orQfNvcvDIk5CWisxg3LRzuY+1WsetPJdKfjwd2B7TJx3KULFyLq3o1ElB",
+    "sha256": "58f5915818fbd08e9153bb530e3695ddabb992b4c1ebf67104aaf5dc6928a18e",
+    "name": "EP157_AusUS_Nulka_Decoy.html",
+    "stamp": "2026-12-24--03",
+    "mode": "full"
+  },
+  "TA103": {
+    "file_id": "1GOTxoHEHHXdq3IKsvH9XHOGyIIJMaVt9+1SX5XmaS7k0gnSTn167Q2oKohPEmQNsOd",
+    "sha256": "cf9093594c70d64ca125a04fc72ac97ec75c140cf0db5013fd1dce447637a470",
+    "name": "EP103_美國_阿拉斯加愛爾門多夫理查森聯合基地_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--17",
+    "mode": "full"
+  },
+  "TA104": {
+    "file_id": "1leFYUkQgnG08YK6LJOqnX6TpringZnek+19ZueY2gUGqsLRUG1R6-fgUXFGHW49ZwP",
+    "sha256": "ea87fe84f1bd02849222eca0688e280508441bddd3d7cb35edd1cdcde5bffaf3",
+    "name": "EP104_日本與美國_青森三澤空軍基地與津輕海峽陣地_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--17",
+    "mode": "full"
+  },
+  "TA105": {
+    "file_id": "1c0FkfNmmV5cFhj0-nJv3ftIavphrke9U+11MRMJvR-1Rbks-OtPVtd5Pn8Um8O-431",
+    "sha256": "6e5252ebbf324e93adf0c2f65aff1e2c80807aeb4fc73e0bc2bf89e5f135fa5a",
+    "name": "EP105_美國_華盛頓州基察普班戈戰略核潛艦基地_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--18",
+    "mode": "full"
+  },
+  "TA106": {
+    "file_id": "1gF1EjWT2RnocFugISqq-74e9lOEw4QY_+12BrSoaF539XJ5zfzfbYJGtI329gmaoI_",
+    "sha256": "b9fed9cd0e8151a9a73242aab23fef25612e5c1c6439400b5a296d84a33f300f",
+    "name": "EP106_中國_東部戰區福建沿海前線機場群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--19",
+    "mode": "full"
+  },
+  "TA107": {
+    "file_id": "15RPor04Rj7Z87-QVzXqYKFt1NDOqjhpa+1XJ0doql2Sz3jrcgEburqx7YGvIwdZpoh",
+    "sha256": "76fc0ae623c920310ba7a399fa81e3adaa4616079f8735cdecb037abe6a73ab0",
+    "name": "EP107_中國_東部戰區舟山寧波三都澳海軍基地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--21",
+    "mode": "full"
+  },
+  "TA108": {
+    "file_id": "14WjDxGFySxR5F32HlUNxlmWzJxFJkzI5+1f3oUWdBtTz1DG9ydNX8yM0xdppNw5p14",
+    "sha256": "9415594df1e68098a0889d6a4794ce2ca4396ae6465f2911199525ab2eb4af4b",
+    "name": "EP108_中國_東部戰區火箭軍第61基地飛彈陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--21",
+    "mode": "full"
+  },
+  "TA109": {
+    "file_id": "1tR8GH1dPenEM4_-qDaB2Mx4tQ0F_V2iq+13qf7SnqcnASqAK1rZ-jnkBxUbvB3v2BI",
+    "sha256": "c96bb754f3505f087b7f4d67bb8874f9e66887469cb843617975a603271e7e12",
+    "name": "EP109_中國_東部戰區台海沿岸防空反艦雷達與遠火陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--22",
+    "mode": "full"
+  },
+  "TA110": {
+    "file_id": "1um9FdHnKajgWfPsRlOeGTAtLU5YM2HaM+1Vl3LT0zq0LDRwWTYvQbdyHNYq4uHvMcb",
+    "sha256": "b982ea6850c871332db72a1f3d9ee7e579cba02feacb81ff78bd5eed6948e63e",
+    "name": "EP110_中國_南部戰區南沙三大島礁防空反艦陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-23--23",
+    "mode": "full"
+  },
+  "TA111": {
+    "file_id": "1GYeSanXN4mh1Gh1kC1RJIdz1-ikG0SyA+16-1XL3hcoPwzpBASPy2DFEy11VXd39C5",
+    "sha256": "90b02d1dd95e2d6e5a9e060e32ad1ced3b0989c0b67b12bfe8d4afff0ceb3d7b",
+    "name": "EP111_中國_南部戰區海南三亞陵水樂東永興島海空潛核縱深基地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-24--00",
+    "mode": "full"
+  },
+  "TA112": {
+    "file_id": "14g3oKU2y2d1QkeEk15aRXFT7pd_6X98p+1i60702skJ7i3-rak5WxQFAmNDt7sUss8",
+    "sha256": "5923bf499c1dca9954b7c42fbc6eeb1d2bc8047cf491a1ef2ffa48b8419da2a7",
+    "name": "EP112_中國_南部戰區湛江麻斜與雷州半島海空兩棲陣地群_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-24--01",
+    "mode": "full"
+  },
+  "TA113": {
+    "file_id": "12feeGOZBZhnppaPd0WfD-zSISzTuNZop+1AUDyl0wGqk6UugnMh7VvoLvX1S3MGs-d",
+    "sha256": "af5fd5b53736bbdd9713a9943ee0526bf73fc2d311627a6cf5f39ae374e9e06f",
+    "name": "EP113_中國_南部戰區火箭軍第63基地湘桂粵飛彈陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-24--02",
+    "mode": "full"
+  },
+  "TA114": {
+    "file_id": "1tjhdzoe37smqmXHwIIHQoxJIzFH6ZrlR+1lVOjAFEwc1t149Vne43t6AugiK8Woppe",
+    "sha256": "b9e94c8ef570db859df1941f25ab41c82daf5d2bfc7b8b6e5c61787d15771752",
+    "name": "EP114_中國_西部戰區西藏高高原一線機場群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-24--03",
+    "mode": "full"
+  },
+  "EW206": {
+    "file_id": "1yWldq2Hn3spYNUImiT3GlGMTQu4JxjoQ+1TmmOhdAeOPM14AHzlz2d0X3BRt2AKd5H",
+    "sha256": "8587ac9be1ea5325181de0567226a1a58cf7d6c89ec25e1882c61b2c411ea145",
+    "name": "ew_brief_165_range_correlation_scv_oeo_ew.html",
+    "stamp": "2026-12-23--15",
+    "mode": "full"
+  },
+  "EW207": {
+    "file_id": "1PZvu8D50fwOPQCnD9BuwA_b0WTU3_2TX+1RU_m6PZWv0NCPoht5cL-EUt047tjS_jS",
+    "sha256": "ff53f215122d69dcc986234865989cf1802f55ec9352e612943cab5530c0cb69",
+    "name": "ew_brief_166_crpa_stap_group_delay_bias_ew.html",
+    "stamp": "2026-12-23--16",
+    "mode": "full"
+  },
+  "EW208": {
+    "file_id": "11gUOewoWsoMW-Mv_q9LoH_YCOxlOgJty+1MXyM2sLmDi8mYrmTIaJU3dOR01HBBXCE",
+    "sha256": "bcbd79028611e10f484cb0db53bb3d72649cd467ef5a8a56c23d5c7eb8f68872",
+    "name": "ew_brief_167_sub_sample_sei_cross_receiver_domain_shift_ew.html",
+    "stamp": "2026-12-23--17",
+    "mode": "full"
+  },
+  "EW209": {
+    "file_id": "1CdhydeX77qSJw2koRQrjJ7RY1QE-nMoM+1LUhu0dX9uUnbVazTdxRjfeZ9P8aEHd5f",
+    "sha256": "246192bfaaa147e76d7d8901516f6eac3dd12c70d1470e035eda68e6f5aa9579",
+    "name": "ew_brief_168_lob_ghost_deghosting_sd_assignment_ew.html",
+    "stamp": "2026-12-23--18",
+    "mode": "full"
+  },
+  "EW210": {
+    "file_id": "1LJ5JdCzqDne-CmoDIiqNlikKXdKUq6XD+1t75QLoxpmStWV8SWPnY3ri2znxUkpjck",
+    "sha256": "e9f896fd28c365877ba54fa9ccbc9500c09e6833fa01b6c8fff2aa4525787b7d",
+    "name": "ew_brief_169_quantum_illumination_radar_6db_limit_ew.html",
+    "stamp": "2026-12-23--19",
+    "mode": "full"
+  },
+  "EW211": {
+    "file_id": "1mRzBCEevAckuaDBhaWHyt92CLhonQoOJ+1ZeDSNm5hPs4jBF9SAo-RBMJkVxL_psWY",
+    "sha256": "8ab2e53e472a183dfa577e2ce2dd3437a9da1a250ffc7062c499608c5cf50dcb",
+    "name": "ew_brief_170_smart155_mmw_radiometer_cold_sky_ew.html",
+    "stamp": "2026-12-23--20",
+    "mode": "full"
+  },
+  "EW212": {
+    "file_id": "1QbRztXJv1-WUKp0TyGhy0WpLwmeO4gwL+19_Hxmmea52NX-XG7w2QxEPpe8GLRMhZd",
+    "sha256": "ce3652c0bebab56aaf384ed63ce443a730ca95cbaae70faecb4a43a7b3230d1d",
+    "name": "ew_brief_171_p8a_sea_spike_kdist_periscope_ew.html",
+    "stamp": "2026-12-23--21",
+    "mode": "full"
+  },
+  "EW213": {
+    "file_id": "1d7TW31VeBq-5_sUIHNgXrZByeCFSkpse+1j2vfRSAfrrcPTZ6KGncBvZkoP2yVa8V0",
+    "sha256": "5d3f0de86a510d16f61023b0195bd6f2715141746a039d8ed4e8ec80e9ed4d29",
+    "name": "ew_brief_172_reconnex_pulse_deinterleaving_sdif_pri_ew.html",
+    "stamp": "2026-12-23--22",
+    "mode": "full"
+  },
+  "EW214": {
+    "file_id": "1Kp_dXGl6gdg8-t1K7BNiYwFvxxd6rqWn+124hY9gJdNCyztHpbR10UL6g2FkMU1h93",
+    "sha256": "f8127ba3402313bdcb19fde6b2918e70b165b6ea2e8ce5b82118fe2489d83910",
+    "name": "ew_brief_173_arthur_d_ballistic_backprojection_wlr_ew.html",
+    "stamp": "2026-12-23--23",
+    "mode": "full"
+  },
+  "EW215": {
+    "file_id": "14IJGqmsyINaBzTWqZkXcLzSCnt5yk_QM+1WFFrdLDQ2biZ42_fOwepEz3T33dwIgJr",
+    "sha256": "2f04761dbacc3ed2243cfcbcb942e86b330cd34f1986bc7cf5b113e8bac66777",
+    "name": "ew_brief_174_gnss_ins_kalman_innovation_ramp_spoofing_ew.html",
+    "stamp": "2026-12-24--00",
+    "mode": "full"
+  },
+  "EW216": {
+    "file_id": "1mqJ0cUnyrGwS-EwvO_vL-YGpW5olcjnL+11E5oTliEI4pJPz_UYPwBp17BMrYuVal7",
+    "sha256": "1b6ae65fb64c6acd172ad7a8e5911b8b7e2c0ffa7a91f9864b25986f5d00d644",
+    "name": "ew_brief_175_gnss_denied_clock_holdover_adev_ew.html",
+    "stamp": "2026-12-24--01",
+    "mode": "full"
+  },
+  "EW217": {
+    "file_id": "1bsOUSjzi-xoXaBJBOCN1KgeCAAK4dHKo+1H2xqyh_h12X5yX3MaG51ZvHjuCbEWuKX",
+    "sha256": "42b6b4cf5afd6ea5ac5eb4eee4eb8f3d280ab2ea005cfda7ba1722ac94472e0c",
+    "name": "ew_brief_176_uv_maws_radar_confirmation_ew.html",
+    "stamp": "2026-12-24--02",
+    "mode": "full"
+  },
+  "K106": {
+    "file_id": "1Egu22rmq4PZAxU8gce7rnrSQpiGRLfid+1P1NGzLUKm8NDlDfnQz2V8FdE0kxaIWY8",
+    "sha256": "63886dfffebb5624a4d34818d50d258d714d6756b6e18ddc131665c2545a578e",
+    "name": "20261223_22_EP100_inverse_problems_duv_tsv_scatterometry.html",
+    "stamp": "2026-12-23--22",
+    "mode": "full"
+  },
+  "K107": {
+    "file_id": "1YTKK0NsYBRMMPaYthoVk6FLyoxMhp9bA+1upn3SIf_mN0YQnBkdDdbp7jJEBVDWT3K",
+    "sha256": "483f12f0ff867f315863a669412d5886bda520945cad7c820798d86b5b36e0f5",
+    "name": "20261223_23_EP101_goal_drift_instrumental_convergence.html",
+    "stamp": "2026-12-23--23",
+    "mode": "full"
+  },
+  "K108": {
+    "file_id": "1JDKzwrQxcd1V8Ic-cBb5YaNkIX0tYuL8+1B2wv75K5jhxzYoKpeHPuUEyGk0Bpqsld",
+    "sha256": "46798d26e9c152a0fa843d4503ea92741a160950641d3073921c269921a63ed1",
+    "name": "20261224_00_EP102_convertible_bond_arbitrage_delta_hedging.html",
+    "stamp": "2026-12-24--00",
+    "mode": "full"
+  },
+  "K109": {
+    "file_id": "1JrHorb3XmdIJHNNEhCp-ErhPN7153Isq+19Z7yRTvF7zSLegq2iacvZlGXh7MjChfo",
+    "sha256": "c75690a080bdc9df3c7ba0a41dc32692015e5f9a665eae38e72940155124e1ba",
+    "name": "20261224_01_EP103_speed_of_light_rtt_attestation.html",
+    "stamp": "2026-12-24--01",
+    "mode": "full"
+  },
+  "K110": {
+    "file_id": "1YvPWrScXxaQKNRWEJPxjO6ywuNYw_Djc+18won5G02bFmbB6s8gL2Bx8YpnKM6gGPZ",
+    "sha256": "475681f78f4508d199b6e38575be4bd1f2ffe8a0bb60942db8cf02da8eac3ca5",
+    "name": "20261223_16_EP94_taylor_rule_two_speed_economy.html",
+    "stamp": "2026-12-23--16",
+    "mode": "full"
+  },
+  "K111": {
+    "file_id": "1r8kSMdhS2I6nE6-yU_Ri-1Sd7jOl_D-7+1MSIzCDsyQ3gEyIoppvt7k2v18uXF98iW",
+    "sha256": "1e92aa2a8cc7f6b709b955bf9a9cb21ca2b2463f56584add99700781373d3fe7",
+    "name": "20261223_17_EP95_geothermal_gradient_darcys_law_egs.html",
+    "stamp": "2026-12-23--17",
+    "mode": "full"
+  },
+  "K112": {
+    "file_id": "16g9XCTtoEBDWUGJVbCDNzU14NDOCjMKS+19gZJEMJmR35CeTcGweJC1inZg7Tv6sqj",
+    "sha256": "044027321f511aa60a52c6769ba84517309112375bc6c00302ebd66d81b4e9e6",
+    "name": "20261223_18_EP96_wide_bandgap_sic_baliga_fom.html",
+    "stamp": "2026-12-23--18",
+    "mode": "full"
+  },
+  "K113": {
+    "file_id": "12z6Qqad66dazcMCQtjSWjXv29sLOZoy-+1Oz_LR-BG4O1jyTDPqj_QZvFuge4j9iRt",
+    "sha256": "4a994282677957713e2bfb634fb30b996abcc71e3bdf2a4d713572ef79545c2e",
+    "name": "20261223_19_EP97_stratospheric_buoyancy_scale_height.html",
+    "stamp": "2026-12-23--19",
+    "mode": "full"
+  },
+  "K114": {
+    "file_id": "1yU19-KFhk_DnLFXVXZ57rvEiSVxxcmp0+11nBHBHCgEafKmVDb0CCepkOyRrC3pz43",
+    "sha256": "11cf5e44b4fa4e66b205c3c845d99332d437f65da709fbf3a350ac15ba79a45c",
+    "name": "20261223_20_EP98_blended_wing_body_breguet_range.html",
+    "stamp": "2026-12-23--20",
+    "mode": "full"
+  },
+  "K115": {
+    "file_id": "1DaTkllZZtpBasEqq1_aOSsZ2Fsk7mmHU+1eNcFu8e3g0goDZg7m9C85QNBQrdFddKB",
+    "sha256": "3ce0160425c9f505b48dc6160f4aed3c4ffeeb2c2480b47709b2acb40ac23b8b",
+    "name": "20261223_21_EP99_voltage_sag_semi_f47_dvr.html",
+    "stamp": "2026-12-23--21",
+    "mode": "full"
   }
 }
