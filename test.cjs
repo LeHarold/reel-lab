@@ -35,7 +35,7 @@ for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
 }
 const swSrc=read('sw.js')
 new vm.Script(swSrc)
-assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes('series.js')&&swSrc.includes('features.js')&&swSrc.includes('stats.js')&&swSrc.includes('stats-config.js')&&swSrc.includes('auth.js')&&swSrc.includes('auth-config.js')&&swSrc.includes('admin.js'))
+assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes("cache:'no-cache'")&&swSrc.includes('series.js')&&swSrc.includes('features.js')&&swSrc.includes('stats.js')&&swSrc.includes('stats-config.js')&&swSrc.includes('auth.js')&&swSrc.includes('auth-config.js')&&swSrc.includes('admin.js'))
 
 for(let [id,t,c,s,stamp,mode] of ctx.rows){
  assert(stamp)
@@ -180,6 +180,10 @@ if(nonYtSeries){
  ctx.location.hash='#'+nonYtEp+'/read';ctx.route()
  assert(elements.view.innerHTML.includes('尚未開放')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
 }
+
+ctx.location.hash='#GEW';ctx.route()
+const latestYtGew=ctx.rows.filter(r=>r[0].startsWith('GEW')&&ctx.ytMap[r[0]]).sort((a,b)=>+b[0].slice(3)-+a[0].slice(3))[0]?.[0]
+if(latestYtGew)assert(elements.dynHero.innerHTML.includes(latestYtGew)&&!elements.dynHero.innerHTML.includes('即將上映'))
 
 // 3a. Basic user with explicit allowedSeries:['EW']: only EW visible, non-YouTube EW still locked!
 vm.runInContext("authMgr.setMockUser({uid:'u3e',email:'e@test',name:'BasicEW',role:'basic',allowedSeries:['EW'],enabled:true})",ctx)

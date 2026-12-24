@@ -69,12 +69,12 @@ function toggleSeen(id,force){const next=force!==undefined?force:!seenSet.has(id
 function renderDynHero(code){
  const el=$('dynHero')
  if(!el)return
- const cfg=seriesCfg(code),latest=catalog.filter(r=>epSeries(r[0])===code).sort((a,b)=>epNum(b[0])-epNum(a[0]))[0]
+ const cfg=seriesCfg(code),all=catalog.filter(r=>epSeries(r[0])===code).sort((a,b)=>epNum(b[0])-epNum(a[0])),latest=all.find(r=>epUnlocked(r[0]))||all[0]
  if(!latest){el.hidden=true;dynLatest='';return}
  dynLatest=latest[0]
  const cta=mediaMode(latest)==='page'?'✦　開啟互動圖解':'▶　觀看最新一集'
  el.style.setProperty('--hero-bg',cfg.bg);el.style.setProperty('--accent',cfg.color)
- el.innerHTML=`<div class="copy"><span class="tag">最新收錄　${latest[0]}</span><h1>${latest[1]}</h1><p>${cfg.name}系列最新單元（${fmtDate(latest[4])}）。</p><span class="hero-cta"><a href="#${latest[0]}" class="btn">${cta}</a></span></div><div class="hero-art" aria-hidden="true">${art(latest[0])}</div>`
+ el.innerHTML=`<div class="copy"><span class="tag">${all[0]===latest?'最新收錄':'最新上映'}　${latest[0]}</span><h1>${latest[1]}</h1><p>${cfg.name}系列最新單元（${fmtDate(latest[4])}）。</p><span class="hero-cta"><a href="#${latest[0]}" class="btn">${cta}</a></span></div><div class="hero-art" aria-hidden="true">${art(latest[0])}</div>`
  syncHeroCta?.(el,latest[0],epUnlocked(latest[0]),cta)
 }
 function neighbors(id){

@@ -1,5 +1,5 @@
 const SCOPE=encodeURIComponent(self.registration.scope)
-const SHELL_CACHE='reel-shell-'+SCOPE+'-v14'
+const SHELL_CACHE='reel-shell-'+SCOPE+'-v15'
 const MEDIA_CACHE='reel-media-'+SCOPE+'-v1'
 const SHELL_FILES=[
  './',
@@ -46,7 +46,7 @@ async function trimMediaCache(){
 async function networkFirst(req){
  const cache=await caches.open(SHELL_CACHE)
  try{
-  const res=await fetch(req)
+  const res=await fetch(req.url,{cache:'no-cache'})
   if(res&&res.ok)cache.put(req,res.clone())
   return res
  }catch(err){
