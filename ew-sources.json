@@ -941,8 +941,8 @@
   "title": "超寬頻相控陣「波束斜視」與微波光子真實時間延遲（Photonic TTD）",
   "stamp": "2026-12-21--00",
   "zip": "ew_brief_102_photonic_ttd_beam_squint_ew.html",
-  "sha256": "39e2adc471b6fd9318790b2d16fe123e3a85c4fac51fce5ac68b820f3c77564d",
-  "version": "original"
+  "sha256": "55500a15e17578474a289795abfbad3ad7180fa2d1981d9a40450fa4e735bbe5",
+  "version": "v2"
  },
  "EW136": {
   "title": "衛星彎管轉發器「功率竊取」與 TWTA 捕獲效應攻防",
@@ -1004,491 +1004,491 @@
   "title": "正交時頻空間（OTFS）與延遲—都卜勒域電戰攻防",
   "stamp": "2026-12-21--02",
   "zip": "ew_brief_103_otfs_delay_doppler_jamming_ew.html",
-  "sha256": "1726772623a67c48645b3b407b8de5562f652b7757dc75262bf9c5dcc2c414d9",
-  "version": "original"
+  "sha256": "866ac15679ca60dca76dfdd87573a9f55d3add0f1b7b2569175b1f0ac8e8e8fc",
+  "version": "v2"
  },
  "EW145": {
   "title": "壓縮感知寬頻電戰接收機與稀疏度破壞干擾（MWC 次奈奎斯特 × 相變崩潰攻防）",
   "stamp": "2026-12-21--02",
   "zip": "ew_brief_104_compressive_sensing_mwc_ew.html",
-  "sha256": "b3b50f1aba3cea9dcbe54539ef8efdd52dd3a98744c5f63385659c1d2a84ed2e",
-  "version": "original"
+  "sha256": "4e091d88ebdb071c5865d71c43693293e72182a65b42870301306ee66dce7fdc",
+  "version": "v2"
  },
  "EW146": {
   "title": "分數階傅立葉變換（FrFT）與時頻分析：雜訊底層下的 LPI 調頻雷達與無人機 Chirp 鏈路攔截",
   "stamp": "2026-12-21--03",
   "zip": "ew_brief_105_frft_wvd_lpi_chirp_ew.html",
-  "sha256": "264f5283fb66f7190277c5a0e752cbb94781cf3e012d0a256d498aa1be73722d",
-  "version": "original"
+  "sha256": "2cea8f767f6102da0f9265e5c0fee2d8ac5634c098bbaec5e356482d6ff62382",
+  "version": "v2"
  },
  "EW147": {
   "title": "共頻重疊訊號盲源分離（BSS／ICA）：白化、負熵最大化與密集頻譜攻防",
   "stamp": "2026-12-21--04",
   "zip": "ew_brief_106_blind_source_separation_ica_ew.html",
-  "sha256": "a77ac648b70dbf066ea04d177384f16ef4e9bce003d34b6797873de1584b76e8",
-  "version": "original"
+  "sha256": "b9a17bfd2bb9c22665231ac746907fdd5d182a9e9aca3e79afee10c0c54c619b",
+  "version": "v2"
  },
  "EW148": {
   "title": "循環平穩訊號處理與頻譜相關函數（SCF）：突破 SNR 牆盲抓 LPI 隱匿鏈路",
   "stamp": "2026-12-21--05",
   "zip": "ew_brief_107_cyclostationary_scf_lpi_ew.html",
-  "sha256": "f5ea198962b89c81f94ce58f1b13a3a2187197dc7305cba9f34d682d17ae9481",
-  "version": "original"
+  "sha256": "3556c26efc380497aae1088405642f1b0242ba5a59603e5a063341b0c48d8665",
+  "version": "v2"
  },
  "EW149": {
   "title": "AESA 數位移相器量化旁瓣、Ruze 誤差極限與空間相位抖動抗電戰偵測",
   "stamp": "2026-12-21--06",
   "zip": "ew_brief_108_aesa_quantization_lobes_dithering_ew.html",
-  "sha256": "2c57df9c2b0f91fd0a3f0cd86844aba8c363b5676d167120dee04bb3732b178f",
-  "version": "original"
+  "sha256": "e85fb95723655857baa1c478c83735c6654acb887ff46916e960ef74c0d93f15",
+  "version": "v2"
  },
  "EW150": {
   "title": "寬頻 GaN 電戰功放非線性失真（IMD3／OIP3）與數位預失真（DPD）攻防",
   "stamp": "2026-12-21--07",
   "zip": "ew_brief_109_gan_pa_imd3_dpd_ew.html",
-  "sha256": "37c4c9787ed1d46c5b5e098c007662204b04977a8ac4dc7201c3ff3a1c6d6905",
-  "version": "original"
+  "sha256": "472df25e8c8a19942f0f60daedbde05fbaaa171c69f7cabf8608ef1caf41f03a",
+  "version": "v2"
  },
  "EW151": {
   "title": "多基線相位干涉儀與超解析度測向（MUSIC／前後向空間平滑抗同調多路徑）",
   "stamp": "2026-12-21--09",
   "zip": "ew_brief_110_music_interferometer_spatial_smoothing_ew.html",
-  "sha256": "e9325b36c14e5e0ac0096e84faa1c0d3dd508a282c5dbe3d3d02d6c127f5be14",
-  "version": "original"
+  "sha256": "f10214fd41dd40d91e70cc2cf76c3b8c35388d54dcbd26a2b29c248a8d7e6ea4",
+  "version": "v2"
  },
  "EW152": {
   "title": "協議感知電戰與 RF 網路接管（前導碼狙擊 × 捕獲效應 × 2026 JIATF-401）",
   "stamp": "2026-12-21--09",
   "zip": "ew_brief_111_protocol_aware_cyber_ew_takeover.html",
-  "sha256": "155d13035c13c30df558060004e11cacf0d3dec4a1e6fd20d288bd3978b642b9",
-  "version": "original"
+  "sha256": "a596d9d78d6f1426cab724d58759f7980ec7a49dc7d97643a5a7c623569370c2",
+  "version": "v2"
  },
  "EW153": {
   "title": "追蹤級電戰與互動多模型濾波（IMM-Kalman / JPDA）攻防",
   "stamp": "2026-12-21--10",
   "zip": "ew_brief_112_imm_kalman_jpda_track_ew.html",
-  "sha256": "5ca177abceddb2b8ac91256e7e133c7d3677498e260b953bc0dd7868295cd483",
-  "version": "original"
+  "sha256": "b153ee09c5c82f4d0d50bddf5d2eeb0eb55ab679c5251d28edc874f6b8ea4236",
+  "version": "v2"
  },
  "EW154": {
   "title": "雷達模糊函數（WAF）、脈衝壓縮編碼與失配濾波抗旁瓣攻防",
   "stamp": "2026-12-21--11",
   "zip": "ew_brief_113_ambiguity_function_mismatched_filter_ew.html",
-  "sha256": "d6bab3f5ae6e4faa204a1c6b7dfad7c9fd03c0489876ac72e5e60e9bd162f6c4",
-  "version": "original"
+  "sha256": "05e40b802c8ad546d3cc796988e78b783e241efe8e569b7f9d8426c7e5e6ca96",
+  "version": "v2"
  },
  "EW155": {
   "title": "時間反演電磁波聚焦與多徑超解析攻防（TRM × DORT × 物理層反截獲）",
   "stamp": "2026-12-21--12",
   "zip": "ew_brief_114_time_reversal_multipath_focusing_ew.html",
-  "sha256": "2b07136fa9506dea47202cbe631b8366186466cdb6f2ff548df3b2854e4075a0",
-  "version": "original"
+  "sha256": "7f0f8d9126970b7e4b7897021008b6a8877c2a09338200a7f1d170f31dba2d86",
+  "version": "v2"
  },
  "EW156": {
   "title": "4D 時間調變陣列（TMA）與次奈秒 RF 切換攻防",
   "stamp": "2026-12-21--14",
   "zip": "ew_brief_115_time_modulated_4d_array_ew.html",
-  "sha256": "7a6002ee88b058c20e0fac8002009511596a039847fdbdabc3563112f401e400",
-  "version": "original"
+  "sha256": "4c40235854836af89eb557c50f2e893a25348c7e6fb2e3a0fb75a91ee18190d6",
+  "version": "v2"
  },
  "EW157": {
   "title": "雷達旁瓣消隱（SLB）與保護通道盲區攻防（Maisel 邏輯 × SLC／GLRT 破局）",
   "stamp": "2026-12-21--15",
   "zip": "ew_brief_116_sidelobe_blanking_guard_channel_ew.html",
-  "sha256": "a0d36023fe1b1ca7dac27a1211bb2c6027e35b96670be9603cfeaef24d03db0b",
-  "version": "original"
+  "sha256": "690c0d0f1f0cd4ff6ed1dbddbfb20e6bac9f0a98667f0345c299e08cbb996b52",
+  "version": "v2"
  },
  "EW158": {
   "title": "諧波雷達與非線性結點偵測（2f₀ 半導體 PN 結 × 3f₀ 鏽蝕判別 × 1/R⁶ 距離牆）",
   "stamp": "2026-12-21--15",
   "zip": "ew_brief_117_harmonic_radar_nljd_semiconductor_ew.html",
-  "sha256": "4fd35f668347f405ca13b91cd45c0681957098c54949fe6fc5f1af406978b4b7",
-  "version": "original"
+  "sha256": "b06c009353a28f3676ec7001f3009bae4673ad4534753f6212472e347178e090",
+  "version": "v2"
  },
  "EW159": {
   "title": "惡意智慧超表面（Malicious RIS／Disco IRS）零輻射被動干擾與空間狙擊",
   "stamp": "2026-12-21--16",
   "zip": "ew_brief_118_malicious_ris_disco_irs_passive_jamming_ew.html",
-  "sha256": "341fe4bc883eb9744419a701f77d5167069cb9230d50d7f104bc8513d8232a2b",
-  "version": "original"
+  "sha256": "e16f6b164e24e7da4e9b9759935de07f013b5bdc9d3ea8aaf7ddac403cebb131",
+  "version": "v2"
  },
  "EW160": {
   "title": "逆向反射陣列（Van Atta × 相位共軛 Pon Array）與雙基地反制",
   "stamp": "2026-12-21--17",
   "zip": "ew_brief_119_retrodirective_van_atta_pon_ew.html",
-  "sha256": "7c245590d1709368388d76e6f56e4e045306f39d7a5c0c80ce0fa5d751ffb134",
-  "version": "original"
+  "sha256": "092cd33b88c8f73de30c828a91dd875de1c0d6d581dce2435585cff703ada6d3",
+  "version": "v2"
  },
  "EW161": {
   "title": "第五代成像紅外尋標器與 ROIC 捲簾條紋干擾（EA-18G × AIM-9X × QCL 脈衝編碼）",
   "stamp": "2026-12-21--18",
   "zip": "ew_brief_120_roic_banding_qcl_iir_seeker_ew.html",
-  "sha256": "0b30beab176c41dcf826c322a7da1556a6d6030f4532283f04c9162ad31341c6",
-  "version": "original"
+  "sha256": "5e5260e85429936fe517c610b00308fe040c3af83f192607bfc0ebad38e54af7",
+  "version": "v2"
  },
  "EW162": {
   "title": "自適應陣列 MVDR 訊號自消與對角載入抗干擾（Self-Nulling & Diagonal Loading RAB）",
   "stamp": "2026-12-21--19",
   "zip": "ew_brief_121_mvdr_self_nulling_diagonal_loading_ew.html",
-  "sha256": "d4986718502db5a91643e63d592b1b8769d63fd9e72467a2195fa54a45c5f502",
-  "version": "original"
+  "sha256": "bc69bc5e69c2236f2bd7c3821a8f5e7af3fce40bb2a7005e4941f9a0b01bcfa5",
+  "version": "v2"
  },
  "EW163": {
   "title": "零射頻（Zero-RF）反光纖無人機被動聲學陣列與 GCC-PHAT 定位",
   "stamp": "2026-12-21--20",
   "zip": "ew_brief_122_zero_rf_acoustic_bpf_gcc_phat_cuas.html",
-  "sha256": "b303e1885c96ca69f08e3478a3d360c61c285546b21439bc84d1ab7a4c647d75",
-  "version": "original"
+  "sha256": "c875d816f6bc6eb721229861e91acfb9adc95e2cd0edcf559a856c94b6d3b380",
+  "version": "v2"
  },
  "EW164": {
   "title": "正交極化干擾（XPJ）、康登旁瓣與單脈衝尋標器極化攻防",
   "stamp": "2026-12-21--21",
   "zip": "ew_brief_123_cross_polarization_jamming_condon_lobes_ew.html",
-  "sha256": "1cf28b02610cac4ec4940ece4bc4540b2debc56570fc13eb758be7e332c81f8e",
-  "version": "original"
+  "sha256": "94339e789ecac7d70d79406ead184f5f4087daa3685d258cc7dddc7b8211ef19",
+  "version": "v2"
  },
  "EW165": {
   "title": "GNSS 同步牽引欺騙（Lift-Off）與相關峰歪斜偵測（SQM）",
   "stamp": "2026-12-21--22",
   "zip": "ew_brief_124_gnss_lift_off_spoofing_sqm_ew.html",
-  "sha256": "ff4619bca453c116d080d1f3441be1839b41656ebc17489f484bc7ad7f32a79b",
-  "version": "original"
+  "sha256": "209482796a70e70c08a0c4e9103a7c62a7396b7ff842775d921240ea6b8d25e9",
+  "version": "v2"
  },
  "EW166": {
   "title": "互易混頻與本振相噪阻塞（Reciprocal Mixing & LO Phase Noise EW）",
   "stamp": "2026-12-21--23",
   "zip": "ew_brief_125_reciprocal_mixing_phase_noise_blocking_ew.html",
-  "sha256": "eedd9f8374d24a89308a150a70e343b0e388401ddd01d48a2fea6499edc85e81",
-  "version": "original"
+  "sha256": "053654d52fab7b580db2d33ab8cfb9508e6a39014bbdaea7137eb5c660e92187",
+  "version": "v2"
  },
  "EW167": {
   "title": "對流層波導超視距 GNSS 干擾與折射率 M 剖面物理",
   "stamp": "2026-12-22--00",
   "zip": "ew_brief_126_tropospheric_ducting_gnss_m_profile_ew.html",
-  "sha256": "52ae8a50bda2192ed81e8b72b3740e60b36056e5137d8e0024ea5b74c08bb00f",
-  "version": "original"
+  "sha256": "c53cef740a575ccd04a5fc018d7337f7f4caf5ddee94ca9b88299285f266e83c",
+  "version": "v2"
  },
  "EW168": {
   "title": "PIN 二極體限幅器「尖峰洩漏」與載子壽命恢復死區攻防",
   "stamp": "2026-12-22--01",
   "zip": "ew_brief_127_pin_limiter_spike_leakage_recovery_ew.html",
-  "sha256": "e6acbf5c3bd79f579a27b30e71197b17cc11cf44fcdbb8e789a395777f1a9809",
-  "version": "original"
+  "sha256": "3f66142eeb780aa77b7dd6465673ec3731e0142fcf768df14366d39fd29285b1",
+  "version": "v2"
  },
  "EW169": {
   "title": "步進頻率合成寬頻雷達（SFW / HRRP）速度散焦與隨機跳步抗干擾",
   "stamp": "2026-12-22--03",
   "zip": "ew_brief_128_stepped_freq_hrrp_defocusing_ew.html",
-  "sha256": "21309a86fa050fdc7409b59bdee83ce2ef19b0d2818bf16954e1399a3afb2699",
-  "version": "original"
+  "sha256": "ec78f13da8da7c81dd39dbdaa66264681bd1136ca2eb8065eea6fc3aedfaf03c",
+  "version": "v2"
  },
  "EW170": {
   "title": "射頻硬體在迴路（RF-HILS）閉環電戰驗證：暗室靜區與三喇叭角合成",
   "stamp": "2026-12-22--03",
   "zip": "ew_brief_129_rf_hils_closed_loop_anechoic_ew.html",
-  "sha256": "76a3fa1d72dd6380c237ef55bd1f847cdaf313116f4300bfa7e87bae9c742d57",
-  "version": "original"
+  "sha256": "0f667c48dd404ccf164e9cf984ce52558009b12867c0ed32053085d9153813fe",
+  "version": "v2"
  },
  "EW171": {
   "title": "移動電戰車「鏽蝕螺栓效應」與被動互調（PIM）自盲攻防",
   "stamp": "2026-12-22--04",
   "zip": "ew_brief_130_passive_intermodulation_rusty_bolt_ew.html",
-  "sha256": "90705c5dce41d2441f1e36694d0f9506c9a3ace99052c9d70673247dd96a6e35",
-  "version": "original"
+  "sha256": "e6fbdeab301aafb7380c0bf9d84c029a0cc126cc62393c29013ecd6c7d85625a",
+  "version": "v2"
  },
  "EW172": {
   "title": "正交解調 I/Q 不平衡與鏡像鬼影攻防（Viper Shield × ReconneX 寬頻盲校準）",
   "stamp": "2026-12-22--05",
   "zip": "ew_brief_131_iq_imbalance_image_rejection_ew.html",
-  "sha256": "c4586ab59162f88505dc858daf35bf13e4e70758fd1f95b399532885d0ebdc59",
-  "version": "original"
+  "sha256": "20559afdd9e90afcb5fc506c01cfd4cb1303c8706d8940fd0c77834b43ab06b7",
+  "version": "v2"
  },
  "EW173": {
   "title": "OFDM 導頻與同步信號「精準斬首干擾」與 AI 原生無導頻波形攻防",
   "stamp": "2026-12-22--06",
   "zip": "ew_brief_132_ofdm_pilot_sync_surgical_jamming_ew.html",
-  "sha256": "eb98e63afbc25ad9fef9e9925bf646ed0c2cfa2ae9bbf4e50600180d44515fae",
-  "version": "original"
+  "sha256": "306175150b5cc011a094dd61eaa301ee49d96906ac319068394db58d663bf45d",
+  "version": "v2"
  },
  "EW174": {
   "title": "都市繞射陰影、菲涅爾區阻斷與近距防空電戰鏈路破局（ITU-R P.526 × 扎波羅熱實戰）",
   "stamp": "2026-12-22--07",
   "zip": "ew_brief_133_urban_diffraction_fresnel_ew.html",
-  "sha256": "8117bdc42f42216515f642bdcb5247c0960a6618b236714814206f79f0aecb43",
-  "version": "original"
+  "sha256": "c3c36b824c4e4c7fcacbf78584d79c90b64f1e1b276c41689a7cade7f7300bc4",
+  "version": "v2"
  },
  "EW175": {
   "title": "方向調變（DM）與零空間人工雜訊（AN）：空中攪碎旁瓣星座圖的實體層安全攻防",
   "stamp": "2026-12-22--08",
   "zip": "ew_brief_134_directional_modulation_an_pls_ew.html",
-  "sha256": "641f9ade2dc82e4bf2461e7d2e261353f5fe1e6962fd1f2a8b3fe3e863bfd480",
-  "version": "original"
+  "sha256": "46d81ef8873d608630e2265f91371ccd571f2e30e607ca7cabb22c3cf9a4802a",
+  "version": "v2"
  },
  "EW176": {
   "title": "地面導航信標（Ariadna）雙曲線定位、+60 dB 鏈路優勢與反信標電戰",
   "stamp": "2026-12-22--09",
   "zip": "ew_brief_135_terrestrial_beacon_tdoa_gdop_ew.html",
-  "sha256": "87d51b89dbbaf9c02490f12187db92b6ea8f970272990bc0cefefe786a91bd3a",
-  "version": "original"
+  "sha256": "f7cfc6e0f9b99d1daa3ed88556d6a2e6af07782a5478cd08c01710fa8dbd2c15",
+  "version": "v2"
  },
  "EW177": {
   "title": "開集未知輻射源偵測（OOD）與「單日多更」認知電戰重編程",
   "stamp": "2026-12-22--10",
   "zip": "ew_brief_136_open_set_ood_rapid_mdf_ew.html",
-  "sha256": "1b49bbee2f1651965da526a4a72af3360204bbf67cc6f17e5d8f856840f6da42",
-  "version": "original"
+  "sha256": "fad1249ba528234b32dde31ba70a422596dc24fafee271d8607a0ceb2a2be14e",
+  "version": "v2"
  },
  "EW178": {
   "title": "盲適應性恆模波束成形（CMA／LSCMA）與恆模捕獲效應攻防",
   "stamp": "2026-12-22--11",
   "zip": "ew_brief_137_cma_blind_beamforming_capture_ew.html",
-  "sha256": "8d47840f7289d3acd53706a4d4d6056ca525bff09556345fa8c94b82bd272a9e",
-  "version": "original"
+  "sha256": "73a58285779593f726e8a8046ae0b7f9b8b38ec5fe30947788e3612c862d2a49",
+  "version": "v2"
  },
  "EW179": {
   "title": "緊湊電戰測向陣列的互耦失真與盲校準（MCM × Friedlander–Weiss）",
   "stamp": "2026-12-22--13",
   "zip": "ew_brief_138_array_mutual_coupling_blind_calibration_ew.html",
-  "sha256": "70c5d5a00d7bb6ba8f0de736fe2a06f0619594b71f0eefc27008b04fd8408a3c",
-  "version": "original"
+  "sha256": "7db426389954dbca7598300fe5ea45b128a32120051316f5149a35cca6e99f2d",
+  "version": "v2"
  },
  "EW180": {
   "title": "掠海飛彈雷達高度計（4.2–4.4 GHz RadAlt）欺騙干擾與 LPI 抗干擾攻防",
   "stamp": "2026-12-22--13",
   "zip": "ew_brief_139_radalt_sea_skimming_agpo_ew.html",
-  "sha256": "9004ce8c226fdc6dccd11a1bd83067fb79c33d7b7374a2edd13f7f0b437d866c",
-  "version": "original"
+  "sha256": "d5ef09cba7d82bef66e91b1ba0795330012a1299cb8dee5b685ecd82c5427f16",
+  "version": "v2"
  },
  "EW181": {
   "title": "AESA 掃描損耗、柵瓣陷阱與斜盤寬視場攻防（Gripen E Raven ES-05 ±100°）",
   "stamp": "2026-12-22--14",
   "zip": "ew_brief_140_aesa_scan_loss_swashplate_grating_ew.html",
-  "sha256": "ec7682556655ba32acd20d136a27d1be63e6cc3b2ad5d3ad585fd5dc09e582df",
-  "version": "original"
+  "sha256": "1bf0e86906730430d3f49f562d04a411c55542b0a76b78a9a998eab0544af9e9",
+  "version": "v2"
  },
  "EW182": {
   "title": "多倍頻程超寬頻電戰前端的二階互調（IMD2）陷阱與次倍頻程預選濾波陣列",
   "stamp": "2026-12-22--15",
   "zip": "ew_brief_141_multi_octave_imd2_suboctave_preselector_ew.html",
-  "sha256": "3da9b936e373121da4cef608cf02e1bf6c23a16b34ebd33cfd662ee12c6bb1f9",
-  "version": "original"
+  "sha256": "f7292cbbb1198be0a409775ccfc7707c0a162462c4bd8bdc8d13fb8dfeeadcf2",
+  "version": "v2"
  },
  "EW183": {
   "title": "羅特曼透鏡（Rotman Lens）被動多波束電戰陣列：三焦點真時間延遲、離軸像差與虛擬埠反射攻防",
   "stamp": "2026-12-22--17",
   "zip": "ew_brief_142_rotman_lens_multibeam_aberration_ew.html",
-  "sha256": "91956028d59fa498c203341047979a0d63ef707d6c9701701268f41d0f53a117",
-  "version": "original"
+  "sha256": "83af2668ae5fd7434b867de3ebefcd7dcb79a6d4fe6b2b5f3f6a4957c0f94011",
+  "version": "v2"
  },
  "EW184": {
   "title": "相干旁瓣對消器（CSLC）自由度飽和與寬頻延遲失配攻防",
   "stamp": "2026-12-22--17",
   "zip": "ew_brief_143_cslc_dof_dispersion_ew.html",
-  "sha256": "e0122c22fa2bdd37877290b2290d68c191349ffa32dd93310bfb49e7fb4aaf66",
-  "version": "original"
+  "sha256": "8cfa697b990fa89d7c71ce8960540ed2041cbb00d6fe66d6ce210829e0edf9be",
+  "version": "v2"
  },
  "EW185": {
   "title": "目標 RCS 統計起伏（Swerling I–IV）與頻率捷變去相關攻防",
   "stamp": "2026-12-22--18",
   "zip": "ew_brief_144_swerling_rcs_freq_agility_ew.html",
-  "sha256": "f5e697e96e99418c63d3b3eda81a93b1d620c0f3c3f3c5992e4b63c017ce4ee5",
-  "version": "original"
+  "sha256": "14a6a2bb86b34ccc97edd795b8add41f63b32649918cc0af863a77c7cc7fd9ab",
+  "version": "v2"
  },
  "EW186": {
   "title": "長時相干積累與 Keystone 變換：反匿蹤／極音速雷達距離走動校正與電戰攻防",
   "stamp": "2026-12-22--19",
   "zip": "ew_brief_145_keystone_ltci_range_migration_ew.html",
-  "sha256": "74a48a83291eb889ab34a720a2c50e8fd6989c63bd4e86bb4ea6c6c424b8076c",
-  "version": "original"
+  "sha256": "75a98f788e9cd58ce15eb4fff3b86fc545661faf88088f600e0da3d7b1d48cec",
+  "version": "v2"
  },
  "EW187": {
   "title": "貓眼效應主動雷射偵搜與光電眩盲（反射頻靜默光流無人機攻防）",
   "stamp": "2026-12-22--20",
   "zip": "ew_brief_146_cats_eye_laser_counter_optics_ew.html",
-  "sha256": "4b4d0dbcc570bf40d68e1f290da7efa800cfa28316e2df80209dc85f325465e6",
-  "version": "original"
+  "sha256": "cb24e4e21e83d6f9e863641f7242511fa1551287e6f94f3c6ddcc71ce3672959",
+  "version": "v2"
  },
  "EW188": {
   "title": "天線罩瞄準線誤差斜率（RES）與主動雷達飛彈寄生姿態迴路攻防",
   "stamp": "2026-12-22--21",
   "zip": "ew_brief_147_radome_boresight_error_slope_ew.html",
-  "sha256": "bb93db8be9e6f3833d1c394aaa0b91adc756d6a83109b3a1eefb7d347869b343",
-  "version": "original"
+  "sha256": "ef0d85ee38715e74a470c866ee817dfcc566e67ee64fd71fc4b2e3a8b04d0e95",
+  "version": "v2"
  },
  "EW189": {
   "title": "背包式超短脈衝雷射光電反制：克爾成絲、超連續白光譜與非線性光限幅攻防",
   "stamp": "2026-12-22--22",
   "zip": "ew_brief_148_uspl_kerr_supercontinuum_eo_ew.html",
-  "sha256": "b1a1c63c4753be05274d904437b734546c48b938b929c245c92477c885406fe8",
-  "version": "original"
+  "sha256": "79bb837d310865eab35dc4bd7b2e6b5bd2b033ae421f6e73ef9637f2439389be",
+  "version": "v2"
  },
  "EW190": {
   "title": "時間交錯式 ADC（TI-ADC）失配雜散與超寬頻直採電戰接收機盲校準攻防",
   "stamp": "2026-12-22--23",
   "zip": "ew_brief_149_ti_adc_interleaving_spurs_ew.html",
-  "sha256": "788d9f4c7e4436bbdf3296eb8ef61d6b9f854fbc3c5bacc246e39c6ec50b19e6",
-  "version": "original"
+  "sha256": "ad62138ba6215e8ec07194c1e19b3728c72e255bf07393117f741b8454429d0c",
+  "version": "v2"
  },
  "EW191": {
   "title": "艦載多基線相位干涉儀（BLI）解模糊與 TDOA 混合測向攻防",
   "stamp": "2026-12-23--01",
   "zip": "ew_brief_150_shipboard_bli_tdoa_ambiguity_ew.html",
-  "sha256": "db6e939996c02bc8fa85b1cec30661dfd1aa586556196b5427dfbeac53d5b0b2",
-  "version": "original"
+  "sha256": "2bd46bc79f4a5b0e6d982cb80481cc6ab8faafca0691341aecbab2f9201c5d96",
+  "version": "v2"
  },
  "EW192": {
   "title": "先追蹤再偵測（TBD）與動態規劃／霍夫變換：從雜訊干擾中撈出 3 dB 匿蹤無人機蜂群",
   "stamp": "2026-12-23--01",
   "zip": "ew_brief_151_tbd_dp_hough_dim_swarm_ew.html",
-  "sha256": "ab5099f032e5fb1dd02e457d0ccf0d92ab638796e22c3237752997b25509951e",
-  "version": "original"
+  "sha256": "360ac65b5deeb00d24b02a3375dd6c38970d159671cb1e3226cdc1a31ba8a449",
+  "version": "v2"
  },
  "EW193": {
   "title": "雷達目標閃爍效應（Glint）與艦載 Shakti 質心誘騙攻防",
   "stamp": "2026-12-23--02",
   "zip": "ew_brief_152_radar_glint_shakti_centroid_ew.html",
-  "sha256": "b54fa3fa2d5933be7e2578d25bee9717a6f15d5a0e6103034ec94aaa64e2a255",
-  "version": "original"
+  "sha256": "b48b3bc6d1100b5bcf733f912cb5ea374085dac9a625e1e704c01a2f260a0258",
+  "version": "v2"
  },
  "EW194": {
   "title": "低軌衛星（LEO）S 曲線都卜勒追蹤與星地可逆干擾攻防",
   "stamp": "2026-12-23--03",
   "zip": "ew_brief_153_leo_reversible_doppler_nulling_ew.html",
-  "sha256": "4031cd5509b0ee8fa88ba44d5ebd80522a3dafa1567cf4150e3c82c243b8ee81",
-  "version": "original"
+  "sha256": "3f4a85a55975bdfc193e9788d9e8958550b5e9ea17df5daebbad683bef1d2954",
+  "version": "v2"
  },
  "EW195": {
   "title": "圓錐掃描、隱蔽 COSRO 與反增益／掃頻方波角度欺騙",
   "stamp": "2026-12-23--04",
   "zip": "ew_brief_154_conical_scan_cosro_ssw_ew.html",
-  "sha256": "e21dfb323e09e51ab4f8a8a24484685c868daca2214a64417bde922c7d58d034",
-  "version": "original"
+  "sha256": "583b296ba6e8001d6cc9fd223ca4c33120d0c05df88e26c6c058160ee0b333ed",
+  "version": "v2"
  },
  "EW196": {
   "title": "行進間車載反無人機雷達的本車運動雜波展寬與跨模態電戰融合",
   "stamp": "2026-12-23--05",
   "zip": "ew_brief_155_otm_cuas_ego_motion_clutter_ew.html",
-  "sha256": "e960043580a3452b971a8252dd0080520110755b13efe51dee74ac6754241420",
-  "version": "original"
+  "sha256": "563a33bf04a3153b0884fcc7bf8ca4502b845096660c20bcfad20f25bf9275d0",
+  "version": "v2"
  },
  "EW197": {
   "title": "微波遮蔽干擾絲（MOC）吸收隱身物理與反艦尋標器攻防",
   "stamp": "2026-12-23--06",
   "zip": "ew_brief_156_microwave_obscurant_chaff_ew.html",
-  "sha256": "14a713af50f0e8423c83ad6cf3d93a8f90e0b88a9a562b87042e26eb94e8fee0",
-  "version": "original"
+  "sha256": "07f8f37a5fc71396af49bbbd848b1cf5297b473087f103b71cfc510b16e61ac7",
+  "version": "v2"
  },
  "EW198": {
   "title": "分散式里德伯量子射頻感測網（DRYNET）：光纖相干分發與零互耦次波長測向",
   "stamp": "2026-12-23--07",
   "zip": "ew_brief_157_drynet_distributed_rydberg_array_ew.html",
-  "sha256": "bec8022f0107d3d3c9b8b0a92f57f724908860f7cb02751e22e82dd70c41f08c",
-  "version": "original"
+  "sha256": "dda4048064febfb3358e8f0bb7a8b35e5bcf7ba21683afbe889bd06a0474124f",
+  "version": "v2"
  },
  "EW199": {
   "title": "多相編碼與科斯塔斯跳頻雷達（Polyphase P4 × Costas LPI）",
   "stamp": "2026-12-23--08",
   "zip": "ew_brief_158_polyphase_p4_costas_lpi_ew.html",
-  "sha256": "1478a3484e45f1a3adfb6610b4f45aa32def336d7d82ba34aa7507efbca0ea3e",
-  "version": "original"
+  "sha256": "1642368e64babf7efcb8b5dab4e25b72838adfe5be3d85ae1da3806935f9a28f",
+  "version": "v2"
  },
  "EW200": {
   "title": "掃描對掃描截獲機率（Scan-on-Scan POI）與週期鎖死陷阱",
   "stamp": "2026-12-23--09",
   "zip": "ew_brief_159_scan_on_scan_poi_window_ew.html",
-  "sha256": "b1a894cbddef38ad9c1701352823d5391b449214f2a4755b4c666fb3233ec389",
-  "version": "original"
+  "sha256": "3b1dc56f3a57ad5c621d35f86f33f0481eb14069560184d45f19ed0ee9e13643",
+  "version": "v2"
  },
  "EW201": {
   "title": "數位通道化接收機與多相濾波器組（PFB）：100% POI 與 80 dB 動態範圍破解高密度戰場脈衝",
   "stamp": "2026-12-23--10",
   "zip": "ew_brief_160_pfb_digital_channelizer_esm_ew.html",
-  "sha256": "2d1db667e1b86d2597c25e53948bbb2e90bcc679154ab3d619f34649a23628f3",
-  "version": "original"
+  "sha256": "b5abacde3c5167e2210ac549f7aa1f1fe2a37ff7169803cbbdde7a9010dd6490",
+  "version": "v2"
  },
  "EW202": {
   "title": "狄克-菲克斯（Dicke-Fix）寬限窄接收機：反直覺抗掃頻振鈴與硬限幅捕獲攻防",
   "stamp": "2026-12-23--12",
   "zip": "ew_brief_161_dicke_fix_limiter_cfar_ew.html",
-  "sha256": "2309ad38f28c4029e90a34265a88375112153fe649ad204878f80313c72f86af",
-  "version": "original"
+  "sha256": "6aab8e7897d0d3e1c1ef2dd7f5dab2e1d8513049ac41199e3f24c71c52c33ce1",
+  "version": "v2"
  },
  "EW203": {
   "title": "接收機自動增益控制（AGC）俘獲與泵浦攻擊：低佔空比致盲、IAGC 與對數接收機抗飽和攻防",
   "stamp": "2026-12-23--12",
   "zip": "ew_brief_162_agc_pumping_capture_iagc_ew.html",
-  "sha256": "69c3b26d2bf21491a19c195e752a76bb582fd4e015bce4203b2a243a6da72541",
-  "version": "original"
+  "sha256": "5cbe62c1af43f7dc512632244b76334a3a6327634b9cff31eaa517d3920bf8e3",
+  "version": "v2"
  },
  "EW204": {
   "title": "純方位目標運動分析（BOTMA）與載台機動可觀測性（靜默 ESM 被動測距攻防）",
   "stamp": "2026-12-23--13",
   "zip": "ew_brief_163_botma_passive_ranging_observability_ew.html",
-  "sha256": "ae18b7460e0927b559478a13779424cfc44443ffc219e79c09bda93fe6bf8f2f",
-  "version": "original"
+  "sha256": "85b8485c3364ad712b17e01b397f499d3dcc42002e21694ac38e2c88b4b928d3",
+  "version": "v2"
  },
  "EW205": {
   "title": "線性調頻雷達「距離—都卜勒耦合」與 DRFM 頻移超前假目標攻防",
   "stamp": "2026-12-23--14",
   "zip": "ew_brief_164_lfm_range_doppler_coupling_sfj_ew.html",
-  "sha256": "252eb9f6b7275c2d355e8817de3ea753990152303c6df1c1882ea72f6e2cb28a",
-  "version": "original"
+  "sha256": "19591e4cfe0429885a41b8f9415044c7a6cab87f69d200884c4fceb6037f3134",
+  "version": "v2"
  },
  "EW206": {
   "title": "距離相關效應（Range Correlation）與雜波下能見度（SCV）極限：機載震動相位雜訊與光電振盪器（OEO）攻防",
   "stamp": "2026-12-23--15",
   "zip": "ew_brief_165_range_correlation_scv_oeo_ew.html",
-  "sha256": "8587ac9be1ea5325181de0567226a1a58cf7d6c89ec25e1882c61b2c411ea145",
-  "version": "original"
+  "sha256": "bd0e4f70fb3b42227a74e8fe4f2059bc194fa721ecc7a2dcf7ad1faeb767487d",
+  "version": "v2"
  },
  "EW207": {
   "title": "CRPA 抗干擾陣列的「群延遲與載波相位偏差」陷阱：STAP 非線性相位歪斜與共軛對稱無失真調零",
   "stamp": "2026-12-23--16",
   "zip": "ew_brief_166_crpa_stap_group_delay_bias_ew.html",
-  "sha256": "ff53f215122d69dcc986234865989cf1802f55ec9352e612943cab5530c0cb69",
-  "version": "original"
+  "sha256": "edb14eb2ef6c385ed8827434e35edfa583b89e90fcc4aa8b2c46392e005185bc",
+  "version": "v2"
  },
  "EW208": {
   "title": "艦隊級雷達指紋共享的隱形殺手：次取樣相干脈衝對齊、跨接收機域偏移與開放集拒止攻防",
   "stamp": "2026-12-23--17",
   "zip": "ew_brief_167_sub_sample_sei_cross_receiver_domain_shift_ew.html",
-  "sha256": "bcbd79028611e10f484cb0db53bb3d72649cd467ef5a8a56c23d5c7eb8f68872",
-  "version": "original"
+  "sha256": "4676ade980520972aa6891ed925201c3ff232a6000b0886eee47f5a8bcfc61b7",
+  "version": "v2"
  },
  "EW209": {
   "title": "多干擾機測向交會「幽靈目標」爆發與 S-D 分配去鬼影（LOB Ghosting × Deghosting）",
   "stamp": "2026-12-23--18",
   "zip": "ew_brief_168_lob_ghost_deghosting_sd_assignment_ew.html",
-  "sha256": "246192bfaaa147e76d7d8901516f6eac3dd12c70d1470e035eda68e6f5aa9579",
-  "version": "original"
+  "sha256": "2686fbb1a62c568430f56425c2552de60e9791ff5c17069289afe6a2bf83383a",
+  "version": "v2"
  },
  "EW210": {
   "title": "量子照明雷達（Quantum Illumination）破隱身迷思與 +6 dB 量子極限",
   "stamp": "2026-12-23--19",
   "zip": "ew_brief_169_quantum_illumination_radar_6db_limit_ew.html",
-  "sha256": "e9f896fd28c365877ba54fa9ccbc9500c09e6833fa01b6c8fff2aa4525787b7d",
-  "version": "original"
+  "sha256": "84d7bbb04b9c41f3cfcd6e43089187360e18e8fcc3545452951181c10d4a01a9",
+  "version": "v2"
  },
  "EW211": {
   "title": "SMArt 155 末敏彈與 94 GHz 被動毫米波輻射計冷天空反射攻防",
   "stamp": "2026-12-23--20",
   "zip": "ew_brief_170_smart155_mmw_radiometer_cold_sky_ew.html",
-  "sha256": "8ab2e53e472a183dfa577e2ce2dd3437a9da1a250ffc7062c499608c5cf50dcb",
-  "version": "original"
+  "sha256": "a731fab43ffbc66a61222a00294310fb0654dcddb11be793d7dc173aed6204e5",
+  "version": "v2"
  },
  "EW212": {
   "title": "海雜波 K 分佈重尾與潛艦潛望鏡瞬時截獲攻防（P-8A I3B2 × AN/APY-10）",
   "stamp": "2026-12-23--21",
   "zip": "ew_brief_171_p8a_sea_spike_kdist_periscope_ew.html",
-  "sha256": "ce3652c0bebab56aaf384ed63ce443a730ca95cbaae70faecb4a43a7b3230d1d",
-  "version": "original"
+  "sha256": "9d486725d31a059f8d61ce132f7a2784788da64d458906b3a30d1c29d39ce803",
+  "version": "v2"
  },
  "EW213": {
   "title": "數位 ESM 脈衝去交錯攻防：L3Harris ReconneX、SDIF／CDIF 與 PRI 變換",
   "stamp": "2026-12-23--22",
   "zip": "ew_brief_172_reconnex_pulse_deinterleaving_sdif_pri_ew.html",
-  "sha256": "5d3f0de86a510d16f61023b0195bd6f2715141746a039d8ed4e8ec80e9ed4d29",
-  "version": "original"
+  "sha256": "e961950cf7fa1e95a1dd2e8e6b226c89d2980dfcf11217927d2ab6a8ebb665dd",
+  "version": "v2"
  },
  "EW214": {
   "title": "反砲兵雷達地平線柵欄、阻力修正彈道反推與電戰存活攻防（2026 丹麥 Saab Arthur D）",
@@ -1519,580 +1519,83 @@
   "version": "v2"
  },
  "EW218": {
-  "title": "超寬頻相控陣「波束斜視」與微波光子真實時間延遲（Photonic TTD）",
-  "stamp": "2026-12-21--00",
-  "zip": "ew_brief_102_photonic_ttd_beam_squint_ew.html",
-  "sha256": "55500a15e17578474a289795abfbad3ad7180fa2d1981d9a40450fa4e735bbe5",
-  "version": "original"
- },
- "EW219": {
-  "title": "正交時頻空間（OTFS）與延遲—都卜勒域電戰攻防",
-  "stamp": "2026-12-21--02",
-  "zip": "ew_brief_103_otfs_delay_doppler_jamming_ew.html",
-  "sha256": "866ac15679ca60dca76dfdd87573a9f55d3add0f1b7b2569175b1f0ac8e8e8fc",
-  "version": "original"
- },
- "EW220": {
-  "title": "壓縮感知寬頻電戰接收機與稀疏度破壞干擾（MWC 次奈奎斯特 × 相變崩潰攻防）",
-  "stamp": "2026-12-21--02",
-  "zip": "ew_brief_104_compressive_sensing_mwc_ew.html",
-  "sha256": "4e091d88ebdb071c5865d71c43693293e72182a65b42870301306ee66dce7fdc",
-  "version": "original"
- },
- "EW221": {
-  "title": "分數階傅立葉變換（FrFT）與時頻分析：雜訊底層下的 LPI 調頻雷達與無人機 Chirp 鏈路攔截",
-  "stamp": "2026-12-21--03",
-  "zip": "ew_brief_105_frft_wvd_lpi_chirp_ew.html",
-  "sha256": "2cea8f767f6102da0f9265e5c0fee2d8ac5634c098bbaec5e356482d6ff62382",
-  "version": "original"
- },
- "EW222": {
-  "title": "共頻重疊訊號盲源分離（BSS／ICA）：白化、負熵最大化與密集頻譜攻防",
-  "stamp": "2026-12-21--04",
-  "zip": "ew_brief_106_blind_source_separation_ica_ew.html",
-  "sha256": "b9a17bfd2bb9c22665231ac746907fdd5d182a9e9aca3e79afee10c0c54c619b",
-  "version": "original"
- },
- "EW223": {
-  "title": "循環平穩訊號處理與頻譜相關函數（SCF）：突破 SNR 牆盲抓 LPI 隱匿鏈路",
-  "stamp": "2026-12-21--05",
-  "zip": "ew_brief_107_cyclostationary_scf_lpi_ew.html",
-  "sha256": "3556c26efc380497aae1088405642f1b0242ba5a59603e5a063341b0c48d8665",
-  "version": "original"
- },
- "EW224": {
-  "title": "AESA 數位移相器量化旁瓣、Ruze 誤差極限與空間相位抖動抗電戰偵測",
-  "stamp": "2026-12-21--06",
-  "zip": "ew_brief_108_aesa_quantization_lobes_dithering_ew.html",
-  "sha256": "e85fb95723655857baa1c478c83735c6654acb887ff46916e960ef74c0d93f15",
-  "version": "original"
- },
- "EW225": {
-  "title": "寬頻 GaN 電戰功放非線性失真（IMD3／OIP3）與數位預失真（DPD）攻防",
-  "stamp": "2026-12-21--07",
-  "zip": "ew_brief_109_gan_pa_imd3_dpd_ew.html",
-  "sha256": "472df25e8c8a19942f0f60daedbde05fbaaa171c69f7cabf8608ef1caf41f03a",
-  "version": "original"
- },
- "EW226": {
-  "title": "多基線相位干涉儀與超解析度測向（MUSIC／前後向空間平滑抗同調多路徑）",
-  "stamp": "2026-12-21--09",
-  "zip": "ew_brief_110_music_interferometer_spatial_smoothing_ew.html",
-  "sha256": "f10214fd41dd40d91e70cc2cf76c3b8c35388d54dcbd26a2b29c248a8d7e6ea4",
-  "version": "original"
- },
- "EW227": {
-  "title": "協議感知電戰與 RF 網路接管（前導碼狙擊 × 捕獲效應 × 2026 JIATF-401）",
-  "stamp": "2026-12-21--09",
-  "zip": "ew_brief_111_protocol_aware_cyber_ew_takeover.html",
-  "sha256": "a596d9d78d6f1426cab724d58759f7980ec7a49dc7d97643a5a7c623569370c2",
-  "version": "original"
- },
- "EW228": {
-  "title": "追蹤級電戰與互動多模型濾波（IMM-Kalman / JPDA）攻防",
-  "stamp": "2026-12-21--10",
-  "zip": "ew_brief_112_imm_kalman_jpda_track_ew.html",
-  "sha256": "b153ee09c5c82f4d0d50bddf5d2eeb0eb55ab679c5251d28edc874f6b8ea4236",
-  "version": "original"
- },
- "EW229": {
-  "title": "雷達模糊函數（WAF）、脈衝壓縮編碼與失配濾波抗旁瓣攻防",
-  "stamp": "2026-12-21--11",
-  "zip": "ew_brief_113_ambiguity_function_mismatched_filter_ew.html",
-  "sha256": "05e40b802c8ad546d3cc796988e78b783e241efe8e569b7f9d8426c7e5e6ca96",
-  "version": "original"
- },
- "EW230": {
-  "title": "時間反演電磁波聚焦與多徑超解析攻防（TRM × DORT × 物理層反截獲）",
-  "stamp": "2026-12-21--12",
-  "zip": "ew_brief_114_time_reversal_multipath_focusing_ew.html",
-  "sha256": "7f0f8d9126970b7e4b7897021008b6a8877c2a09338200a7f1d170f31dba2d86",
-  "version": "original"
- },
- "EW231": {
-  "title": "4D 時間調變陣列（TMA）與次奈秒 RF 切換攻防",
-  "stamp": "2026-12-21--14",
-  "zip": "ew_brief_115_time_modulated_4d_array_ew.html",
-  "sha256": "4c40235854836af89eb557c50f2e893a25348c7e6fb2e3a0fb75a91ee18190d6",
-  "version": "original"
- },
- "EW232": {
-  "title": "雷達旁瓣消隱（SLB）與保護通道盲區攻防（Maisel 邏輯 × SLC／GLRT 破局）",
-  "stamp": "2026-12-21--15",
-  "zip": "ew_brief_116_sidelobe_blanking_guard_channel_ew.html",
-  "sha256": "690c0d0f1f0cd4ff6ed1dbddbfb20e6bac9f0a98667f0345c299e08cbb996b52",
-  "version": "original"
- },
- "EW233": {
-  "title": "諧波雷達與非線性結點偵測（2f₀ 半導體 PN 結 × 3f₀ 鏽蝕判別 × 1/R⁶ 距離牆）",
-  "stamp": "2026-12-21--15",
-  "zip": "ew_brief_117_harmonic_radar_nljd_semiconductor_ew.html",
-  "sha256": "b06c009353a28f3676ec7001f3009bae4673ad4534753f6212472e347178e090",
-  "version": "original"
- },
- "EW234": {
-  "title": "惡意智慧超表面（Malicious RIS／Disco IRS）零輻射被動干擾與空間狙擊",
-  "stamp": "2026-12-21--16",
-  "zip": "ew_brief_118_malicious_ris_disco_irs_passive_jamming_ew.html",
-  "sha256": "e16f6b164e24e7da4e9b9759935de07f013b5bdc9d3ea8aaf7ddac403cebb131",
-  "version": "original"
- },
- "EW235": {
-  "title": "逆向反射陣列（Van Atta × 相位共軛 Pon Array）與雙基地反制",
-  "stamp": "2026-12-21--17",
-  "zip": "ew_brief_119_retrodirective_van_atta_pon_ew.html",
-  "sha256": "092cd33b88c8f73de30c828a91dd875de1c0d6d581dce2435585cff703ada6d3",
-  "version": "original"
- },
- "EW236": {
-  "title": "第五代成像紅外尋標器與 ROIC 捲簾條紋干擾（EA-18G × AIM-9X × QCL 脈衝編碼）",
-  "stamp": "2026-12-21--18",
-  "zip": "ew_brief_120_roic_banding_qcl_iir_seeker_ew.html",
-  "sha256": "5e5260e85429936fe517c610b00308fe040c3af83f192607bfc0ebad38e54af7",
-  "version": "original"
- },
- "EW237": {
-  "title": "自適應陣列 MVDR 訊號自消與對角載入抗干擾（Self-Nulling & Diagonal Loading RAB）",
-  "stamp": "2026-12-21--19",
-  "zip": "ew_brief_121_mvdr_self_nulling_diagonal_loading_ew.html",
-  "sha256": "bc69bc5e69c2236f2bd7c3821a8f5e7af3fce40bb2a7005e4941f9a0b01bcfa5",
-  "version": "original"
- },
- "EW238": {
-  "title": "零射頻（Zero-RF）反光纖無人機被動聲學陣列與 GCC-PHAT 定位",
-  "stamp": "2026-12-21--20",
-  "zip": "ew_brief_122_zero_rf_acoustic_bpf_gcc_phat_cuas.html",
-  "sha256": "c875d816f6bc6eb721229861e91acfb9adc95e2cd0edcf559a856c94b6d3b380",
-  "version": "original"
- },
- "EW239": {
-  "title": "正交極化干擾（XPJ）、康登旁瓣與單脈衝尋標器極化攻防",
-  "stamp": "2026-12-21--21",
-  "zip": "ew_brief_123_cross_polarization_jamming_condon_lobes_ew.html",
-  "sha256": "94339e789ecac7d70d79406ead184f5f4087daa3685d258cc7dddc7b8211ef19",
-  "version": "original"
- },
- "EW240": {
-  "title": "GNSS 同步牽引欺騙（Lift-Off）與相關峰歪斜偵測（SQM）",
-  "stamp": "2026-12-21--22",
-  "zip": "ew_brief_124_gnss_lift_off_spoofing_sqm_ew.html",
-  "sha256": "209482796a70e70c08a0c4e9103a7c62a7396b7ff842775d921240ea6b8d25e9",
-  "version": "original"
- },
- "EW241": {
-  "title": "互易混頻與本振相噪阻塞（Reciprocal Mixing & LO Phase Noise EW）",
-  "stamp": "2026-12-21--23",
-  "zip": "ew_brief_125_reciprocal_mixing_phase_noise_blocking_ew.html",
-  "sha256": "053654d52fab7b580db2d33ab8cfb9508e6a39014bbdaea7137eb5c660e92187",
-  "version": "original"
- },
- "EW242": {
-  "title": "對流層波導超視距 GNSS 干擾與折射率 M 剖面物理",
-  "stamp": "2026-12-22--00",
-  "zip": "ew_brief_126_tropospheric_ducting_gnss_m_profile_ew.html",
-  "sha256": "c53cef740a575ccd04a5fc018d7337f7f4caf5ddee94ca9b88299285f266e83c",
-  "version": "original"
- },
- "EW243": {
-  "title": "PIN 二極體限幅器「尖峰洩漏」與載子壽命恢復死區攻防",
-  "stamp": "2026-12-22--01",
-  "zip": "ew_brief_127_pin_limiter_spike_leakage_recovery_ew.html",
-  "sha256": "3f66142eeb780aa77b7dd6465673ec3731e0142fcf768df14366d39fd29285b1",
-  "version": "original"
- },
- "EW244": {
-  "title": "步進頻率合成寬頻雷達（SFW / HRRP）速度散焦與隨機跳步抗干擾",
-  "stamp": "2026-12-22--03",
-  "zip": "ew_brief_128_stepped_freq_hrrp_defocusing_ew.html",
-  "sha256": "ec78f13da8da7c81dd39dbdaa66264681bd1136ca2eb8065eea6fc3aedfaf03c",
-  "version": "original"
- },
- "EW245": {
-  "title": "射頻硬體在迴路（RF-HILS）閉環電戰驗證：暗室靜區與三喇叭角合成",
-  "stamp": "2026-12-22--03",
-  "zip": "ew_brief_129_rf_hils_closed_loop_anechoic_ew.html",
-  "sha256": "0f667c48dd404ccf164e9cf984ce52558009b12867c0ed32053085d9153813fe",
-  "version": "original"
- },
- "EW246": {
-  "title": "移動電戰車「鏽蝕螺栓效應」與被動互調（PIM）自盲攻防",
-  "stamp": "2026-12-22--04",
-  "zip": "ew_brief_130_passive_intermodulation_rusty_bolt_ew.html",
-  "sha256": "e6fbdeab301aafb7380c0bf9d84c029a0cc126cc62393c29013ecd6c7d85625a",
-  "version": "original"
- },
- "EW247": {
-  "title": "正交解調 I/Q 不平衡與鏡像鬼影攻防（Viper Shield × ReconneX 寬頻盲校準）",
-  "stamp": "2026-12-22--05",
-  "zip": "ew_brief_131_iq_imbalance_image_rejection_ew.html",
-  "sha256": "20559afdd9e90afcb5fc506c01cfd4cb1303c8706d8940fd0c77834b43ab06b7",
-  "version": "original"
- },
- "EW248": {
-  "title": "OFDM 導頻與同步信號「精準斬首干擾」與 AI 原生無導頻波形攻防",
-  "stamp": "2026-12-22--06",
-  "zip": "ew_brief_132_ofdm_pilot_sync_surgical_jamming_ew.html",
-  "sha256": "306175150b5cc011a094dd61eaa301ee49d96906ac319068394db58d663bf45d",
-  "version": "original"
- },
- "EW249": {
-  "title": "都市繞射陰影、菲涅爾區阻斷與近距防空電戰鏈路破局（ITU-R P.526 × 扎波羅熱實戰）",
-  "stamp": "2026-12-22--07",
-  "zip": "ew_brief_133_urban_diffraction_fresnel_ew.html",
-  "sha256": "c3c36b824c4e4c7fcacbf78584d79c90b64f1e1b276c41689a7cade7f7300bc4",
-  "version": "original"
- },
- "EW250": {
-  "title": "方向調變（DM）與零空間人工雜訊（AN）：空中攪碎旁瓣星座圖的實體層安全攻防",
-  "stamp": "2026-12-22--08",
-  "zip": "ew_brief_134_directional_modulation_an_pls_ew.html",
-  "sha256": "46d81ef8873d608630e2265f91371ccd571f2e30e607ca7cabb22c3cf9a4802a",
-  "version": "original"
- },
- "EW251": {
-  "title": "地面導航信標（Ariadna）雙曲線定位、+60 dB 鏈路優勢與反信標電戰",
-  "stamp": "2026-12-22--09",
-  "zip": "ew_brief_135_terrestrial_beacon_tdoa_gdop_ew.html",
-  "sha256": "f7cfc6e0f9b99d1daa3ed88556d6a2e6af07782a5478cd08c01710fa8dbd2c15",
-  "version": "original"
- },
- "EW252": {
-  "title": "開集未知輻射源偵測（OOD）與「單日多更」認知電戰重編程",
-  "stamp": "2026-12-22--10",
-  "zip": "ew_brief_136_open_set_ood_rapid_mdf_ew.html",
-  "sha256": "fad1249ba528234b32dde31ba70a422596dc24fafee271d8607a0ceb2a2be14e",
-  "version": "original"
- },
- "EW253": {
-  "title": "盲適應性恆模波束成形（CMA／LSCMA）與恆模捕獲效應攻防",
-  "stamp": "2026-12-22--11",
-  "zip": "ew_brief_137_cma_blind_beamforming_capture_ew.html",
-  "sha256": "73a58285779593f726e8a8046ae0b7f9b8b38ec5fe30947788e3612c862d2a49",
-  "version": "original"
- },
- "EW254": {
-  "title": "緊湊電戰測向陣列的互耦失真與盲校準（MCM × Friedlander–Weiss）",
-  "stamp": "2026-12-22--13",
-  "zip": "ew_brief_138_array_mutual_coupling_blind_calibration_ew.html",
-  "sha256": "7db426389954dbca7598300fe5ea45b128a32120051316f5149a35cca6e99f2d",
-  "version": "original"
- },
- "EW255": {
-  "title": "掠海飛彈雷達高度計（4.2–4.4 GHz RadAlt）欺騙干擾與 LPI 抗干擾攻防",
-  "stamp": "2026-12-22--13",
-  "zip": "ew_brief_139_radalt_sea_skimming_agpo_ew.html",
-  "sha256": "d5ef09cba7d82bef66e91b1ba0795330012a1299cb8dee5b685ecd82c5427f16",
-  "version": "original"
- },
- "EW256": {
-  "title": "AESA 掃描損耗、柵瓣陷阱與斜盤寬視場攻防（Gripen E Raven ES-05 ±100°）",
-  "stamp": "2026-12-22--14",
-  "zip": "ew_brief_140_aesa_scan_loss_swashplate_grating_ew.html",
-  "sha256": "1bf0e86906730430d3f49f562d04a411c55542b0a76b78a9a998eab0544af9e9",
-  "version": "original"
- },
- "EW257": {
-  "title": "多倍頻程超寬頻電戰前端的二階互調（IMD2）陷阱與次倍頻程預選濾波陣列",
-  "stamp": "2026-12-22--15",
-  "zip": "ew_brief_141_multi_octave_imd2_suboctave_preselector_ew.html",
-  "sha256": "f7292cbbb1198be0a409775ccfc7707c0a162462c4bd8bdc8d13fb8dfeeadcf2",
-  "version": "original"
- },
- "EW258": {
-  "title": "羅特曼透鏡（Rotman Lens）被動多波束電戰陣列：三焦點真時間延遲、離軸像差與虛擬埠反射攻防",
-  "stamp": "2026-12-22--17",
-  "zip": "ew_brief_142_rotman_lens_multibeam_aberration_ew.html",
-  "sha256": "83af2668ae5fd7434b867de3ebefcd7dcb79a6d4fe6b2b5f3f6a4957c0f94011",
-  "version": "original"
- },
- "EW259": {
-  "title": "相干旁瓣對消器（CSLC）自由度飽和與寬頻延遲失配攻防",
-  "stamp": "2026-12-22--17",
-  "zip": "ew_brief_143_cslc_dof_dispersion_ew.html",
-  "sha256": "8cfa697b990fa89d7c71ce8960540ed2041cbb00d6fe66d6ce210829e0edf9be",
-  "version": "original"
- },
- "EW260": {
-  "title": "目標 RCS 統計起伏（Swerling I–IV）與頻率捷變去相關攻防",
-  "stamp": "2026-12-22--18",
-  "zip": "ew_brief_144_swerling_rcs_freq_agility_ew.html",
-  "sha256": "14a6a2bb86b34ccc97edd795b8add41f63b32649918cc0af863a77c7cc7fd9ab",
-  "version": "original"
- },
- "EW261": {
-  "title": "長時相干積累與 Keystone 變換：反匿蹤／極音速雷達距離走動校正與電戰攻防",
-  "stamp": "2026-12-22--19",
-  "zip": "ew_brief_145_keystone_ltci_range_migration_ew.html",
-  "sha256": "75a98f788e9cd58ce15eb4fff3b86fc545661faf88088f600e0da3d7b1d48cec",
-  "version": "original"
- },
- "EW262": {
-  "title": "貓眼效應主動雷射偵搜與光電眩盲（反射頻靜默光流無人機攻防）",
-  "stamp": "2026-12-22--20",
-  "zip": "ew_brief_146_cats_eye_laser_counter_optics_ew.html",
-  "sha256": "cb24e4e21e83d6f9e863641f7242511fa1551287e6f94f3c6ddcc71ce3672959",
-  "version": "original"
- },
- "EW263": {
-  "title": "天線罩瞄準線誤差斜率（RES）與主動雷達飛彈寄生姿態迴路攻防",
-  "stamp": "2026-12-22--21",
-  "zip": "ew_brief_147_radome_boresight_error_slope_ew.html",
-  "sha256": "ef0d85ee38715e74a470c866ee817dfcc566e67ee64fd71fc4b2e3a8b04d0e95",
-  "version": "original"
- },
- "EW264": {
-  "title": "背包式超短脈衝雷射光電反制：克爾成絲、超連續白光譜與非線性光限幅攻防",
-  "stamp": "2026-12-22--22",
-  "zip": "ew_brief_148_uspl_kerr_supercontinuum_eo_ew.html",
-  "sha256": "79bb837d310865eab35dc4bd7b2e6b5bd2b033ae421f6e73ef9637f2439389be",
-  "version": "original"
- },
- "EW265": {
-  "title": "時間交錯式 ADC（TI-ADC）失配雜散與超寬頻直採電戰接收機盲校準攻防",
-  "stamp": "2026-12-22--23",
-  "zip": "ew_brief_149_ti_adc_interleaving_spurs_ew.html",
-  "sha256": "ad62138ba6215e8ec07194c1e19b3728c72e255bf07393117f741b8454429d0c",
-  "version": "original"
- },
- "EW266": {
-  "title": "艦載多基線相位干涉儀（BLI）解模糊與 TDOA 混合測向攻防",
-  "stamp": "2026-12-23--01",
-  "zip": "ew_brief_150_shipboard_bli_tdoa_ambiguity_ew.html",
-  "sha256": "2bd46bc79f4a5b0e6d982cb80481cc6ab8faafca0691341aecbab2f9201c5d96",
-  "version": "original"
- },
- "EW267": {
-  "title": "先追蹤再偵測（TBD）與動態規劃／霍夫變換：從雜訊干擾中撈出 3 dB 匿蹤無人機蜂群",
-  "stamp": "2026-12-23--01",
-  "zip": "ew_brief_151_tbd_dp_hough_dim_swarm_ew.html",
-  "sha256": "360ac65b5deeb00d24b02a3375dd6c38970d159671cb1e3226cdc1a31ba8a449",
-  "version": "original"
- },
- "EW268": {
-  "title": "雷達目標閃爍效應（Glint）與艦載 Shakti 質心誘騙攻防",
-  "stamp": "2026-12-23--02",
-  "zip": "ew_brief_152_radar_glint_shakti_centroid_ew.html",
-  "sha256": "b48b3bc6d1100b5bcf733f912cb5ea374085dac9a625e1e704c01a2f260a0258",
-  "version": "original"
- },
- "EW269": {
-  "title": "低軌衛星（LEO）S 曲線都卜勒追蹤與星地可逆干擾攻防",
-  "stamp": "2026-12-23--03",
-  "zip": "ew_brief_153_leo_reversible_doppler_nulling_ew.html",
-  "sha256": "3f4a85a55975bdfc193e9788d9e8958550b5e9ea17df5daebbad683bef1d2954",
-  "version": "original"
- },
- "EW270": {
-  "title": "圓錐掃描、隱蔽 COSRO 與反增益／掃頻方波角度欺騙",
-  "stamp": "2026-12-23--04",
-  "zip": "ew_brief_154_conical_scan_cosro_ssw_ew.html",
-  "sha256": "583b296ba6e8001d6cc9fd223ca4c33120d0c05df88e26c6c058160ee0b333ed",
-  "version": "original"
- },
- "EW271": {
-  "title": "行進間車載反無人機雷達的本車運動雜波展寬與跨模態電戰融合",
-  "stamp": "2026-12-23--05",
-  "zip": "ew_brief_155_otm_cuas_ego_motion_clutter_ew.html",
-  "sha256": "563a33bf04a3153b0884fcc7bf8ca4502b845096660c20bcfad20f25bf9275d0",
-  "version": "original"
- },
- "EW272": {
-  "title": "微波遮蔽干擾絲（MOC）吸收隱身物理與反艦尋標器攻防",
-  "stamp": "2026-12-23--06",
-  "zip": "ew_brief_156_microwave_obscurant_chaff_ew.html",
-  "sha256": "07f8f37a5fc71396af49bbbd848b1cf5297b473087f103b71cfc510b16e61ac7",
-  "version": "original"
- },
- "EW273": {
-  "title": "分散式里德伯量子射頻感測網（DRYNET）：光纖相干分發與零互耦次波長測向",
-  "stamp": "2026-12-23--07",
-  "zip": "ew_brief_157_drynet_distributed_rydberg_array_ew.html",
-  "sha256": "dda4048064febfb3358e8f0bb7a8b35e5bcf7ba21683afbe889bd06a0474124f",
-  "version": "original"
- },
- "EW274": {
-  "title": "多相編碼與科斯塔斯跳頻雷達（Polyphase P4 × Costas LPI）",
-  "stamp": "2026-12-23--08",
-  "zip": "ew_brief_158_polyphase_p4_costas_lpi_ew.html",
-  "sha256": "1642368e64babf7efcb8b5dab4e25b72838adfe5be3d85ae1da3806935f9a28f",
-  "version": "original"
- },
- "EW275": {
-  "title": "掃描對掃描截獲機率（Scan-on-Scan POI）與週期鎖死陷阱",
-  "stamp": "2026-12-23--09",
-  "zip": "ew_brief_159_scan_on_scan_poi_window_ew.html",
-  "sha256": "3b1dc56f3a57ad5c621d35f86f33f0481eb14069560184d45f19ed0ee9e13643",
-  "version": "original"
- },
- "EW276": {
-  "title": "數位通道化接收機與多相濾波器組（PFB）：100% POI 與 80 dB 動態範圍破解高密度戰場脈衝",
-  "stamp": "2026-12-23--10",
-  "zip": "ew_brief_160_pfb_digital_channelizer_esm_ew.html",
-  "sha256": "b5abacde3c5167e2210ac549f7aa1f1fe2a37ff7169803cbbdde7a9010dd6490",
-  "version": "original"
- },
- "EW277": {
-  "title": "狄克-菲克斯（Dicke-Fix）寬限窄接收機：反直覺抗掃頻振鈴與硬限幅捕獲攻防",
-  "stamp": "2026-12-23--12",
-  "zip": "ew_brief_161_dicke_fix_limiter_cfar_ew.html",
-  "sha256": "6aab8e7897d0d3e1c1ef2dd7f5dab2e1d8513049ac41199e3f24c71c52c33ce1",
-  "version": "original"
- },
- "EW278": {
-  "title": "接收機自動增益控制（AGC）俘獲與泵浦攻擊：低佔空比致盲、IAGC 與對數接收機抗飽和攻防",
-  "stamp": "2026-12-23--12",
-  "zip": "ew_brief_162_agc_pumping_capture_iagc_ew.html",
-  "sha256": "5cbe62c1af43f7dc512632244b76334a3a6327634b9cff31eaa517d3920bf8e3",
-  "version": "original"
- },
- "EW279": {
-  "title": "純方位目標運動分析（BOTMA）與載台機動可觀測性（靜默 ESM 被動測距攻防）",
-  "stamp": "2026-12-23--13",
-  "zip": "ew_brief_163_botma_passive_ranging_observability_ew.html",
-  "sha256": "85b8485c3364ad712b17e01b397f499d3dcc42002e21694ac38e2c88b4b928d3",
-  "version": "original"
- },
- "EW280": {
-  "title": "線性調頻雷達「距離—都卜勒耦合」與 DRFM 頻移超前假目標攻防",
-  "stamp": "2026-12-23--14",
-  "zip": "ew_brief_164_lfm_range_doppler_coupling_sfj_ew.html",
-  "sha256": "19591e4cfe0429885a41b8f9415044c7a6cab87f69d200884c4fceb6037f3134",
-  "version": "original"
- },
- "EW281": {
-  "title": "距離相關效應（Range Correlation）與雜波下能見度（SCV）極限：機載震動相位雜訊與光電振盪器（OEO）攻防",
-  "stamp": "2026-12-23--15",
-  "zip": "ew_brief_165_range_correlation_scv_oeo_ew.html",
-  "sha256": "bd0e4f70fb3b42227a74e8fe4f2059bc194fa721ecc7a2dcf7ad1faeb767487d",
-  "version": "original"
- },
- "EW282": {
-  "title": "CRPA 抗干擾陣列的「群延遲與載波相位偏差」陷阱：STAP 非線性相位歪斜與共軛對稱無失真調零",
-  "stamp": "2026-12-23--16",
-  "zip": "ew_brief_166_crpa_stap_group_delay_bias_ew.html",
-  "sha256": "edb14eb2ef6c385ed8827434e35edfa583b89e90fcc4aa8b2c46392e005185bc",
-  "version": "original"
- },
- "EW283": {
-  "title": "艦隊級雷達指紋共享的隱形殺手：次取樣相干脈衝對齊、跨接收機域偏移與開放集拒止攻防",
-  "stamp": "2026-12-23--17",
-  "zip": "ew_brief_167_sub_sample_sei_cross_receiver_domain_shift_ew.html",
-  "sha256": "4676ade980520972aa6891ed925201c3ff232a6000b0886eee47f5a8bcfc61b7",
-  "version": "original"
- },
- "EW284": {
-  "title": "多干擾機測向交會「幽靈目標」爆發與 S-D 分配去鬼影（LOB Ghosting × Deghosting）",
-  "stamp": "2026-12-23--18",
-  "zip": "ew_brief_168_lob_ghost_deghosting_sd_assignment_ew.html",
-  "sha256": "2686fbb1a62c568430f56425c2552de60e9791ff5c17069289afe6a2bf83383a",
-  "version": "original"
- },
- "EW285": {
-  "title": "量子照明雷達（Quantum Illumination）破隱身迷思與 +6 dB 量子極限",
-  "stamp": "2026-12-23--19",
-  "zip": "ew_brief_169_quantum_illumination_radar_6db_limit_ew.html",
-  "sha256": "84d7bbb04b9c41f3cfcd6e43089187360e18e8fcc3545452951181c10d4a01a9",
-  "version": "original"
- },
- "EW286": {
-  "title": "SMArt 155 末敏彈與 94 GHz 被動毫米波輻射計冷天空反射攻防",
-  "stamp": "2026-12-23--20",
-  "zip": "ew_brief_170_smart155_mmw_radiometer_cold_sky_ew.html",
-  "sha256": "a731fab43ffbc66a61222a00294310fb0654dcddb11be793d7dc173aed6204e5",
-  "version": "original"
- },
- "EW287": {
-  "title": "海雜波 K 分佈重尾與潛艦潛望鏡瞬時截獲攻防（P-8A I3B2 × AN/APY-10）",
-  "stamp": "2026-12-23--21",
-  "zip": "ew_brief_171_p8a_sea_spike_kdist_periscope_ew.html",
-  "sha256": "9d486725d31a059f8d61ce132f7a2784788da64d458906b3a30d1c29d39ce803",
-  "version": "original"
- },
- "EW288": {
-  "title": "數位 ESM 脈衝去交錯攻防：L3Harris ReconneX、SDIF／CDIF 與 PRI 變換",
-  "stamp": "2026-12-23--22",
-  "zip": "ew_brief_172_reconnex_pulse_deinterleaving_sdif_pri_ew.html",
-  "sha256": "e961950cf7fa1e95a1dd2e8e6b226c89d2980dfcf11217927d2ab6a8ebb665dd",
-  "version": "original"
- },
- "EW289": {
   "title": "無參考通道星鏈被動雷達（RaDICAL）：確定性多頻抖動、球面波口徑編碼與 QR 字典匹配攻防",
   "stamp": "2026-12-24--03",
   "zip": "ew_brief_177_starlink_radical_reference_free_pbr_ew.html",
   "sha256": "d530d49fd5b451a0c85d1e948574346e76a83af55b05a054bf23099b6a1387bd",
   "version": "v2"
  },
- "EW290": {
+ "EW219": {
   "title": "IRST 被動引導 × PCRLB 認知 LPI 靜默發射管理（2026 KIZILELMA × MURAD 100-A）",
   "stamp": "2026-12-24--04",
   "zip": "ew_brief_178_kizilelma_pcrlb_irst_emcon_ew.html",
   "sha256": "adc0ee0bc3fae5311589197cfe5ab4b31899f53da50e5bf46cadac92dafa4a6d",
   "version": "v2"
  },
- "EW291": {
+ "EW220": {
   "title": "單兵背負式電戰的物理死線：朱－哈靈頓電小天線極限、雙路徑 1/R⁴ 衰減與車載轉接套件",
   "stamp": "2026-12-24--05",
   "zip": "ew_brief_179_manpack_chu_limit_two_ray_ew.html",
   "sha256": "46324d7b0e093e4b7e0c92bd299bb839c5ecded0c21e1368e3ae0237956eb913",
   "version": "v2"
  },
- "EW292": {
+ "EW221": {
   "title": "戰術 MIMO 網狀網路空間零點與自由度博弈（SVD 零空間投影 × 2026 美陸軍歐洲頻譜實測）",
   "stamp": "2026-12-24--07",
   "zip": "ew_brief_180_mimo_manet_svd_nulling_ew.html",
   "sha256": "3d0a30d50ebcde9d33090e48c98554f9d035e11cb68527c4d8bc9e91a4318265",
   "version": "v2"
  },
- "EW293": {
+ "EW222": {
   "title": "超寬頻穿林雷達（UWB FOPEN SAR）與低頻電磁穿透電戰",
   "stamp": "2026-12-24--08",
   "zip": "ew_brief_181_uwb_fopen_foliage_penetration_ew.html",
   "sha256": "f61041cdd94129b25a6db2ddf76ed1940fcd72803b772164654d812d9b938259",
   "version": "v2"
  },
- "EW294": {
+ "EW223": {
   "title": "鑽石光導半導體開關（Diamond PCSS）與軟體定義高功率微波陣列",
   "stamp": "2026-12-24--09",
   "zip": "ew_brief_182_diamond_pcss_software_hpm_ew.html",
   "sha256": "df62914a6ab763be9968be1d5f8af145a0e5eeadb062d399d8dd48e59b22be8b",
   "version": "v2"
  },
- "EW295": {
+ "EW224": {
   "title": "低軌定位授時（LEO-PNT）極端都卜勒變化率攻防與三階鎖相追蹤",
   "stamp": "2026-12-24--09",
   "zip": "ew_brief_183_leo_pnt_doppler_rate_ew.html",
   "sha256": "bde0ddd0c6016379dfbcc09cc4aaad8e8e3486059e5db84c34652e1a42a469e2",
   "version": "v2"
  },
- "EW296": {
+ "EW225": {
   "title": "流星餘跡通訊（MBC）與 VHF 可重構智慧表面（RIS）抗干擾鏈路",
   "stamp": "2026-12-24--10",
   "zip": "ew_brief_184_meteor_burst_lpi_ris_ew.html",
   "sha256": "ee05d830d9e572aa537297f82732d40f4230c796113193d705f3ce8d0602d360",
   "version": "v2"
  },
- "EW297": {
+ "EW226": {
   "title": "體聲波（BAW）切換濾波器組與跳頻 C 頻相控陣抗阻塞",
   "stamp": "2026-12-24--11",
   "zip": "ew_brief_185_baw_switched_filter_bank_agile_cband_ew.html",
   "sha256": "1a892bde9453c38a5dcf98488b640e43a681909931fb6f93ce359f5c5c5acc5f",
   "version": "v2"
  },
- "EW298": {
+ "EW227": {
   "title": "M-Code BOC(10,5) 副峰誤鎖陷阱（14.6 m 偏置）與無模糊追蹤攻防",
   "stamp": "2026-12-24--12",
   "zip": "ew_brief_186_boc10_5_false_lock_unambiguous_tracking_ew.html",
   "sha256": "0aeedb889b0502570c4335baad236dd3cd30fab67245b0a1f41b5618d310a59c",
   "version": "v2"
  },
- "EW299": {
+ "EW228": {
   "title": "主動相干對消隱身：幅度／相位誤差預算、低頻適配與雙基雷達反殺",
   "stamp": "2026-12-24--13",
   "zip": "ew_brief_187_active_cancellation_rcs_error_budget_ew.html",
   "sha256": "1be890d84c77ecd0913c92756a9aef474deb226148bfb948cd5e558a7266477c",
   "version": "v2"
  },
- "EW300": {
+ "EW229": {
   "title": "VICTS 旋轉連續橫向枝節相控陣與高功率微波反無人機群（Alecto HPM × 雙盤波導物理）",
   "stamp": "2026-12-24--14",
   "zip": "ew_brief_188_victs_rotating_cts_hpm_ew.html",
