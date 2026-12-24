@@ -30,7 +30,7 @@ const seenSet=new Set(store.json('reel_seen',[])),favSet=new Set(store.json('ree
 function saveSet(k,set){store.set(k,JSON.stringify([...set]))}
 let series='',cat='全部',lastY=0,globalSearch=false,readTimer=null,curCtx={},backupCtrl=null,dynLatest='',layout=store.get('reel_layout','grid')==='list'?'list':'grid'
 const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:()=>{series='';globalSearch=false;syncAuthUI();route()}})
-const epUnlocked=id=>canAccessEpisode(authMgr.getUser(),id,typeof ytMap!=='undefined'?ytMap:{})
+const epUnlocked=id=>canAccessEpisode(authMgr.getUser(),id,typeof ytMap!=='undefined'?ytMap:{}),isAdmin=()=>authMgr.getUser()?.role==='admin',isUnpub=id=>!(typeof ytMap!=='undefined'&&ytMap[id])
 function syncDash(){if(typeof renderDashboard==='function')renderDashboard({el:$('dash'),catalog:visibleCatalog(),series,seenSet,favSet,seriesCfg,epSeries,epNum,canAccess:epUnlocked,onOpenBackup:()=>backupCtrl?.open()})}
 function syncHeroLocks(){
  if(typeof syncHeroCta!=='function')return
@@ -41,7 +41,9 @@ function syncHeroLocks(){
 function syncAuthUI(){
  const u=authMgr.getUser(),roleLabel={admin:'管理者',plus:'Plus',basic:'一般'}
  if($('userPill')){$('userPill').hidden=!u;if(u)$('userPill').textContent=`${roleLabel[u.role]||'一般'} · ${u.name}`}
- if($('adminBtn'))$('adminBtn').hidden=!u||u.role!=='admin'
+ if($('adminBtn'))$('adminBtn').hidden=!isAdmin()
+ if($('optUnpub'))$('optUnpub').hidden=!isAdmin()
+ if(!isAdmin()&&$('progress')?.value==='unpub')$('progress').value='all'
  if($('lucky'))$('lucky').hidden=!u
  if($('authBtn')){$('authBtn').hidden=false;$('authBtn').textContent=u?'登出':'🔐 登入'}
 }
@@ -101,6 +103,7 @@ function filter(){
   if(prog==='seen'&&!seenSet.has(r[0]))return false
   if(prog==='unseen'&&seenSet.has(r[0]))return false
   if(prog==='fav'&&!favSet.has(r[0]))return false
+  if(prog==='unpub'&&(!isAdmin()||!isUnpub(r[0])||mediaMode(r)==='page'))return false
   return matchRow(r,q,m)
  }).sort((a,b)=>{
   if(sortBy==='date-desc')return (b[4]||'').localeCompare(a[4]||'')||epNum(b[0])-epNum(a[0])
@@ -124,7 +127,7 @@ function filter(){
   const cover=r[6]?(r[6].poster?'/api/v1/episodes/'+id+'/poster':''):(mMode==='page'?'':id+'.jpg')
   const seen=seenSet.has(id),fav=favSet.has(id),isPort=cCfg.portrait&&mMode!=='page'&&!s,open=epUnlocked(id)
   if(!open)return `<div class="card locked${cardSeries==='EW'?' ew':''}${isPort?' portrait':''}" style="--accent:${cCfg.color}"><div class="card-link" aria-disabled="true"><div class="art ${s||mMode==='page'?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}<span class="lock-overlay">🔒 即將上映</span></div><div class="info"><div class="meta"><div class="meta-top"><span class="ep-id">${id}</span><small>${c}</small></div><div class="meta-sub"><time class="ep-date">${fmtDate(date)}</time><span class="seen-tag">未開放</span></div></div><strong>${t}</strong></div></div><div class="card-foot"><span class="ep-badge">🔒 即將上映</span><span class="lock-hint">Plus 搶先看</span></div></div>`
-  return `<div class="card${cardSeries==='EW'?' ew':''}${isPort?' portrait':''}" style="--accent:${cCfg.color}"><a class="card-link" href="#${id}"><div class="art ${s||mMode==='page'?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}</div><div class="info"><div class="meta"><div class="meta-top"><span class="ep-id">${id}</span><small>${c}</small></div><div class="meta-sub"><time class="ep-date">${fmtDate(date)}</time><span class="seen-tag${seen?' is-seen':''}">${seen?'✓ 已看':'未看'}</span></div></div><strong>${t}</strong></div></a><div class="card-foot"><span class="ep-badge">${badge}</span><button type="button" class="fav-btn${fav?' on':''}" data-fav="${id}" aria-pressed="${fav}">${fav?'★ 已收藏':'☆ 收藏'}</button></div></div>`
+  return `<div class="card${cardSeries==='EW'?' ew':''}${isPort?' portrait':''}" style="--accent:${cCfg.color}"><a class="card-link" href="#${id}"><div class="art ${s||mMode==='page'?'paper':''}">${s||!cover?art(id):'<img loading="lazy" src="'+cover+'" alt="">'}</div><div class="info"><div class="meta"><div class="meta-top"><span class="ep-id">${id}</span><small>${c}</small></div><div class="meta-sub"><time class="ep-date">${fmtDate(date)}</time><span class="seen-tag${seen?' is-seen':''}">${seen?'✓ 已看':'未看'}</span></div></div><strong>${t}</strong></div></a><div class="card-foot"><span class="foot-tags"><span class="ep-badge">${badge}</span>${isAdmin()&&isUnpub(id)&&mMode!=='page'?'<span class="pub-tag">待發布</span>':''}</span><button type="button" class="fav-btn${fav?' on':''}" data-fav="${id}" aria-pressed="${fav}">${fav?'★ 已收藏':'☆ 收藏'}</button></div></div>`
  }).join('')
  syncDash();syncHeroLocks()
 }
@@ -226,7 +229,7 @@ async function route(){
  return
  }
  const fav=favSet.has(id),seen=seenSet.has(id)
- const intro=`<small>${id}　/　${c}　/　${version(r)}</small><h1>${t}</h1><div class="notice">${live?"上架時間":"原始時段"}　${date.replace('--',' ')} 時</div>`
+ const intro=`<small>${id}　/　${c}　/　${version(r)}${isAdmin()&&!ytId&&hasVideo?'　<span class="pub-tag">待發布</span>':''}</small><h1>${t}</h1><div class="notice">${live?"上架時間":"原始時段"}　${date.replace('--',' ')} 時</div>`
  const topNav=guest?'<a class="btn primary" href="#login">🔐 登入解鎖完整放映室</a>':`<a class="btn back-link" href="#${series}">☷ 回到${name}</a>`
  const guestNote=guest?'<div class="guest-banner">訪客試看模式：目前僅可瀏覽此單集，登入後可解鎖完整放映室。</div>':''
  const stepNav=guest?'':`<div class="nav-pair">${prev?`<a class="btn" href="#${prev[0]}" aria-label="上一集 ${prev[0]}">← ${prev[0]}</a>`:''}${nxt?`<a class="btn" href="#${nxt[0]}" aria-label="下一集 ${nxt[0]}">${nxt[0]} →</a>`:''}</div>`

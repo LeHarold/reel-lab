@@ -182,11 +182,22 @@ assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML
 ctx.location.hash='#CN001';ctx.route()
 assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML.includes('href="#HDA"')&&!elements.view.innerHTML.includes('<video'))
 
-// 4. Admin & Plus users see all active series
+// 4. Admin & Plus users see all active series; only Admin sees 待發布 badge & filter
 vm.runInContext("authMgr.setMockUser({uid:'adm',email:'a@test',name:'Admin',role:'admin',allowedSeries:[],enabled:true})",ctx)
 ctx.location.hash='#CN001';ctx.route()
-assert(elements.adminBtn.hidden===false&&elements.view.innerHTML.includes('CN001.mp4'))
+assert(elements.adminBtn.hidden===false&&elements.optUnpub.hidden===false&&elements.view.innerHTML.includes('CN001.mp4'))
 assert(elements.seriesNav.innerHTML.includes('href="#K"')&&elements.seriesNav.innerHTML.includes('href="#HDA"')&&elements.seriesNav.innerHTML.includes('href="#EW"'))
+ctx.location.hash='#EW059';ctx.route()
+assert(elements.view.innerHTML.includes('待發布'))
+ctx.location.hash='#EW001';ctx.route()
+assert(!elements.view.innerHTML.includes('待發布'))
+ctx.location.hash='#EW';ctx.route()
+elements.progress.value='unpub';ctx.filter()
+assert(elements.cards.innerHTML.includes('EW059')&&elements.cards.innerHTML.includes('待發布')&&!elements.cards.innerHTML.includes('href="#EW001"'))
+elements.progress.value='all';ctx.filter()
+vm.runInContext("authMgr.setMockUser({uid:'p1',email:'p@test',name:'Plus',role:'plus',allowedSeries:[],enabled:true})",ctx)
+ctx.location.hash='#EW059';ctx.route()
+assert(elements.optUnpub.hidden===true&&!elements.view.innerHTML.includes('待發布'))
 
 // Simulated multi-series + video-only (CN001) & page-only (HDA001) checks
 const simEl={},simCtx={document:{getElementById:id=>simEl[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
