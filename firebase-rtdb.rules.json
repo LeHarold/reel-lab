@@ -26,6 +26,22 @@
       "$uid": {
         ".read": "auth != null && auth.uid === $uid"
       }
+    },
+    "userSessions": {
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('enabled').val() !== false",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('enabled').val() !== false",
+        "$sid": {
+          ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (newData.hasChildren(['t']) && newData.child('t').val() === now && $sid.length <= 32))",
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }

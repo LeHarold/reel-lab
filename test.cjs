@@ -172,6 +172,10 @@ ctx.location.hash='#HDA';ctx.route()
 assert(elements.seriesNav.innerHTML.includes('href="#EW"')&&!elements.seriesNav.innerHTML.includes('href="#HDA"'))
 ctx.location.hash='#EW';ctx.route()
 assert(elements.cards.innerHTML.includes('href="#EW001"')&&elements.cards.innerHTML.includes('class="card locked')&&!elements.cards.innerHTML.includes('href="#EW059"'))
+elements.hideLockedBtn.onclick()
+assert(elements.cards.innerHTML.includes('EW001')&&!elements.cards.innerHTML.includes('EW059')&&elements.hideLockedBtn.textContent.includes('已隱藏'))
+elements.hideLockedBtn.onclick()
+assert(elements.cards.innerHTML.includes('EW059'))
 ctx.location.hash='#EW059';ctx.route()
 assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
 ctx.location.hash='#EW059/read';ctx.route()
@@ -217,6 +221,9 @@ ctx.location.hash='#EW';ctx.route()
 elements.progress.value='unpub';ctx.filter()
 assert(elements.cards.innerHTML.includes('EW059')&&elements.cards.innerHTML.includes('待發布')&&!elements.cards.innerHTML.includes('href="#EW001"'))
 elements.progress.value='all';ctx.filter()
+elements.hideLockedBtn.onclick()
+assert(elements.cards.innerHTML.includes('EW001')&&!elements.cards.innerHTML.includes('EW059'))
+elements.hideLockedBtn.onclick()
 vm.runInContext("authMgr.setMockUser({uid:'p1',email:'p@test',name:'Plus',role:'plus',allowedSeries:[],enabled:true})",ctx)
 ctx.location.hash='#EW059';ctx.route()
 assert(elements.optUnpub.hidden===true&&!elements.view.innerHTML.includes('待發布'))
@@ -261,20 +268,30 @@ const stCtl=stCtx.initSiteStats({
 // Auth manager mocked REST checks (signIn remember/session, adminCreateUser)
 const auCalls=[],auStore={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v},removeItem(k){delete this.d[k]}}
 const auSess={d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v},removeItem(k){delete this.d[k]}}
-const auCtx={console,Date,Number,JSON,Array,Object,String,encodeURIComponent,setTimeout,clearTimeout}
+const auCtx={console,Date,Math,Number,JSON,Array,Object,String,encodeURIComponent,parseInt,setTimeout,clearTimeout}
 vm.createContext(auCtx)
 vm.runInContext(read('auth.js'),auCtx)
+const sRes=auCtx.countActiveSessions({a:{t:200000},b:{t:150000},old:{t:10000}},220000,120000,150000)
+assert.deepEqual(sRes.activeKeys,['a','b']);assert.deepEqual(sRes.staleKeys,['old'])
+let sessMode='ok'
 const auMgr=auCtx.createAuthManager({
  config:{apiKey:'k',dbUrl:'https://db.test',authApi:'https://auth.test',tokenApi:'https://tok.test',timeoutMs:5000},
  storage:auStore,
  sessionStore:auSess,
  fetchFn:async(url,opts={})=>{
   auCalls.push([opts.method||'GET',url,opts.body||''])
-  if(url.includes('signInWithPassword'))return {ok:true,text:async()=>JSON.stringify({localId:'adm1',email:'adm@test',idToken:'tokAdm',refreshToken:'refAdm',expiresIn:'3600'})}
-  if(url.endsWith('/users/adm1.json?auth=tokAdm'))return {ok:true,text:async()=>JSON.stringify({email:'adm@test',name:'Admin',role:'admin',enabled:true})}
+  if(url.includes('signInWithPassword')){
+   const uid=opts.body.includes('lim@test')?'lim1':'adm1'
+   return {ok:true,text:async()=>JSON.stringify({localId:uid,email:uid+'@test',idToken:'tok_'+uid,refreshToken:'ref_'+uid,expiresIn:'3600'})}
+  }
+  if(url.endsWith('/users/adm1.json?auth=tok_adm1'))return {ok:true,text:async()=>JSON.stringify({email:'adm@test',name:'Admin',role:'admin',maxSessions:1,enabled:true})}
+  if(url.endsWith('/users/lim1.json?auth=tok_lim1'))return {ok:true,text:async()=>JSON.stringify({email:'lim@test',name:'Lim',role:'plus',maxSessions:sessMode==='allow2'?2:1,enabled:true})}
+  if(url.includes('/userSessions/')&&opts.method==='PUT')return {ok:true,text:async()=>JSON.stringify({t:500000})}
+  if(url.includes('/userSessions/adm1.json'))return {ok:true,text:async()=>JSON.stringify({o1:{t:490000},o2:{t:495000},o3:{t:499000}})}
+  if(url.includes('/userSessions/lim1.json')&&opts.method!=='DELETE')return {ok:true,text:async()=>JSON.stringify({otherDev:{t:490000}})}
+  if(url.endsWith('/userSessions.json?auth=tok_adm1'))return {ok:true,text:async()=>JSON.stringify({adm1:{a:{t:Date.now()}},lim1:{b:{t:Date.now()},c:{t:Date.now()}}})}
   if(url.includes('accounts:signUp'))return {ok:true,text:async()=>JSON.stringify({localId:'new1',email:'new@test'})}
-  if(url.includes('/users/new1.json?auth=tokAdm')&&opts.method==='PUT')return {ok:true,text:async()=>opts.body}
-  if(url.includes('/users/dis1.json'))return {ok:true,text:async()=>JSON.stringify({email:'d@test',role:'basic',enabled:false})}
+  if(url.includes('/users/new1.json?auth=tok_adm1')&&opts.method==='PUT')return {ok:true,text:async()=>opts.body}
   return {ok:true,text:async()=>'null'}
  }
 })
@@ -287,10 +304,20 @@ Promise.all([
   const adm=await auMgr.signIn('adm@test','secret123',true)
   assert.equal(adm.role,'admin')
   assert(auStore.d.reel_auth&&!auSess.d.reel_auth&&auStore.d.reel_last_email==='adm@test')
-  const created=await auMgr.adminCreateUser({email:'new@test',password:'pw123456',name:'Bob',role:'plus',allowedSeries:[]})
-  assert.equal(created.uid,'new1');assert.equal(created.role,'plus')
+  const sCounts=await auMgr.adminListSessions()
+  assert.equal(sCounts.adm1,1);assert.equal(sCounts.lim1,2)
+  await auMgr.adminClearSessions('lim1')
+  assert(auCalls.some(([m,u])=>m==='DELETE'&&u.includes('/userSessions/lim1.json?auth=tok_adm1')))
+  const created=await auMgr.adminCreateUser({email:'new@test',password:'pw123456',name:'Bob',role:'plus',allowedSeries:[],maxSessions:2})
+  assert.equal(created.uid,'new1');assert.equal(created.role,'plus');assert.equal(created.maxSessions,2)
   assert.equal(auMgr.getUser().uid,'adm1')
-  assert(auCalls.some(([m,u])=>m==='PUT'&&u.includes('/users/new1.json?auth=tokAdm')))
+  assert(auCalls.some(([m,u])=>m==='PUT'&&u.includes('/users/new1.json?auth=tok_adm1')))
+  let blockedMsg=''
+  try{await auMgr.signIn('lim@test','secret123',true)}catch(e){blockedMsg=e.message}
+  assert(blockedMsg.includes('同時在線人數已達上限'))
+  sessMode='allow2'
+  const ok2=await auMgr.signIn('lim@test','secret123',true)
+  assert.equal(ok2.uid,'lim1')
  })()
 ]).then(()=>{
  stCtl.stop()

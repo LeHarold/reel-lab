@@ -28,8 +28,8 @@ const store={
 }
 const seenSet=new Set(store.json('reel_seen',[])),favSet=new Set(store.json('reel_favs',[]))
 function saveSet(k,set){store.set(k,JSON.stringify([...set]))}
-let series='',cat='全部',lastY=0,globalSearch=false,readTimer=null,curCtx={},backupCtrl=null,dynLatest='',layout=store.get('reel_layout','grid')==='list'?'list':'grid'
-const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:()=>{series='';globalSearch=false;syncAuthUI();route()}})
+let series='',cat='全部',lastY=0,globalSearch=false,readTimer=null,curCtx={},backupCtrl=null,loginUI=null,dynLatest='',hideLocked=store.get('reel_hide_locked','0')==='1',layout=store.get('reel_layout','grid')==='list'?'list':'grid'
+const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:(u,r)=>{series='';globalSearch=false;syncAuthUI();route();if(!u&&r)loginUI?.setMsg(r,true)}})
 const epUnlocked=id=>canAccessEpisode(authMgr.getUser(),id,typeof ytMap!=='undefined'?ytMap:{}),isAdmin=()=>authMgr.getUser()?.role==='admin',isUnpub=id=>!(typeof ytMap!=='undefined'&&ytMap[id])
 function syncDash(){if(typeof renderDashboard==='function')renderDashboard({el:$('dash'),catalog:visibleCatalog(),series,seenSet,favSet,seriesCfg,epSeries,epNum,canAccess:epUnlocked,onOpenBackup:()=>backupCtrl?.open()})}
 function syncHeroLocks(){
@@ -104,6 +104,7 @@ function filter(){
   if(prog==='unseen'&&seenSet.has(r[0]))return false
   if(prog==='fav'&&!favSet.has(r[0]))return false
   if(prog==='unpub'&&(!isAdmin()||!isUnpub(r[0])||mediaMode(r)==='page'))return false
+  if(hideLocked&&(!epUnlocked(r[0])||(isUnpub(r[0])&&mediaMode(r)!=='page')))return false
   return matchRow(r,q,m)
  }).sort((a,b)=>{
   if(sortBy==='date-desc')return (b[4]||'').localeCompare(a[4]||'')||epNum(b[0])-epNum(a[0])
@@ -147,14 +148,11 @@ if($('layout'))$('layout').onclick=()=>{
  $('cards').className=layout==='list'?'grid list':'grid'
  $('layout').textContent=layout==='list'?'⊞ 卡片':'☰ 清單'
 }
+function syncHideBtn(){if($('hideLockedBtn')){$('hideLockedBtn').textContent=hideLocked?'✓ 已隱藏未上映':'隱藏未上映';$('hideLockedBtn').className=hideLocked?'active':'';$('hideLockedBtn').setAttribute('aria-pressed',String(hideLocked))}}
+syncHideBtn()
+if($('hideLockedBtn'))$('hideLockedBtn').onclick=()=>{hideLocked=!hideLocked;store.set('reel_hide_locked',hideLocked?'1':'0');syncHideBtn();filter()}
 if($('scopeBtn'))$('scopeBtn').onclick=()=>{globalSearch=!globalSearch;$('scopeBtn').textContent=globalSearch?'🌐 全站':'本系列';$('scopeBtn').className=globalSearch?'active':'';$('scopeBtn').setAttribute('aria-pressed',String(globalSearch));filter()}
-$('reset').onclick=()=>{
- $('q').value=''
- if($('kind'))$('kind').selectedIndex=0
- if($('progress'))$('progress').value='all'
- if($('sort')){$('sort').value='id-asc';store.set('reel_sort','id-asc')}
- cat='全部';filter()
-}
+$('reset').onclick=()=>{$('q').value='';if($('kind'))$('kind').selectedIndex=0;if($('progress'))$('progress').value='all';if($('sort')){$('sort').value='id-asc';store.set('reel_sort','id-asc')}cat='全部';filter()}
 $('lucky').onclick=()=>{const pool=visibleCatalog().filter(x=>(globalSearch||epSeries(x[0])===series)&&epUnlocked(x[0])&&mediaMode(x)!=='brief'&&mediaMode(x)!=='excerpt'&&location.hash!=='#'+x[0]);if(pool.length)location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
 const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
 function script(name){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}
@@ -251,7 +249,7 @@ async function route(){
   try{await navigator.clipboard.writeText(location.href);b.textContent='已複製連結'}catch{const u=$('url');u.hidden=false;u.value=location.href;u.select();b.textContent='請複製下方網址'}
  }
 }
-if(typeof initLoginUI==='function')initLoginUI({auth:authMgr,store})
+if(typeof initLoginUI==='function')loginUI=initLoginUI({auth:authMgr,store})
 if(typeof initAdminModal==='function')initAdminModal({auth:authMgr,getSeriesList:()=>typeof seriesList!=='undefined'?seriesList:[]})
 if(typeof initBackupModal==='function')backupCtrl=initBackupModal({store,seenSet,favSet,saveSet,onRestored:()=>{renderTabs();filter()}})
 if(typeof initKeyboardShortcuts==='function')initKeyboardShortcuts({getContext:()=>curCtx})

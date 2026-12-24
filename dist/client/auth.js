@@ -31,16 +31,37 @@ function mapAuthError(raw){
  return map[code]||(raw||'驗證失敗，請稍後再試')
 }
 
+function countActiveSessions(map,nowMs,activeMs=120000,staleMs=150000){
+ const activeKeys=[],staleKeys=[]
+ if(!map||typeof map!=='object')return {activeKeys,staleKeys}
+ for(const [k,v] of Object.entries(map)){
+  const t=v&&typeof v.t==='number'?v.t:NaN
+  if(!Number.isFinite(t))continue
+  const age=nowMs-t
+  if(age<=activeMs&&age>=-60000)activeKeys.push(k)
+  else if(age>staleMs)staleKeys.push(k)
+ }
+ return {activeKeys,staleKeys}
+}
+
 function normalizeProfile(uid,email,raw){
  const p=raw&&typeof raw==='object'?raw:{}
  const role=['admin','plus','basic'].includes(p.role)?p.role:'basic'
  const allowedSeries=Array.isArray(p.allowedSeries)?p.allowedSeries.filter(x=>typeof x==='string'):[]
- return {uid,email:p.email||email||'',name:p.name||(p.email||email||'').split('@')[0]||'會員',role,allowedSeries,enabled:p.enabled!==false}
+ const maxSessions=Math.max(0,parseInt(p.maxSessions,10)||0)
+ return {uid,email:p.email||email||'',name:p.name||(p.email||email||'').split('@')[0]||'會員',role,allowedSeries,maxSessions,enabled:p.enabled!==false}
 }
 
 function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
- const STORE_KEY='reel_auth',EMAIL_KEY='reel_last_email'
- let session=null,mockUser=null,persist=true
+ const STORE_KEY='reel_auth',EMAIL_KEY='reel_last_email',DEV_KEY='reel_dev_id'
+ let session=null,mockUser=null,persist=true,hb=null
+ const getDevId=()=>{
+  let id=''
+  try{id=(storage?.getItem(DEV_KEY)||'').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)}catch(e){console.warn('devId read failed',e)}
+  if(!id){id='d'+Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4);try{storage?.setItem(DEV_KEY,id)}catch(e){console.warn('devId write failed',e)}}
+  return id
+ }
+ const devId=getDevId()
  const rm=(s,k)=>{if(!s)return;try{s.removeItem(k)}catch(e){console.warn('auth storage clear failed',e)}}
  const save=()=>{
   try{
@@ -59,7 +80,7 @@ function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
   }
   return null
  }
- const emit=()=>{if(onChange)onChange(getUser())}
+ const emit=reason=>{if(onChange)onChange(getUser(),reason)}
  const getUser=()=>{
   if(mockUser!==undefined&&mockUser!==null)return mockUser
   return session?.profile||null
@@ -104,8 +125,49 @@ function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
   save()
   return session.idToken
  }
- const signOut=()=>{
-  mockUser=null;session=null;save();emit()
+ const releaseSession=(uid,tok,keepalive=false)=>{
+  if(!uid||!tok||!config?.dbUrl||typeof fetchFn!=='function')return
+  fetchFn(`${config.dbUrl}/userSessions/${encodeURIComponent(uid)}/${encodeURIComponent(devId)}.json?auth=${encodeURIComponent(tok)}`,{method:'DELETE',keepalive}).catch(e=>console.warn('session release failed',e))
+ }
+ const claimSession=async(uid,tok,profile)=>{
+  if(!config?.dbUrl||typeof fetchFn!=='function')return
+  const path=`${config.dbUrl}/userSessions/${encodeURIComponent(uid)}`
+  const res=await reqJson(`${path}/${encodeURIComponent(devId)}.json?auth=${encodeURIComponent(tok)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:{'.sv':'timestamp'}})})
+  const nowMs=typeof res?.t==='number'?res.t:Date.now()
+  const all=await reqJson(`${path}.json?auth=${encodeURIComponent(tok)}`)
+  const {activeKeys,staleKeys}=countActiveSessions(all,nowMs)
+  for(const k of staleKeys.slice(0,5))fetchFn(`${path}/${encodeURIComponent(k)}.json?auth=${encodeURIComponent(tok)}`,{method:'DELETE'}).catch(e=>console.warn('stale session prune failed',e))
+  if(profile.role!=='admin'&&profile.maxSessions>0){
+   const others=activeKeys.filter(k=>k!==devId)
+   if(others.length>=profile.maxSessions){
+    releaseSession(uid,tok,false)
+    throw Error(`此帳號同時在線人數已達上限（最多 ${profile.maxSessions} 人），請先登出其他裝置或稍後再試。`)
+   }
+  }
+ }
+ const onHide=()=>{if(session?.uid&&session?.idToken)releaseSession(session.uid,session.idToken,true)}
+ const stopBeat=()=>{if(hb){clearInterval(hb);hb=null}if(typeof window!=='undefined')window.removeEventListener('pagehide',onHide)}
+ const startBeat=()=>{
+  stopBeat()
+  if(typeof window==='undefined'||typeof setInterval!=='function'||!session||mockUser)return
+  window.addEventListener('pagehide',onHide)
+  hb=setInterval(async()=>{
+   if(!session||mockUser||(typeof document!=='undefined'&&document.hidden))return
+   try{
+    const tok=await getValidToken()
+    const profile=await fetchProfile(session.uid,tok)
+    await claimSession(session.uid,tok,profile)
+    session={...session,profile};save()
+   }catch(e){
+    console.warn('session heartbeat ended',e)
+    signOut(e?.message||'登入狀態已失效，請重新登入。')
+   }
+  },45000)
+ }
+ const signOut=(reason='')=>{
+  stopBeat()
+  if(session?.uid&&session?.idToken)releaseSession(session.uid,session.idToken,false)
+  mockUser=null;session=null;save();emit(reason)
  }
  const restore=async()=>{
   if(!config?.apiKey||!config?.dbUrl||typeof fetchFn!=='function')return null
@@ -115,12 +177,13 @@ function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
   try{
    const tok=await getValidToken()
    const profile=await fetchProfile(session.uid,tok)
+   await claimSession(session.uid,tok,profile)
    session={...session,profile}
-   save();emit()
+   save();startBeat();emit()
    return profile
   }catch(e){
    console.warn('auth restore cleared',e)
-   session=null;save();emit()
+   stopBeat();session=null;save();emit(e?.message||'')
    return null
   }
  }
@@ -137,12 +200,13 @@ function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
   session={uid:data.localId,email:data.email||cleanEmail,idToken:data.idToken,refreshToken:data.refreshToken,expiresAt:Date.now()+Number(data.expiresIn||3600)*1000,profile:null}
   try{
    const profile=await fetchProfile(session.uid,session.idToken)
+   await claimSession(session.uid,session.idToken,profile)
    session.profile=profile
    if(storage){try{if(persist)storage.setItem(EMAIL_KEY,cleanEmail);else storage.removeItem(EMAIL_KEY)}catch(e){console.warn('email remember failed',e)}}
-   save();emit()
+   save();startBeat();emit()
    return profile
   }catch(e){
-   session=null;save()
+   stopBeat();session=null;save()
    throw e
   }
  }
@@ -168,6 +232,7 @@ function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
    name:String(record.name||'').trim()||String(record.email||'').split('@')[0],
    role:['admin','plus','basic'].includes(record.role)?record.role:'basic',
    allowedSeries:Array.isArray(record.allowedSeries)?record.allowedSeries:[],
+   maxSessions:Math.max(0,parseInt(record.maxSessions,10)||0),
    enabled:record.enabled!==false,
    updatedAt:Date.now()
   }
@@ -182,7 +247,7 @@ function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
   }
   return body
  }
- const adminCreateUser=async({email,password,name,role,allowedSeries})=>{
+ const adminCreateUser=async({email,password,name,role,allowedSeries,maxSessions=1})=>{
   const cleanEmail=String(email||'').trim()
   if(!cleanEmail||!password||password.length<6)throw Error('請輸入有效 Email 與至少 6 碼密碼')
   const tok=await getValidToken()
@@ -193,9 +258,20 @@ function createAuthManager({config,fetchFn,storage,sessionStore,onChange}){
   })
   const uid=created.localId
   if(!uid)throw Error('建立帳號失敗')
-  const body=await adminSaveUser(uid,{email:cleanEmail,name,role,allowedSeries,enabled:true})
+  const body=await adminSaveUser(uid,{email:cleanEmail,name,role,allowedSeries,maxSessions,enabled:true})
   return normalizeProfile(uid,cleanEmail,body)
  }
+ const adminListSessions=async()=>{
+  const tok=await getValidToken()
+  const data=await reqJson(`${config.dbUrl}/userSessions.json?auth=${encodeURIComponent(tok)}`)
+  const out={},nowMs=Date.now()
+  if(data&&typeof data==='object')for(const [uid,map] of Object.entries(data))out[uid]=countActiveSessions(map,nowMs).activeKeys.length
+  return out
+ }
+ const adminClearSessions=async uid=>{
+  const tok=await getValidToken()
+  await reqJson(`${config.dbUrl}/userSessions/${encodeURIComponent(uid)}.json?auth=${encodeURIComponent(tok)}`,{method:'DELETE'})
+ }
  const setMockUser=u=>{mockUser=u||null;emit()}
- return {restore,signIn,sendReset,signOut,getUser,getValidToken,adminListUsers,adminSaveUser,adminCreateUser,setMockUser}
+ return {restore,signIn,sendReset,signOut,getUser,getValidToken,adminListUsers,adminSaveUser,adminCreateUser,adminListSessions,adminClearSessions,setMockUser}
 }
