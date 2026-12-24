@@ -5924,5 +5924,415 @@
     "ver": 2,
     "html_ver": 1,
     "mp4_ver": 2
+  },
+  "K001": {
+    "file_id": "1FUkbNvAgJfV2V2RX1e9PeqNnTDcWfKvf+1WugW4HRQAIO2vuQ1tXZWRUgsI4Xm3wPk",
+    "sha256": "250bfa2ff0b96f9fca5d255a89fd03b5d6acac9c794035231f4c90e7901185b4",
+    "name": "20261209_22_EP01_queueing_theory_littles_law.html",
+    "stamp": "2026-12-09--22",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K002": {
+    "file_id": "1Eb-J7ocSlMVDQtjmLZ36KuxihUb6vl6_+1mZNzwvuAInjyl7mu_XmyNJZ5hwkoYdpP",
+    "sha256": "5525196fbafba2970d4c3f10a8ba5778cafbc42163122ec3a49a1bb2c4a5832b",
+    "name": "20261209_23_EP02_bayesian_thinking_base_rate.html",
+    "stamp": "2026-12-09--23",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K003": {
+    "file_id": "1tdNQ9KoGxIAqIyKC-0Y2aU86BDO2Qgxs+1B8Cgq-BRUfmbcYLZRNM0W0YylKOslJnS",
+    "sha256": "93039cb2ca2ac35fc4f4f779e02db7a044ccec20f2ac28ed333fac8a8bb2725b",
+    "name": "20261210_00_EP03_information_asymmetry_lemons.html",
+    "stamp": "2026-12-10--00",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K004": {
+    "file_id": "1Ehg2MSMVbeCEHtDpoI2VaCrAp_2lbv6M+1o3LhNTkFrF-ZRWeyDTAIMTAA_5rNjVAb",
+    "sha256": "0565d959f2f3ffec05415b8c4500b8280fb377fa6efc36c5fb4aa844e57faa6f",
+    "name": "20261210_01_EP04_control_theory_pid_feedback.html",
+    "stamp": "2026-12-10--01",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K005": {
+    "file_id": "1XakE3AF1y0gWXUTI4JstWtVHjyuzbn3s+1O1HAtMNNrMSL2MS_w-Ts2SEUUxdbWLzr",
+    "sha256": "012c419a601f38561cca4d4579a62f4e5e9a3ab7a200934ee86a6b6e22cef7ea",
+    "name": "20261210_02_EP05_ergodicity_kelly_criterion.html",
+    "stamp": "2026-12-10--02",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K006": {
+    "file_id": "1VkYvesyY8gIU1wL9RgkKjqdMTwlQrwic+1rEn5RsSYCGOUF-dXChCQhoQLnDKkqfWn",
+    "sha256": "3d14c321e91fdde5a0beac200907a9ef1fe8a62d4a0c925bbfa766d72971b11c",
+    "name": "20261210_03_EP06_fluid_dynamics_bernoulli_lift.html",
+    "stamp": "2026-12-10--03",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K007": {
+    "file_id": "1xzcW9z7P1-vhG9FmHrmbOuYGmo0ykIrv+1SYhfXrUXg1MoarmxBq4G8Vyuvbyg2Mjh",
+    "sha256": "18d72ddbe4ec69ad02350e96a0b36d6d0ded03cdb0791d89ecb5e62702a7129c",
+    "name": "20261210_04_EP07_prospect_theory_loss_aversion.html",
+    "stamp": "2026-12-10--04",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K008": {
+    "file_id": "1oqDSHd_4ajdoGg9TuMI47-eSia3-zKne+1ipktZ3RLEmS5Y-_BYVj0YgqdSFXcFta7",
+    "sha256": "367a72591f470be033f588d8276d9251c60e4a58e09f23cb75220abd36a67d62",
+    "name": "20261210_05_EP08_shannon_information_theory.html",
+    "stamp": "2026-12-10--05",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K009": {
+    "file_id": "1Tu2kTb1JhteTYIyLzrF-omCZ2hongn33+1WoxcjV8QPgEP4rsfK0S7Q3x76nsoTf7j",
+    "sha256": "76e0e40410321fb08a587e07396fd324b6819e46cd7c0f7a0223da9f9006e1d0",
+    "name": "20261210_07_EP09_fourier_transform_frequency_domain.html",
+    "stamp": "2026-12-10--07",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K010": {
+    "file_id": "1DYsyh1hkm3iHX8XTSoI03fu4QELiNZht+1iOeEqGZgirkQRhKgx00tF_0mn34Gm5gO",
+    "sha256": "ca3411bfa65d9a3ddcc7524bcbe06b7ce7ae8589ea9bd9cfa498820f68c8f6a6",
+    "name": "20261210_07_EP10_game_theory_nash_equilibrium.html",
+    "stamp": "2026-12-10--07",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K011": {
+    "file_id": "1aOmJQiifFLbesE6kNBGmgQFYw5YBQPmy+1VKGesFlT64n6BqxwVRq__QYOJBi07_nJ",
+    "sha256": "a05c7b8d8430eb97bfe0babd0a35495dc14c7571dad021739b66766d28f515b1",
+    "name": "20261210_08_EP11_cognitive_memory_spaced_repetition.html",
+    "stamp": "2026-12-10--08",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K012": {
+    "file_id": "14ovujWz7v41u2t5qLe0wT028vMkdA8KX+1aUBUJ99vsOL4rG31qtEPUohv-8ad1ygT",
+    "sha256": "b129cc3a15e57899e23db5103c34d5e2bf387986e863312492379ab2bfa3dfbb",
+    "name": "20261210_10_EP12_power_laws_scale_free_networks.html",
+    "stamp": "2026-12-10--10",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K013": {
+    "file_id": "1yRfrqoA9Ofn4DD0WYU0L8toK0JPsHoHf+1ScXDbTDZJ3y1B3OIv2y0duRAirUUSj33",
+    "sha256": "dec0123966e3e741cb763894dc8c5a5a6b835e59823b9b4ef56328d50b331299",
+    "name": "20261210_11_EP13_optimal_stopping_37_percent.html",
+    "stamp": "2026-12-10--11",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K014": {
+    "file_id": "1zDvHoz0Ghrb6JdhSd9LDIlR2Lo8UIPtQ+1RzCW4ouRgq0eJvG6O1Kd33kcB-tkZ5u7",
+    "sha256": "45e7419f74c662d5e01163dede5496f776c8065f4bb01363bd33cb9b98ab2a1a",
+    "name": "20261210_12_EP14_coriolis_effect_geostrophic.html",
+    "stamp": "2026-12-10--12",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K015": {
+    "file_id": "1wcP06MVqsGX9eonrbO4_W-41XVyxsqL4+1DvHyuKjs8Xap9s4N7S238aKzFNOYr7LW",
+    "sha256": "1ac6374a43bf881e81e966c6b845b51dc08b0a44b75fe55af4cf83c01c23be78",
+    "name": "20261210_13_EP15_resonance_damping_tmd.html",
+    "stamp": "2026-12-10--13",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K016": {
+    "file_id": "1opGOiW6jDGdtV4JSs-yNBdEBabHDe-E5+15bd--4dE_jcP7W3loe5hDVRQry4eLHIG",
+    "sha256": "33872d67fb07b5f4d98fa792c7e3fd0f7987c70eea2cc11a0d0b656131a752e9",
+    "name": "20261210_14_EP16_bullwhip_effect_system_delays.html",
+    "stamp": "2026-12-10--14",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K017": {
+    "file_id": "1ECCe7YQiafBwsxWVnFnQfYPThLKL13y6+11AoTKP7ZdG3UwbN83V5iObioASBlvSul",
+    "sha256": "628429cf4df92cba18217b0a718bd9df117cf9f549030cb944516e3978c51556",
+    "name": "20261210_15_EP17_survivorship_bias_selection.html",
+    "stamp": "2026-12-10--15",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K018": {
+    "file_id": "1Lb9lA1hs-GuPce9aV-Qd8WlUXxbAESMd+1jLeAj36LDMv75q2YrdDKAKexvH_zKG_b",
+    "sha256": "080e5a5484da118ef9bd25ef35fd7a1b4241f6866d94acf0f8eb3f23444b188a",
+    "name": "20261210_16_EP18_goodharts_law_cobra_effect.html",
+    "stamp": "2026-12-10--16",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K019": {
+    "file_id": "1mhfGxwlHnROBEp2cckYR-8BONw2YfalH+1KBG0Enldj_Qt4aFe48xrlbh7B4rY4gBN",
+    "sha256": "987ed7e0c6ef412e130c938238a2b172284080003466e2b431af0b31fbd37b66",
+    "name": "20261210_17_EP19_braess_paradox_network_flow.html",
+    "stamp": "2026-12-10--17",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K020": {
+    "file_id": "1k6uG6k40-m7NgAdzW17GsMzHo1ZDsxg4+1A5kx9rz4g5kxjYSY8fOunuoDBV5H4MG3",
+    "sha256": "71c400ad5886c92193888f9a258fdeb4e3e20fbc93911b7b6f52010e04bc8595",
+    "name": "20261210_18_EP20_percolation_critical_phase_transitions.html",
+    "stamp": "2026-12-10--18",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K021": {
+    "file_id": "1w7dwYkZmPsvhPvzFH-_SitQbxXQXtNSj+1pvQdRK_6nGQbcqrGGkqla99fG_ZL246u",
+    "sha256": "55ac2b179cf4858ddb9ad5f0f8bbac314f28ba09ca47b57fc1619f28a239593d",
+    "name": "20261210_19_EP21_kalman_filter_state_estimation.html",
+    "stamp": "2026-12-10--19",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K022": {
+    "file_id": "1AEbMx516wmNGfTq-sDKsQmiSCgKkSmRe+1UaUO0JEaLMkZ4CW9_xME8yF4XqXWUOEj",
+    "sha256": "ce495e5151051a3b8f07e3b311884b7b2214025bd2e71df674ce51d5f434904e",
+    "name": "20261210_21_EP22_auction_theory_winners_curse.html",
+    "stamp": "2026-12-10--21",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K023": {
+    "file_id": "1muxdF2SdnGN4LZ7r-fSVIOAnJ5ow40uh+1w_qyZnAk1HZzhEAIByuYZgWss0dN6LHS",
+    "sha256": "ea2ecd99c51ad9a6e17369dc629b2181629ce6f25981a0bcab1bac49742a3004",
+    "name": "20261210_21_EP23_wave_dispersion_rogue_waves.html",
+    "stamp": "2026-12-10--21",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K024": {
+    "file_id": "1yryEJAiO0vHdnoVZdQkGTFAafP6WzUaZ+1dR8ILh9UMkdMp0lTGDjn3HiOadL_kFPk",
+    "sha256": "75ade176db3dc02833086a14de6ea31390e90b6062fe5e2abd3e1842eaad0a5b",
+    "name": "20261210_22_EP24_swiss_cheese_defense_in_depth.html",
+    "stamp": "2026-12-10--22",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K025": {
+    "file_id": "1KpmA3SbiW-kP77Cp3v03GYF69i7HneHg+1uJHOFJSA5epsIfgLpL1IsTqGbOeBLOrc",
+    "sha256": "341b1d7ceef0a4538308822439966064e5932e45476c059474c25113c7eab66c",
+    "name": "20261211_00_EP25_amdahls_law_bottlenecks.html",
+    "stamp": "2026-12-11--00",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K026": {
+    "file_id": "1QyVODtFncfLBiX5AKqGrbyWBx0wjL70J+1kwaxblK7YuCcG83w1YoBzDwO1Or_p9CX",
+    "sha256": "c8812b9a5057e647c5b191dbe5e7da1a967ae9438e96fe6a838b7d722a16d116",
+    "name": "20261211_01_EP26_explore_exploit_bandits.html",
+    "stamp": "2026-12-11--01",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K027": {
+    "file_id": "1Z2C6df_h-JGBIYofV6zstzdeNh1AtHsF+1tMIlRxMEBaPkFw_Y2TWKV2cfB4aqciHx",
+    "sha256": "303ad98faadfa819915deede4d04e4052a56a258f6863b884becf2c090abb0e5",
+    "name": "20261211_02_EP27_simpsons_paradox_confounding.html",
+    "stamp": "2026-12-11--02",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K028": {
+    "file_id": "1ZxMazH9uIF_pOC0bHDzV45eH3-UZszRj+1uKp7GoMLk5OjnuY9X7almGg6ApkdEDg3",
+    "sha256": "014e8fdc830d3c2993d9ebce079f46a2325a2cb704dc15d9159a899608d2b67c",
+    "name": "20261211_03_EP28_jensens_inequality_convexity.html",
+    "stamp": "2026-12-11--03",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K029": {
+    "file_id": "16lYmDl04zqarDZykcHkhFBCyH5kevY6N+1E6jwNIeb9irZkevcyXq-4xpGzNU89nYr",
+    "sha256": "1984d76858b070e6a9c594c0f5a283f3cf1c4bac7144d9bc52583b9fa9ac90d8",
+    "name": "20261211_03_EP29_information_cascades_herding.html",
+    "stamp": "2026-12-11--03",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K030": {
+    "file_id": "1KoO_s0cPptDfVnwNp64t-zEhlcWkNOI9+1MpEDz9c7yqx4HU9L_BDQCAl1oRPorCYv",
+    "sha256": "8aede2af90feebfbd1c466827eed3fdd4bd568f1c8b4b2ec6a5906d7672a13fd",
+    "name": "20261211_05_EP30_signal_detection_roc.html",
+    "stamp": "2026-12-11--05",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K031": {
+    "file_id": "1kxjqs7wLXHRX6BIANJbl6uOWixy5x7Qs+1m9UKMSwVkX-zdUCrTRmMsNVGztFY-lub",
+    "sha256": "5d92f8540a675d56db69ec87fd027b7d0245e7c533504b3ba29810b45ad148cc",
+    "name": "20261211_06_EP31_square_cube_scaling.html",
+    "stamp": "2026-12-11--06",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K032": {
+    "file_id": "1o1VZMrN6yShBSQEpuBF60oq9SnjWCHoh+1rmj5qlPqjgps8Vu_R11gqaV_dMusOM1o",
+    "sha256": "027f7b7b50a60d4fd6f9eddb0b3276301d6e873e45127bbc6972e61a2b31b4a6",
+    "name": "20261211_06_EP32_hysteresis_tipping_points.html",
+    "stamp": "2026-12-11--06",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K033": {
+    "file_id": "1pgC4NQtkszKJ42JbnUjlspXJLyKMRdBN+1J1gfx6JB68h68FPXz90SwDp7JigTHStv",
+    "sha256": "22b9a8a33086a5652253060566d8eb039a9cd8dc4d1dff3f37848679caaef3dd",
+    "name": "20261211_07_EP33_regression_to_the_mean.html",
+    "stamp": "2026-12-11--07",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K034": {
+    "file_id": "1cgDAj1gkFPjfr3EydQCrnZq0BxvoL_tO+1D3kdsV7UA1AWRdiic5cs0ccXQ_qJ--a1",
+    "sha256": "133d6197c81968d2f7dd674f2eee7d24adcb659602aceab7462195176ae359e5",
+    "name": "20261211_09_EP34_reynolds_laminar_turbulent.html",
+    "stamp": "2026-12-11--09",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K035": {
+    "file_id": "1MQmxO_NqoDYkkfiIGHKk_SzkKdRsmF6V+18UWTNttRw6ix39xZ2KeGexPD_pvZtBMo",
+    "sha256": "32fb8b040e2a3e4bf0ae4c8ac309fdf4e02b007afc3bbb6254dd49b326abe3fc",
+    "name": "20261211_10_EP35_hyperbolic_discounting_intertemporal.html",
+    "stamp": "2026-12-11--10",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K036": {
+    "file_id": "1bSdafx-9UG4Unt4PqefpPP9nQV4Wf2ty+1KsQYfXd_H4YYaja6FoOWeSlVF7dH52nK",
+    "sha256": "807c0c8f725a06fe2727633a8dab0adc217d20ce95007b001bbe70543848969b",
+    "name": "20261211_11_EP36_comparative_advantage_opportunity_cost.html",
+    "stamp": "2026-12-11--11",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K037": {
+    "file_id": "1SctZOFDJj7ZIIYfmzsuVeRadCdWjG_j1+13L45rpr6yoEwLiUv7apRsQALOyywcuR4",
+    "sha256": "cb6c05f450033a4e2d4fb15af2b6e3e90a182cd0bb6fc33bdc596da1ea400bf5",
+    "name": "20261211_12_EP37_cognitive_load_hicks_law.html",
+    "stamp": "2026-12-11--12",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K038": {
+    "file_id": "1963lSlildpkGEjheghs0kJ_K2EvONdt7+1fkpWt3pO5DtTvgT1piSNmjtXpM6B-HaF",
+    "sha256": "941215c78edb6bffe0a71b07e6b2f011786f05f35ce97aa245cbebbe0967d6ed",
+    "name": "20261211_13_EP38_tragedy_of_commons_ostrom.html",
+    "stamp": "2026-12-11--13",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K039": {
+    "file_id": "1pLHRhaQ4C7oHyfieB_RsswhOWHFyqG4V+1AQXKP7RK8xhVj2CNx93i1fK30LgOxuGv",
+    "sha256": "dd9a0bdd77ce96abd8bae3d0e35a86a6c7adcf7ef0f8406d3ec86ca392f83863",
+    "name": "20261211_13_EP39_second_law_carnot_heat_pump.html",
+    "stamp": "2026-12-11--13",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K040": {
+    "file_id": "1Wai4DL9k1GB5xPt9_W3KTWztymakyjFM+1JckL7u66areNSD29FKdHJcZSAlKhUAyJ",
+    "sha256": "970f6b87d6f353f761cf28c1835288cc076310d07297819bd2648060a29d77b6",
+    "name": "20261211_15_EP40_random_walk_diffusion_sqrt_law.html",
+    "stamp": "2026-12-11--15",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "K041": {
+    "file_id": "1t4tA6gOYiRRyBk242iKPPBZ-UZBqSuTg+11idoAMydDxXPnZOkgbC4tdn12-138Aw2",
+    "sha256": "23161edb78a763d1e95118b84d571421cc4d14b4061496b94c0e94d45e4ba1a8",
+    "name": "20261211_16_EP41_weber_fechner_log_perception.html",
+    "stamp": "2026-12-11--16",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
   }
 }
