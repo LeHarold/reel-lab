@@ -11,12 +11,15 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+from sync_drive import strip_media_ver_tail
+
 REPO_DIR = Path(__file__).resolve().parent
 DIST_DIR = REPO_DIR / "dist" / "client"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 YT_API = "https://www.googleapis.com/youtube/v3"
 YT_UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
 PROTECTED_MP4 = {"K023"}
+TA_CTX_WORDS = ("剖析各國軍隊", "空軍基地", "海軍基地", "軍港", "母港", "陣地", "防線", "司令部", "戰區", "飛地", "基地")
 
 
 def build_ep_regex(rows: list[list]) -> re.Pattern[str]:
@@ -56,11 +59,94 @@ def yt_get(path: str, token: str, timeout: int) -> dict:
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_channel_episodes(token: str, ep_re: re.Pattern[str], timeout: int, max_scan: int = 500) -> dict[str, dict]:
+def norm_slug(text: str) -> str:
+    s = re.sub(r"^(?:\d{8}(?:_\d{2})?_|\d{4}-\d{2}-\d{2}--\d{2}[_-]?)", "", text)
+    s = re.sub(r"^(?:EP\.?\d+[_\-\s]+)", "", s, flags=re.I)
+    s = strip_media_ver_tail(s)
+    return re.sub(r"[^a-z0-9\u4e00-\u9fff]+", " ", s.lower()).strip()
+
+
+def build_match_index(rows: list[list]) -> dict:
+    catalog_ids = {r[0] for r in rows}
+    slug_to_ep: dict[str, str] = {}
+    ep_tokens: dict[str, set[str]] = {}
+    for fname, field in (("drive-imported.json", "name"), ("ew-sources.json", "zip")):
+        fpath = REPO_DIR / fname
+        if not fpath.is_file():
+            continue
+        data = json.loads(fpath.read_text("utf-8"))
+        for ep_k, v in data.items():
+            if ep_k == "_skipped" or ep_k not in catalog_ids or not isinstance(v, dict):
+                continue
+            stem = Path(str(v.get(field, ""))).stem
+            for raw_s in (stem, re.sub(r"_剖析各國軍隊及陣地$", "", stem)):
+                k = norm_slug(raw_s)
+                if k and len(k) >= 4:
+                    slug_to_ep.setdefault(k, ep_k)
+                    if fname == "drive-imported.json":
+                        toks = {t for t in k.split() if len(t) >= 2}
+                        if len(toks) >= 2:
+                            ep_tokens.setdefault(ep_k, toks)
+    ta_by_ep: dict[int, str] = {}
+    ta_rows: list[tuple[str, str]] = []
+    for r in rows:
+        if r[0].startswith("TA"):
+            m = re.search(r"EP0*(\d+)", r[1], re.I)
+            if m:
+                ta_by_ep[int(m.group(1))] = r[0]
+            core = re.sub(r"^EP\d+\s*", "", r[1]).split("｜")[0]
+            ta_rows.append((r[0], re.sub(r"[^\u4e00-\u9fff]", "", core)))
+    long_slugs = sorted(((k, v) for k, v in slug_to_ep.items() if len(k) >= 6), key=lambda x: -len(x[0]))
+    return {"slug_to_ep": slug_to_ep, "ep_tokens": ep_tokens, "ta_by_ep": ta_by_ep, "ta_rows": ta_rows, "long_slugs": long_slugs}
+
+
+def match_video_episode(title: str, desc: str, ep_re: re.Pattern[str], idx: dict) -> tuple[str | None, int]:
+    if "訪談室" in title:
+        return None, 0
+    m = ep_re.search(title)
+    if m:
+        return m.group(1).upper(), 4
+    if "|" in title:
+        tail = norm_slug(title.split("|")[-1])
+        if tail in idx["slug_to_ep"]:
+            return idx["slug_to_ep"][tail], 3
+        ttoks = {t for t in tail.split() if len(t) >= 2}
+        if len(ttoks) >= 2:
+            best_sc, best_ek = 0.0, None
+            for ek, etoks in idx["ep_tokens"].items():
+                inter = len(ttoks & etoks)
+                sc = inter / len(ttoks | etoks) if inter >= 2 else 0.0
+                if sc > best_sc:
+                    best_sc, best_ek = sc, ek
+            if best_ek and best_sc >= 0.55:
+                return best_ek, 2
+    txt = f"{title} {desc}"
+    if any(w in txt for w in TA_CTX_WORDS):
+        m_ep = re.search(r"(?:^|[(\[|\s])EP\s*0*(\d+)(?:[)\]|_\s]|$)", txt, re.I)
+        if m_ep and int(m_ep.group(1)) in idx["ta_by_ep"]:
+            return idx["ta_by_ep"][int(m_ep.group(1))], 2
+        t_cjk = re.sub(r"[^\u4e00-\u9fff]", "", title)
+        best_n, best_tid = 0, None
+        for tid, c_cjk in idx["ta_rows"]:
+            grams = {c_cjk[i : i + 3] for i in range(max(0, len(c_cjk) - 2))}
+            sc = sum(1 for g in grams if g in t_cjk)
+            if sc > best_n:
+                best_n, best_tid = sc, tid
+        if best_tid and best_n >= 2:
+            return best_tid, 1
+    nt = norm_slug(title)
+    for slug, sid in idx["long_slugs"]:
+        if slug in nt:
+            return sid, 2
+    return None, 0
+
+
+def fetch_channel_episodes(token: str, ep_re: re.Pattern[str], rows: list[list], timeout: int, max_scan: int = 2000) -> dict[str, dict]:
     ch = yt_get("channels?part=contentDetails&mine=true", token, timeout)
     items = ch.get("items", [])
     if not items:
         return {}
+    idx = build_match_index(rows)
     uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     found: dict[str, dict] = {}
     page_token = ""
@@ -76,13 +162,15 @@ def fetch_channel_episodes(token: str, ep_re: re.Pattern[str], timeout: int, max
             title = snip.get("title", "")
             vid = snip.get("resourceId", {}).get("videoId", "")
             privacy = it.get("status", {}).get("privacyStatus", "")
-            m = ep_re.search(title)
-            if not (m and vid):
+            if not vid:
                 continue
-            ep_id = m.group(1).upper()
+            ep_id, prio = match_video_episode(title, snip.get("description", ""), ep_re, idx)
+            if not ep_id:
+                continue
+            rank = (1 if privacy in ("public", "unlisted") else 0, prio)
             cur = found.get(ep_id)
-            if cur is None or (cur["privacy"] not in ("public", "unlisted") and privacy in ("public", "unlisted")):
-                found[ep_id] = {"video_id": vid, "privacy": privacy, "title": title}
+            if cur is None or rank > cur["rank"]:
+                found[ep_id] = {"video_id": vid, "privacy": privacy, "title": title, "rank": rank}
         page_token = data.get("nextPageToken", "")
         if not page_token:
             break
@@ -160,7 +248,7 @@ def main() -> int:
         if "=" in raw:
             yt_map = json.loads(raw.split("=", 1)[1])
 
-    channel_eps = fetch_channel_episodes(token, ep_re, timeout)
+    channel_eps = fetch_channel_episodes(token, ep_re, rows, timeout, max_scan=int(os.environ.get("YT_MAX_SCAN", "2000")))
 
     if auto_upload and args.limit > 0:
         pending = [
@@ -190,14 +278,23 @@ def main() -> int:
         if ep_id not in catalog_ids or yt_map.get(ep_id) == info["video_id"]:
             continue
         vid = info["video_id"]
+        if ep_id in yt_map:
+            continue
         if info["privacy"] in ("public", "unlisted") or is_oembed_ready(vid, timeout):
             yt_map[ep_id] = vid
             added.append(ep_id)
         else:
             skipped.append(ep_id)
 
+    by_series: dict[str, int] = {}
+    for eid in yt_map:
+        mc = re.match(r"^([A-Z]+)", eid)
+        if mc:
+            by_series[mc.group(1)] = by_series.get(mc.group(1), 0) + 1
+    series_summary = ", ".join(f"{k}:{v}" for k, v in sorted(by_series.items()))
+
     if args.dry_run:
-        print(f"[DRY-RUN] 頻道比對可新增 {len(added)} 集，略過非公開 {len(skipped)} 集。")
+        print(f"[DRY-RUN] 頻道比對可新增 {len(added)} 集，略過非公開 {len(skipped)} 集（各系列總計：{series_summary}）。")
         return 0
 
     sorted_map = dict(sorted(yt_map.items()))
