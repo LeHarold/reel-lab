@@ -166,8 +166,30 @@ assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML
 ctx.location.hash='#CN001/read';ctx.route()
 assert(elements.view.innerHTML.includes('尚未開放')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
 
-// 3. Basic user with explicit allowedSeries:['HDA']: strictly isolated to HDA ONLY (even EW001 blocked!)
-vm.runInContext("authMgr.setMockUser({uid:'u3',email:'h@test',name:'Hda',role:'basic',allowedSeries:['HDA'],enabled:true})",ctx)
+// 3a. Basic user with explicit allowedSeries:['EW']: only EW visible, non-YouTube EW059 still locked!
+vm.runInContext("authMgr.setMockUser({uid:'u3e',email:'e@test',name:'BasicEW',role:'basic',allowedSeries:['EW'],enabled:true})",ctx)
+ctx.location.hash='#HDA';ctx.route()
+assert(elements.seriesNav.innerHTML.includes('href="#EW"')&&!elements.seriesNav.innerHTML.includes('href="#HDA"'))
+ctx.location.hash='#EW';ctx.route()
+assert(elements.cards.innerHTML.includes('href="#EW001"')&&elements.cards.innerHTML.includes('class="card locked')&&!elements.cards.innerHTML.includes('href="#EW059"'))
+ctx.location.hash='#EW059';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
+ctx.location.hash='#EW059/read';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
+ctx.location.hash='#HDA014';ctx.route()
+assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML.includes('href="#EW"'))
+
+// 3b. Basic user with explicit allowedSeries:['HDA']: only HDA visible, non-YouTube HDA014 stays locked
+vm.runInContext("authMgr.setMockUser({uid:'u3b',email:'hb@test',name:'HdaBasic',role:'basic',allowedSeries:['HDA'],enabled:true})",ctx)
+ctx.location.hash='#K';ctx.route()
+assert(elements.seriesNav.innerHTML.includes('href="#HDA"')&&!elements.seriesNav.innerHTML.includes('href="#K"')&&!elements.seriesNav.innerHTML.includes('href="#EW"'))
+ctx.location.hash='#HDA014';ctx.route()
+assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
+ctx.location.hash='#EW001';ctx.route()
+assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML.includes('href="#HDA"')&&!elements.view.innerHTML.includes('youtube-nocookie'))
+
+// 3c. Plus user with explicit allowedSeries:['HDA']: strictly isolated to HDA ONLY and fully unlocked!
+vm.runInContext("authMgr.setMockUser({uid:'u3',email:'h@test',name:'Hda',role:'plus',allowedSeries:['HDA'],enabled:true})",ctx)
 ctx.location.hash='#K';ctx.route()
 assert(elements.seriesNav.innerHTML.includes('href="#HDA"')&&!elements.seriesNav.innerHTML.includes('href="#K"')&&!elements.seriesNav.innerHTML.includes('href="#EW"')&&!elements.seriesNav.innerHTML.includes('href="#CN"'))
 assert.equal(elements.label.textContent,'德國遊學指南')

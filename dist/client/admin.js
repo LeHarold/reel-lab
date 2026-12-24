@@ -36,7 +36,7 @@ function initAdminModal({auth,getSeriesList}){
      <label class="chk"><input type="checkbox" class="ad-on"${u.enabled?' checked':''}${u.uid===me?' disabled':''}>啟用</label>
      <button type="button" class="ad-save primary">儲存</button>
     </div>
-    <div class="admin-series"><small>指定可見播放清單（一般會員；不勾則僅顯示含 YouTube 之系列）：</small>${renderSeriesBoxes(u.allowedSeries)}</div>
+    <div class="admin-series"><small>指定可見播放清單（一般／Plus 適用；不勾則 Plus 看全站、一般看含 YouTube 系列）：</small>${renderSeriesBoxes(u.allowedSeries)}</div>
    </div>`).join('')
   }catch(e){
    listEl.innerHTML=''
