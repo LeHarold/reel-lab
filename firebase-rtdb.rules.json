@@ -20,6 +20,12 @@
         }
       }
     },
+    "siteConfig": {
+      "nav": {
+        ".read": true,
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('enabled').val() !== false"
+      }
+    },
     "users": {
       ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('enabled').val() !== false",
       ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'admin' && root.child('users').child(auth.uid).child('enabled').val() !== false",

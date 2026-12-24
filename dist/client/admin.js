@@ -9,14 +9,27 @@ function randomPassword(len=10){
  return out
 }
 
-function initAdminModal({auth,getSeriesList}){
+function initAdminModal({auth,navMgr,getSeriesList}){
  const modal=document.getElementById('adminModal'),btn=document.getElementById('adminBtn')
  const close=document.getElementById('adminClose'),refresh=document.getElementById('adminRefresh')
  const listEl=document.getElementById('adminUsers'),msgEl=document.getElementById('adminMsg')
  const form=document.getElementById('adminAddForm'),genBtn=document.getElementById('adminGenPw')
  const newSeriesEl=document.getElementById('adminNewSeries')
+ const tabUsers=document.getElementById('adminTabUsers'),tabNav=document.getElementById('adminTabNav')
+ const paneUsers=document.getElementById('adminUsersPane'),paneNav=document.getElementById('adminNavPane')
  if(!modal)return {open(){}}
  const setMsg=(t,err)=>{if(msgEl){msgEl.textContent=t||'';msgEl.style.color=err?'#b42318':'#08685c'}}
+ const navAdmin=typeof initNavAdminUI==='function'&&navMgr?initNavAdminUI({container:paneNav,navMgr,getSeriesList,setMsg}):null
+ let curTab='users'
+ const switchTab=tab=>{
+  curTab=tab==='nav'?'nav':'users'
+  if(tabUsers)tabUsers.className=curTab==='users'?'active':''
+  if(tabNav)tabNav.className=curTab==='nav'?'active':''
+  if(paneUsers)paneUsers.hidden=curTab!=='users'
+  if(paneNav)paneNav.hidden=curTab!=='nav'
+  setMsg('')
+  if(curTab==='nav')navAdmin?.render();else loadUsers()
+ }
  const renderSeriesBoxes=(checked=[])=>getSeriesList().map(s=>`<label class="chk"><input type="checkbox" value="${escHtml(s.code)}"${checked.includes(s.code)?' checked':''}>${escHtml(s.code)}</label>`).join('')
  const loadUsers=async()=>{
   if(!listEl)return
@@ -48,15 +61,16 @@ function initAdminModal({auth,getSeriesList}){
   }
  }
  const open=()=>{
-  setMsg('')
   if(newSeriesEl)newSeriesEl.innerHTML=renderSeriesBoxes([])
   modal.hidden=false
-  loadUsers()
+  switchTab('users')
  }
  if(btn)btn.onclick=open
  if(close)close.onclick=()=>{modal.hidden=true}
  if(modal)modal.onclick=e=>{if(e.target===modal)modal.hidden=true}
- if(refresh)refresh.onclick=()=>{setMsg('');loadUsers()}
+ if(tabUsers)tabUsers.onclick=()=>switchTab('users')
+ if(tabNav)tabNav.onclick=()=>switchTab('nav')
+ if(refresh)refresh.onclick=()=>{setMsg('');if(curTab==='nav')navMgr?.load().then(()=>navAdmin?.render());else loadUsers()}
  if(genBtn)genBtn.onclick=()=>{const pw=document.getElementById('adminNewPw');if(pw){pw.value=randomPassword(10);pw.type='text'}}
  if(listEl)listEl.onclick=async e=>{
   const kickBtn=e.target?.closest?.('.ad-kick')

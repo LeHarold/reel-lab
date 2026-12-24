@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert'),vm=require('vm')
 const read=n=>fs.readFileSync('dist/client/'+n,'utf8'), elements={}
 const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(ctx)
-vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('features.js')+';'+read('app.js'),ctx)
+vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('nav-config.js')+';'+read('features.js')+';'+read('app.js'),ctx)
 vm.runInContext("authMgr.setMockUser({uid:'u1',email:'p@test',name:'Plus',role:'plus',allowedSeries:[],enabled:true})",ctx)
 const kCount=ctx.rows.filter(x=>x[0].startsWith('K')).length
 const ewCount=ctx.rows.filter(x=>x[0].startsWith('EW')).length
@@ -35,7 +35,7 @@ for(const icon of ['icon-192.png','icon-512.png','apple-touch-icon.png']){
 }
 const swSrc=read('sw.js')
 new vm.Script(swSrc)
-assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes("cache:'no-cache'")&&swSrc.includes('series.js')&&swSrc.includes('features.js')&&swSrc.includes('stats.js')&&swSrc.includes('stats-config.js')&&swSrc.includes('auth.js')&&swSrc.includes('auth-config.js')&&swSrc.includes('admin.js'))
+assert(swSrc.includes('.mp4')&&swSrc.includes('range')&&swSrc.includes("cache:'no-cache'")&&swSrc.includes('nav-config.js')&&swSrc.includes('series.js')&&swSrc.includes('features.js')&&swSrc.includes('stats.js')&&swSrc.includes('stats-config.js')&&swSrc.includes('auth.js')&&swSrc.includes('auth-config.js')&&swSrc.includes('admin.js'))
 
 for(let [id,t,c,s,stamp,mode] of ctx.rows){
  assert(stamp)
@@ -250,11 +250,30 @@ vm.runInContext("authMgr.setMockUser({uid:'p1',email:'p@test',name:'Plus',role:'
 ctx.location.hash='#'+unpubEw;ctx.route()
 assert(elements.optUnpub.hidden===true&&!elements.view.innerHTML.includes('待發布'))
 
+// Custom playlist ordering & groups dropdown checks
+vm.runInContext("authMgr.setMockUser({uid:'adm',email:'a@test',name:'Admin',role:'admin',allowedSeries:[],enabled:true})",ctx)
+const ordered=vm.runInContext("applySeriesOrder([{code:'K'},{code:'EW'},{code:'CN'},{code:'X'}],{order:['EW','CN']}).map(x=>x.code)",ctx)
+assert.deepEqual(ordered,['EW','CN','K','X'])
+const visG=vm.runInContext("visibleNavGroups({groups:[{id:'g1',name:'軍事',series:['EW','CN']},{id:'g2',name:'科普',series:['K']}]},['HDA'])",ctx)
+assert.equal(visG.length,0)
+vm.runInContext("navMgr.setConfig({order:['EW','CN','GEW','K'],groups:[{id:'g1',name:'軍事',series:['EW','CN']},{id:'g2',name:'科普',series:['K']}]})",ctx)
+ctx.location.hash='#EW';ctx.route()
+assert(elements.groupSelect.hidden===false&&elements.groupSelect.innerHTML.includes('軍事')&&elements.groupSelect.innerHTML.includes('科普'))
+assert(elements.seriesNav.innerHTML.indexOf('href="#EW"')<elements.seriesNav.innerHTML.indexOf('href="#K"'))
+elements.groupSelect.value='g1';elements.groupSelect.onchange()
+assert(elements.seriesNav.innerHTML.includes('href="#EW"')&&elements.seriesNav.innerHTML.includes('href="#CN"')&&!elements.seriesNav.innerHTML.includes('href="#K"'))
+elements.groupSelect.value='';elements.groupSelect.onchange()
+assert(elements.seriesNav.innerHTML.includes('href="#K"'))
+vm.runInContext("authMgr.setMockUser({uid:'h1',email:'h@test',name:'Hda',role:'plus',allowedSeries:['HDA'],enabled:true})",ctx)
+ctx.location.hash='#HDA';ctx.route()
+assert(elements.groupSelect.hidden===true&&elements.seriesNav.innerHTML.includes('href="#HDA"'))
+vm.runInContext("navMgr.setConfig({order:[],groups:[]})",ctx)
+
 // Simulated multi-series + video-only (CN001) & page-only (HDA001) checks
 const simEl={},simCtx={document:{getElementById:id=>simEl[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
 vm.createContext(simCtx)
 const simCatalog=[['K001','測試K','自然科學','','2026-12-09--22'],['EW001','測試EW','電磁與科技','','2026-12-09--22'],['CN001','測試純影片','中國載具科普','','2026-12-18--10','video'],['HDA001','測試純圖解','德國遊學指南','','2026-12-18--11','page']]
-vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';const ytMap={};'+read('series.js')+';'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('features.js')+';'+read('app.js'),simCtx)
+vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';const ytMap={};'+read('series.js')+';'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('nav-config.js')+';'+read('features.js')+';'+read('app.js'),simCtx)
 vm.runInContext("authMgr.setMockUser({uid:'s1',email:'s@test',name:'Sim',role:'plus',allowedSeries:[],enabled:true})",simCtx)
 simEl.hideLockedBtn.onclick()
 assert(simEl.seriesNav.innerHTML.includes('href="#CN"')&&simEl.seriesNav.innerHTML.includes('href="#HDA"'))
@@ -319,9 +338,29 @@ const auMgr=auCtx.createAuthManager({
  }
 })
 
+const navCalls=[]
+const navMgrTest=auCtx.createNavConfigManager
+vm.runInContext(read('nav-config.js'),auCtx)
+const nMgr=auCtx.createNavConfigManager({
+ config:{dbUrl:'https://db.test',timeoutMs:5000},
+ auth:{getValidToken:async()=>'tok_adm1'},
+ storage:{d:{},getItem(k){return this.d[k]??null},setItem(k,v){this.d[k]=v}},
+ fetchFn:async(url,opts={})=>{
+  navCalls.push([opts.method||'GET',url,opts.body||''])
+  if((opts.method||'GET')==='GET')return {ok:true,text:async()=>JSON.stringify({order:['EW','K'],groups:[{id:'m1',name:'電戰',series:['EW']}]})}
+  return {ok:true,text:async()=>opts.body}
+ }
+})
+
 Promise.all([
  stCtl.ready,
  (async()=>{
+  const loaded=await nMgr.load()
+  assert.deepEqual(loaded.order,['EW','K'])
+  assert.equal(loaded.groups[0].name,'電戰')
+  const saved=await nMgr.save({order:['CN','EW'],groups:[{id:'m2',name:'載具',series:['CN']}]})
+  assert.deepEqual(saved.order,['CN','EW'])
+  assert(navCalls.some(([m,u])=>m==='PUT'&&u.includes('/siteConfig/nav.json?auth=tok_adm1')))
   await auMgr.signIn('adm@test','secret123',false)
   assert(auSess.d.reel_auth&&!auStore.d.reel_auth)
   const adm=await auMgr.signIn('adm@test','secret123',true)

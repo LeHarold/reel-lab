@@ -68,7 +68,7 @@ def norm_slug(text: str) -> str:
 
 def build_match_index(rows: list[list]) -> dict:
     catalog_ids = {r[0] for r in rows}
-    slug_to_ep: dict[str, str] = {}
+    slug_to_eps: dict[str, list[str]] = {}
     ep_tokens: dict[str, set[str]] = {}
     for fname, field in (("drive-imported.json", "name"), ("ew-sources.json", "zip")):
         fpath = REPO_DIR / fname
@@ -82,11 +82,15 @@ def build_match_index(rows: list[list]) -> dict:
             for raw_s in (stem, re.sub(r"_剖析各國軍隊及陣地$", "", stem)):
                 k = norm_slug(raw_s)
                 if k and len(k) >= 4:
-                    slug_to_ep.setdefault(k, ep_k)
+                    lst = slug_to_eps.setdefault(k, [])
+                    if ep_k not in lst:
+                        lst.append(ep_k)
                     if fname == "drive-imported.json":
                         toks = {t for t in k.split() if len(t) >= 2}
                         if len(toks) >= 2:
                             ep_tokens.setdefault(ep_k, toks)
+    for lst in slug_to_eps.values():
+        lst.sort(key=lambda eid: (re.match(r"^([A-Z]+)", eid).group(1), int(re.search(r"(\d+)$", eid).group(1))))
     ta_by_ep: dict[int, str] = {}
     ta_rows: list[tuple[str, str]] = []
     for r in rows:
@@ -96,20 +100,20 @@ def build_match_index(rows: list[list]) -> dict:
                 ta_by_ep[int(m.group(1))] = r[0]
             core = re.sub(r"^EP\d+\s*", "", r[1]).split("｜")[0]
             ta_rows.append((r[0], re.sub(r"[^\u4e00-\u9fff]", "", core)))
-    long_slugs = sorted(((k, v) for k, v in slug_to_ep.items() if len(k) >= 6), key=lambda x: -len(x[0]))
-    return {"slug_to_ep": slug_to_ep, "ep_tokens": ep_tokens, "ta_by_ep": ta_by_ep, "ta_rows": ta_rows, "long_slugs": long_slugs}
+    long_slugs = sorted(((k, v[0]) for k, v in slug_to_eps.items() if len(k) >= 6), key=lambda x: -len(x[0]))
+    return {"slug_to_eps": slug_to_eps, "ep_tokens": ep_tokens, "ta_by_ep": ta_by_ep, "ta_rows": ta_rows, "long_slugs": long_slugs}
 
 
-def match_video_episode(title: str, desc: str, ep_re: re.Pattern[str], idx: dict) -> tuple[str | None, int]:
+def match_video_episode(title: str, desc: str, ep_re: re.Pattern[str], idx: dict) -> tuple[str | None, int, str]:
     if "訪談室" in title:
-        return None, 0
+        return None, 0, ""
     m = ep_re.search(title)
     if m:
-        return m.group(1).upper(), 4
+        return m.group(1).upper(), 4, ""
     if "|" in title:
         tail = norm_slug(title.split("|")[-1])
-        if tail in idx["slug_to_ep"]:
-            return idx["slug_to_ep"][tail], 3
+        if tail in idx["slug_to_eps"]:
+            return idx["slug_to_eps"][tail][0], 3, tail
         ttoks = {t for t in tail.split() if len(t) >= 2}
         if len(ttoks) >= 2:
             best_sc, best_ek = 0.0, None
@@ -119,12 +123,12 @@ def match_video_episode(title: str, desc: str, ep_re: re.Pattern[str], idx: dict
                 if sc > best_sc:
                     best_sc, best_ek = sc, ek
             if best_ek and best_sc >= 0.55:
-                return best_ek, 2
+                return best_ek, 2, ""
     txt = f"{title} {desc}"
     if any(w in txt for w in TA_CTX_WORDS):
         m_ep = re.search(r"(?:^|[(\[|\s])EP\s*0*(\d+)(?:[)\]|_\s]|$)", txt, re.I)
         if m_ep and int(m_ep.group(1)) in idx["ta_by_ep"]:
-            return idx["ta_by_ep"][int(m_ep.group(1))], 2
+            return idx["ta_by_ep"][int(m_ep.group(1))], 2, ""
         t_cjk = re.sub(r"[^\u4e00-\u9fff]", "", title)
         best_n, best_tid = 0, None
         for tid, c_cjk in idx["ta_rows"]:
@@ -133,12 +137,12 @@ def match_video_episode(title: str, desc: str, ep_re: re.Pattern[str], idx: dict
             if sc > best_n:
                 best_n, best_tid = sc, tid
         if best_tid and best_n >= 2:
-            return best_tid, 1
+            return best_tid, 1, ""
     nt = norm_slug(title)
     for slug, sid in idx["long_slugs"]:
         if slug in nt:
-            return sid, 2
-    return None, 0
+            return sid, 2, ""
+    return None, 0, ""
 
 
 def fetch_channel_episodes(token: str, ep_re: re.Pattern[str], rows: list[list], timeout: int, max_scan: int = 2000) -> dict[str, dict]:
@@ -149,6 +153,7 @@ def fetch_channel_episodes(token: str, ep_re: re.Pattern[str], rows: list[list],
     idx = build_match_index(rows)
     uploads_id = items[0]["contentDetails"]["relatedPlaylists"]["uploads"]
     found: dict[str, dict] = {}
+    multi_slug_vids: dict[str, list[tuple[str, str, str, str]]] = {}
     page_token = ""
     scanned = 0
     while scanned < max_scan:
@@ -164,8 +169,11 @@ def fetch_channel_episodes(token: str, ep_re: re.Pattern[str], rows: list[list],
             privacy = it.get("status", {}).get("privacyStatus", "")
             if not vid:
                 continue
-            ep_id, prio = match_video_episode(title, snip.get("description", ""), ep_re, idx)
+            ep_id, prio, matched_slug = match_video_episode(title, snip.get("description", ""), ep_re, idx)
             if not ep_id:
+                continue
+            if matched_slug and len(idx["slug_to_eps"].get(matched_slug, [])) > 1 and privacy in ("public", "unlisted"):
+                multi_slug_vids.setdefault(matched_slug, []).append((snip.get("publishedAt", ""), vid, privacy, title))
                 continue
             rank = (1 if privacy in ("public", "unlisted") else 0, prio)
             cur = found.get(ep_id)
@@ -174,6 +182,15 @@ def fetch_channel_episodes(token: str, ep_re: re.Pattern[str], rows: list[list],
         page_token = data.get("nextPageToken", "")
         if not page_token:
             break
+    for slug, raw_vids in multi_slug_vids.items():
+        seen_v: set[str] = set()
+        uniq_vids = []
+        for item in sorted(raw_vids, key=lambda x: x[0]):
+            if item[1] not in seen_v:
+                seen_v.add(item[1])
+                uniq_vids.append(item)
+        for ep_id, (_, vid, privacy, title) in zip(idx["slug_to_eps"][slug], uniq_vids):
+            found[ep_id] = {"video_id": vid, "privacy": privacy, "title": title, "rank": (1, 3)}
     return found
 
 
@@ -278,7 +295,7 @@ def main() -> int:
         if ep_id not in catalog_ids or yt_map.get(ep_id) == info["video_id"]:
             continue
         vid = info["video_id"]
-        if ep_id in yt_map:
+        if ep_id in yt_map and info.get("rank", (0, 0))[1] < 3:
             continue
         if info["privacy"] in ("public", "unlisted") or is_oembed_ready(vid, timeout):
             yt_map[ep_id] = vid

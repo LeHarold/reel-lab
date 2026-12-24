@@ -8,9 +8,9 @@ function activeSeries(){
  const list=base.filter(s=>present.has(s.code))
  for(const c of present)if(!list.some(s=>s.code===c))list.push(seriesCfg(c))
  const u=typeof authMgr!=='undefined'?authMgr?.getUser?.():null
- if(!u)return list
- const allow=new Set(visibleSeriesCodes(u,list.map(s=>s.code),typeof ytMap!=='undefined'?ytMap:{}))
- return list.filter(s=>allow.has(s.code))
+ const allow=u?new Set(visibleSeriesCodes(u,list.map(s=>s.code),typeof ytMap!=='undefined'?ytMap:{})):null
+ const out=allow?list.filter(s=>allow.has(s.code)):list
+ return typeof applySeriesOrder==='function'&&typeof navMgr!=='undefined'&&navMgr?applySeriesOrder(out,navMgr.getConfig()):out
 }
 function visibleCatalog(){const allow=new Set(activeSeries().map(s=>s.code));return catalog.filter(r=>allow.has(epSeries(r[0])))}
 const store={
@@ -28,8 +28,9 @@ const store={
 }
 const seenSet=new Set(store.json('reel_seen',[])),favSet=new Set(store.json('reel_favs',[]))
 function saveSet(k,set){store.set(k,JSON.stringify([...set]))}
-let series='',cat='全部',lastY=0,globalSearch=false,readTimer=null,curCtx={},backupCtrl=null,loginUI=null,dynLatest='',hideLocked=store.get('reel_hide_locked','1')!=='0',layout=store.get('reel_layout','grid')==='list'?'list':'grid'
-const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:(u,r)=>{series='';globalSearch=false;syncAuthUI();route();if(!u&&r)loginUI?.setMsg(r,true)}})
+let series='',cat='全部',activeGroup='',lastY=0,globalSearch=false,readTimer=null,curCtx={},backupCtrl=null,loginUI=null,dynLatest='',hideLocked=store.get('reel_hide_locked','1')!=='0',layout=store.get('reel_layout','grid')==='list'?'list':'grid'
+const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:(u,r)=>{series='';activeGroup='';globalSearch=false;syncAuthUI();route();if(!u&&r)loginUI?.setMsg(r,true)}})
+const navMgr=typeof createNavConfigManager==='function'?createNavConfigManager({config:typeof authConfig!=='undefined'?authConfig:{},auth:authMgr,fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,onChange:()=>{renderTabs();if(!$('home').hidden)filter()}}):null
 const epUnlocked=id=>canAccessEpisode(authMgr.getUser(),id,typeof ytMap!=='undefined'?ytMap:{}),isAdmin=()=>authMgr.getUser()?.role==='admin',isUnpub=id=>!(typeof ytMap!=='undefined'&&ytMap[id])
 function syncDash(){if(typeof renderDashboard==='function')renderDashboard({el:$('dash'),catalog:visibleCatalog(),series,seenSet,favSet,seriesCfg,epSeries,epNum,canAccess:epUnlocked,onOpenBackup:()=>backupCtrl?.open()})}
 function syncHeroLocks(){
@@ -50,20 +51,21 @@ function syncAuthUI(){
 if($('authBtn'))$('authBtn').onclick=()=>{if(authMgr.getUser())authMgr.signOut();location.hash='login'}
 if($('sort')&&['id-asc','id-desc','date-desc','date-asc'].includes(store.get('reel_sort',''))) $('sort').value=store.get('reel_sort','id-asc')
 if($('layout'))$('layout').textContent=layout==='list'?'⊞ 卡片':'☰ 清單'
-function renderCats(){
- const cats=typeof getSeriesCategories==='function'?getSeriesCategories(series,catalog):['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊']
- if(!cats.includes(cat))cat='全部'
- $('cats').hidden=cats.length<2||globalSearch
- $('cats').innerHTML=cats.map(x=>'<button type="button">'+x+'</button>').join('')
-}
+function renderCats(){const cats=typeof getSeriesCategories==='function'?getSeriesCategories(series,catalog):['全部','自然科學','心理與學習','經濟與決策','數學與統計','工程與資訊'];if(!cats.includes(cat))cat='全部';$('cats').hidden=cats.length<2||globalSearch;$('cats').innerHTML=cats.map(x=>'<button type="button">'+x+'</button>').join('')}
 renderCats()
 $('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;filter()}}
 function art(id){const n=epNum(id);return '<svg viewBox="0 0 300 180" fill="none" stroke="'+['#136b64','#c46936','#435e92'][n%3]+'">'+Array.from({length:18},(_,i)=>'<ellipse cx="150" cy="90" rx="'+(48+i*3)+'" ry="'+(24+n%20)+'" transform="rotate('+(i*(3+n%6)+n*7)+' 150 90)" opacity=".65"/>').join('')+'</svg>'}
 function renderTabs(){
  if(!$('seriesNav'))return
- $('seriesNav').innerHTML=activeSeries().map(s=>`<a href="#${s.code}" class="${s.code===series?'active':''}" style="--accent:${s.color}">${s.code}　${s.name}</a>`).join('')
+ const all=activeSeries(),groups=navMgr&&typeof visibleNavGroups==='function'?visibleNavGroups(navMgr.getConfig(),all.map(s=>s.code)):[]
+ let grp=groups.find(g=>g.id===activeGroup)
+ if(!grp||(series&&!grp.series.includes(series))){activeGroup='';grp=null}
+ if($('groupSelect')){$('groupSelect').hidden=!groups.length;$('groupSelect').innerHTML=`<option value="">全部清單 (${all.length})</option>`+groups.map(g=>`<option value="${g.id}">${escHtml(g.name)} (${g.series.length})</option>`).join('');$('groupSelect').value=activeGroup}
+ const shown=grp?all.filter(s=>grp.series.includes(s.code)):all
+ $('seriesNav').innerHTML=shown.map(s=>`<a href="#${s.code}" class="${s.code===series?'active':''}" style="--accent:${s.color}">${s.code}　${s.name}</a>`).join('')
  $('seriesNav').querySelector?.('a.active')?.scrollIntoView?.({block:'nearest',inline:'center'})
 }
+if($('groupSelect'))$('groupSelect').onchange=()=>{activeGroup=$('groupSelect').value;const g=navMgr&&typeof visibleNavGroups==='function'?visibleNavGroups(navMgr.getConfig(),activeSeries().map(s=>s.code)).find(x=>x.id===activeGroup):null;if(g&&!g.series.includes(series))location.hash=g.series[0];else renderTabs()}
 function toggleFav(id){if(favSet.has(id))favSet.delete(id);else favSet.add(id);saveSet('reel_favs',favSet);if(!$('home').hidden)filter();else syncDash()}
 function toggleSeen(id,force){const next=force!==undefined?force:!seenSet.has(id);if(next)seenSet.add(id);else seenSet.delete(id);saveSet('reel_seen',seenSet);if(!$('home').hidden)filter();else syncDash();return next}
 function renderDynHero(code){
@@ -142,12 +144,7 @@ $('q').oninput=filter
 if($('kind'))$('kind').onchange=filter
 if($('progress'))$('progress').onchange=filter
 if($('sort'))$('sort').onchange=()=>{store.set('reel_sort',$('sort').value);filter()}
-if($('layout'))$('layout').onclick=()=>{
- layout=layout==='list'?'grid':'list'
- store.set('reel_layout',layout)
- $('cards').className=layout==='list'?'grid list':'grid'
- $('layout').textContent=layout==='list'?'⊞ 卡片':'☰ 清單'
-}
+if($('layout'))$('layout').onclick=()=>{layout=layout==='list'?'grid':'list';store.set('reel_layout',layout);$('cards').className=layout==='list'?'grid list':'grid';$('layout').textContent=layout==='list'?'⊞ 卡片':'☰ 清單'}
 function syncHideBtn(){if($('hideLockedBtn')){$('hideLockedBtn').textContent=hideLocked?'✓ 已隱藏未上映':'隱藏未上映';$('hideLockedBtn').className=hideLocked?'active':'';$('hideLockedBtn').setAttribute('aria-pressed',String(hideLocked))}}
 syncHideBtn()
 if($('hideLockedBtn'))$('hideLockedBtn').onclick=()=>{hideLocked=!hideLocked;store.set('reel_hide_locked',hideLocked?'1':'0');syncHideBtn();filter()}
@@ -250,13 +247,13 @@ async function route(){
  }
 }
 if(typeof initLoginUI==='function')loginUI=initLoginUI({auth:authMgr,store})
-if(typeof initAdminModal==='function')initAdminModal({auth:authMgr,getSeriesList:()=>typeof seriesList!=='undefined'?seriesList:[]})
+if(typeof initAdminModal==='function')initAdminModal({auth:authMgr,navMgr,getSeriesList:()=>typeof seriesList!=='undefined'?seriesList:[]})
 if(typeof initBackupModal==='function')backupCtrl=initBackupModal({store,seenSet,favSet,saveSet,onRestored:()=>{renderTabs();filter()}})
 if(typeof initKeyboardShortcuts==='function')initKeyboardShortcuts({getContext:()=>curCtx})
 history.scrollRestoration='manual';onhashchange=route
 if($('ewArt'))$('ewArt').insertAdjacentHTML('beforeend',art('EW058'))
 renderTabs()
-if(typeof window!=='undefined'&&typeof fetch==='function')authMgr.restore().finally(()=>{syncAuthUI();route()});else{syncAuthUI();route()}
+if(typeof window!=='undefined'&&typeof fetch==='function'){navMgr?.load();authMgr.restore().finally(()=>{syncAuthUI();route()})}else{syncAuthUI();route()}
 
 if(typeof window!=='undefined'){
  window.addEventListener('scroll',()=>{if($('toTop'))$('toTop').hidden=(window.scrollY||0)<400},{passive:true})
