@@ -135,9 +135,45 @@ def discover_series_folders(cfg_list: list[dict], token: str) -> tuple[list[tupl
     return targets, changed
 
 
+_MEDIA_TAIL_RE = re.compile(r"(?:[_\-\s.](?:15s|30s|60s|9x16|16x9))+$", re.I)
+_VER_TAIL_RE = re.compile(r"(?:[_\-\s.]|(?<=[^\x00-\x7f]))v(\d+)$", re.I)
+
+
+def strip_media_ver_tail(stem: str) -> str:
+    s = stem
+    while True:
+        s2 = _MEDIA_TAIL_RE.sub("", s)
+        if s2 != s:
+            s = s2
+            continue
+        m = _VER_TAIL_RE.search(s)
+        if m:
+            s = s[: m.start()]
+            continue
+        break
+    return s
+
+
+def parse_version(name: str) -> int:
+    s = Path(name).stem
+    ver = 1
+    while True:
+        s2 = _MEDIA_TAIL_RE.sub("", s)
+        if s2 != s:
+            s = s2
+            continue
+        m = _VER_TAIL_RE.search(s)
+        if m:
+            ver = max(ver, int(m.group(1)))
+            s = s[: m.start()]
+            continue
+        break
+    return ver
+
+
 def norm_key(stem: str) -> str:
     s = re.sub(r"^(?:\d{8}_\d{2}_|\d{4}-\d{2}-\d{2}--\d{2}[_-])", "", stem)
-    return re.sub(r"(?:_(?:15s|30s|60s|9x16|16x9|v\d+))+$", "", s, flags=re.I).lower()
+    return strip_media_ver_tail(s).lower()
 
 
 def collect_candidates(files: list[dict], root_folder_id: str) -> list[dict]:
@@ -150,13 +186,16 @@ def collect_candidates(files: list[dict], root_folder_id: str) -> list[dict]:
         slot = by_dir_stem.setdefault((f["parent_id"], norm_key(p.stem)), {})
         ext = p.suffix.lower()
         prev = slot.get(ext)
-        if not prev or (f.get("modifiedTime", ""), f["name"]) > (prev.get("modifiedTime", ""), prev["name"]):
+        rank = (parse_version(f["name"]), f.get("modifiedTime", ""), f["name"])
+        prev_rank = (parse_version(prev["name"]), prev.get("modifiedTime", ""), prev["name"]) if prev else None
+        if not prev or rank > prev_rank:
             slot[ext] = f
 
     for f in files:
         low = f["name"].lower()
         if low.endswith(".zip"):
-            cands.append({"kind": "zip", "key_id": f["id"], "name": f["name"], "rel": f["rel_path"], "created": f.get("createdTime", ""), "file": f})
+            v = parse_version(f["name"])
+            cands.append({"kind": "zip", "key_id": f["id"], "name": f["name"], "rel": f["rel_path"], "created": f.get("createdTime", ""), "file": f, "ver": v, "html_ver": v, "mp4_ver": v, "norm": norm_key(Path(f["name"]).stem)})
         elif low.endswith((".html", ".mp4")):
             if f["parent_id"] != root_folder_id:
                 by_subdir.setdefault(f["parent_id"], []).append(f)
@@ -168,7 +207,10 @@ def collect_candidates(files: list[dict], root_folder_id: str) -> list[dict]:
         mp4s = [f for f in sub_files if f["name"].lower().endswith(".mp4")]
         if len(htmls) == 1 and len(mp4s) == 1:
             stem = Path(htmls[0]["rel_path"]).parent.name
-            cands.append({"kind": "pair", "key_id": f"{htmls[0]['id']}+{mp4s[0]['id']}", "name": stem, "rel": htmls[0]["rel_path"], "created": htmls[0].get("createdTime") or mp4s[0].get("createdTime", ""), "html_file": htmls[0], "mp4_file": mp4s[0]})
+            hv, mv = parse_version(htmls[0]["name"]), parse_version(mp4s[0]["name"])
+            ver = max(hv, mv, parse_version(stem), 1)
+            norm = norm_key(Path(htmls[0]["name"]).stem)
+            cands.append({"kind": "pair", "key_id": f"{htmls[0]['id']}+{mp4s[0]['id']}", "name": stem, "rel": htmls[0]["rel_path"], "created": htmls[0].get("createdTime") or mp4s[0].get("createdTime", ""), "html_file": htmls[0], "mp4_file": mp4s[0], "ver": ver, "html_ver": hv, "mp4_ver": mv, "norm": norm})
         else:
             for f in sub_files:
                 put_file(f)
@@ -176,12 +218,16 @@ def collect_candidates(files: list[dict], root_folder_id: str) -> list[dict]:
     for _, pair in sorted(by_dir_stem.items()):
         h_f, m_f = pair.get(".html"), pair.get(".mp4")
         stem = Path((h_f or m_f)["name"]).stem
+        hv = parse_version(h_f["name"]) if h_f else 0
+        mv = parse_version(m_f["name"]) if m_f else 0
+        ver = max(hv, mv, 1)
+        norm = norm_key(stem)
         if h_f and m_f:
-            cands.append({"kind": "pair", "key_id": f"{h_f['id']}+{m_f['id']}", "name": stem, "rel": h_f["rel_path"], "created": h_f.get("createdTime") or m_f.get("createdTime", ""), "html_file": h_f, "mp4_file": m_f})
+            cands.append({"kind": "pair", "key_id": f"{h_f['id']}+{m_f['id']}", "name": stem, "rel": h_f["rel_path"], "created": h_f.get("createdTime") or m_f.get("createdTime", ""), "html_file": h_f, "mp4_file": m_f, "ver": ver, "html_ver": hv, "mp4_ver": mv, "norm": norm})
         elif m_f:
-            cands.append({"kind": "video", "key_id": m_f["id"], "name": stem, "rel": m_f["rel_path"], "created": m_f.get("createdTime", ""), "mp4_file": m_f})
+            cands.append({"kind": "video", "key_id": m_f["id"], "name": stem, "rel": m_f["rel_path"], "created": m_f.get("createdTime", ""), "mp4_file": m_f, "ver": ver, "html_ver": 0, "mp4_ver": mv, "norm": norm})
         elif h_f:
-            cands.append({"kind": "page", "key_id": h_f["id"], "name": stem, "rel": h_f["rel_path"], "created": h_f.get("createdTime", ""), "html_file": h_f})
+            cands.append({"kind": "page", "key_id": h_f["id"], "name": stem, "rel": h_f["rel_path"], "created": h_f.get("createdTime", ""), "html_file": h_f, "ver": ver, "html_ver": hv, "mp4_ver": 0, "norm": norm})
     return cands
 
 
@@ -234,7 +280,7 @@ def parse_title(series: str, stem: str, raw_html: str) -> str:
             if clean:
                 return clean
     cleaned = re.sub(r"^(?:\d{8}(?:_\d{2})?_|\d{4}-\d{2}-\d{2}--\d{2}[_-]?)", "", stem)
-    cleaned = re.sub(r"(?:_(?:15s|30s|60s|9x16|16x9|v\d+))+$", "", cleaned, flags=re.I)
+    cleaned = strip_media_ver_tail(cleaned)
     return re.sub(r"_+", " ", cleaned).strip() or stem
 
 
@@ -302,18 +348,35 @@ def main() -> int:
     ew_sources = json.loads(ew_sources_path.read_text("utf-8"))
     approved = json.loads(approved_path.read_text("utf-8"))
     rows = json.loads((DIST_DIR / "catalog.js").read_text("utf-8").split("=", 1)[1])
+    yt_path = DIST_DIR / "yt-map.js"
+    yt_ids = set(json.loads(yt_path.read_text("utf-8").split("=", 1)[1])) if yt_path.is_file() else set()
+    row_idx = {r[0]: i for i, r in enumerate(rows)}
 
     skipped = imported.get("_skipped", [])
     imp_entries = [v for k, v in imported.items() if k != "_skipped" and isinstance(v, dict)]
     known_ids = {v.get("file_id") for v in imp_entries + skipped if v.get("file_id")}
-    known_ep_tags: set[tuple[str, str]] = set()
+    existing_by_tag: dict[tuple[str, str], str] = {}
+    existing_by_norm: dict[tuple[str, str], str] = {}
     for ep_k, v in imported.items():
-        if ep_k == "_skipped" or not isinstance(v, dict):
+        if ep_k == "_skipped" or not isinstance(v, dict) or ep_k not in row_idx:
             continue
         mk = re.match(r"^([A-Z]+)", ep_k)
-        tag = extract_ep_tag(v.get("name", ""))
-        if mk and tag:
-            known_ep_tags.add((mk.group(1), tag))
+        if not mk:
+            continue
+        ep_code = mk.group(1)
+        ep_name = v.get("name", "")
+        tag = extract_ep_tag(ep_name)
+        if tag:
+            existing_by_tag[(ep_code, tag)] = ep_k
+        nk = norm_key(Path(ep_name).stem)
+        if nk:
+            existing_by_norm[(ep_code, nk)] = ep_k
+    for ep_k, v in ew_sources.items():
+        if ep_k not in row_idx or not isinstance(v, dict):
+            continue
+        nk = norm_key(Path(str(v.get("zip", ""))).stem)
+        if nk:
+            existing_by_norm.setdefault(("EW", nk), ep_k)
     known_hashes = (
         {v.get("sha256") for v in imp_entries + skipped if v.get("sha256")}
         | {v.get("sha256") for v in ew_sources.values() if v.get("sha256")}
@@ -326,26 +389,71 @@ def main() -> int:
             next_num[m.group(1)] = max(next_num.get(m.group(1), 0), int(m.group(2)))
 
     added: list[str] = []
+    updated: list[str] = []
     for s_cfg, fid in targets:
         code = s_cfg["code"]
         raw_cands = collect_candidates(list_folder_recursive(fid, token), fid)
-        latest_by_ep: dict[str, dict] = {}
-        cands: list[dict] = []
+        best_by_key: dict[tuple[str, str], dict] = {}
         for cand in raw_cands:
+            tag = extract_ep_tag(cand["name"])
+            logical_key = ("tag", tag) if tag else ("norm", cand["norm"])
+            prev_c = best_by_key.get(logical_key)
+            c_rank = (cand["ver"], cand["html_ver"] + cand["mp4_ver"], cand["created"], cand["name"])
+            p_rank = (prev_c["ver"], prev_c["html_ver"] + prev_c["mp4_ver"], prev_c["created"], prev_c["name"]) if prev_c else None
+            if not prev_c or c_rank > p_rank:
+                best_by_key[logical_key] = cand
+        cands = sorted(best_by_key.values(), key=lambda x: (extract_ep_tag(x["name"]) or x["norm"], x["name"]))
+        for cand in cands:
             if cand["key_id"] in known_ids:
                 continue
             tag = extract_ep_tag(cand["name"])
-            if tag:
-                if (code, tag) in known_ep_tags:
+            target_ep = (existing_by_tag.get((code, tag)) if tag else None) or existing_by_norm.get((code, cand["norm"]))
+            if target_ep:
+                prev_imp = imported.get(target_ep, {})
+                prev_ver = int(prev_imp.get("ver") or parse_version(prev_imp.get("name", "")))
+                prev_mode = prev_imp.get("mode", "full")
+                prev_hv = int(prev_imp.get("html_ver", 1 if prev_mode in ("full", "page") else 0))
+                prev_mv = int(prev_imp.get("mp4_ver", 1 if prev_mode in ("full", "video") else 0))
+                can_upgrade = (
+                    cand["ver"] >= 2
+                    and cand["ver"] >= prev_ver
+                    and (cand["html_ver"] == 0 or cand["html_ver"] >= prev_hv)
+                    and (cand["mp4_ver"] == 0 or cand["mp4_ver"] >= prev_mv)
+                )
+                if not can_upgrade:
                     continue
-                prev = latest_by_ep.get(tag)
-                if not prev or (cand["created"], cand["name"]) > (prev["created"], prev["name"]):
-                    latest_by_ep[tag] = cand
-            else:
-                cands.append(cand)
-        cands.extend(sorted(latest_by_ep.values(), key=lambda x: (extract_ep_tag(x["name"]), x["name"])))
-        for cand in cands:
-            tag = extract_ep_tag(cand["name"])
+                payload = read_payload(cand, token)
+                if not payload or payload[3] in known_hashes:
+                    continue
+                mode, mp4_b, html_b, sha = payload
+                raw_html = html_b.decode("utf-8", errors="replace") if html_b else ""
+                stem = Path(cand["name"]).stem
+                old_row = rows[row_idx[target_ep]]
+                old_title, old_cat, old_sub, old_stamp = old_row[1], old_row[2], old_row[3], old_row[4]
+                new_title = parse_title(code, stem, raw_html) if (html_b or not old_title) else old_title
+                new_cat = infer_category(code, new_title, raw_html, s_cfg["name"]) if (html_b or not old_cat) else old_cat
+                if args.dry_run:
+                    print(f"[DRY-RUN][UPGRADE v{cand['ver']}] {target_ep} ({mode}) <- {cand['rel']} | {new_title}")
+                else:
+                    if mp4_b:
+                        remux_mp4_and_poster(mp4_b, DIST_DIR / f"{target_ep}.mp4", DIST_DIR / f"{target_ep}.jpg", ff_path, overwrite_poster=True)
+                    if html_b:
+                        write_lesson_js(raw_html, DIST_DIR / f"{target_ep}.js", optimize_img=True, max_w=1100, ff_path=ff_path)
+                    has_js = (DIST_DIR / f"{target_ep}.js").is_file()
+                    has_vid = (DIST_DIR / f"{target_ep}.mp4").is_file() or (target_ep in yt_ids)
+                    final_mode = "full" if (has_js and has_vid) else ("video" if has_vid else "page")
+                    rows[row_idx[target_ep]] = [target_ep, new_title, new_cat, old_sub, old_stamp] + ([final_mode] if final_mode in ("video", "page") else [])
+                    if code == "K":
+                        approved[target_ep] = [new_title, sha]
+                    elif code == "EW":
+                        ew_sources[target_ep] = {"title": new_title, "stamp": old_stamp, "zip": cand["rel"], "sha256": sha, "version": f"v{cand['ver']}"}
+                    imported[target_ep] = {"file_id": cand["key_id"], "sha256": sha, "name": cand["rel"], "stamp": old_stamp, "mode": final_mode, "ver": cand["ver"], "html_ver": cand["html_ver"], "mp4_ver": cand["mp4_ver"]}
+                    updated.append(target_ep)
+                    print(f"已更新 {target_ep} (v{cand['ver']}, {final_mode}): {new_title}")
+                known_ids.add(cand["key_id"])
+                known_hashes.add(sha)
+                continue
+
             payload = read_payload(cand, token)
             if not payload or payload[3] in known_hashes:
                 continue
@@ -369,12 +477,14 @@ def main() -> int:
                 if code == "K":
                     insert_at = next((i for i, r in enumerate(rows) if not r[0].startswith("K")), len(rows))
                     rows.insert(insert_at, row)
+                    row_idx = {r[0]: i for i, r in enumerate(rows)}
                     approved[ep_id] = [title, sha]
                 else:
+                    row_idx[ep_id] = len(rows)
                     rows.append(row)
                     if code == "EW":
-                        ew_sources[ep_id] = {"title": title, "stamp": stamp, "zip": cand["rel"], "sha256": sha, "version": "original"}
-                imported[ep_id] = {"file_id": cand["key_id"], "sha256": sha, "name": cand["rel"], "stamp": stamp, "mode": mode}
+                        ew_sources[ep_id] = {"title": title, "stamp": stamp, "zip": cand["rel"], "sha256": sha, "version": f"v{cand['ver']}" if cand["ver"] >= 2 else "original"}
+                imported[ep_id] = {"file_id": cand["key_id"], "sha256": sha, "name": cand["rel"], "stamp": stamp, "mode": mode, "ver": cand["ver"], "html_ver": cand["html_ver"], "mp4_ver": cand["mp4_ver"]}
                 added.append(ep_id)
                 print(f"已匯入 {ep_id} ({mode}): {title}")
 
@@ -382,15 +492,17 @@ def main() -> int:
             known_ids.add(cand["key_id"])
             known_hashes.add(sha)
             if tag:
-                known_ep_tags.add((code, tag))
+                existing_by_tag[(code, tag)] = ep_id
+            if cand["norm"]:
+                existing_by_norm[(code, cand["norm"])] = ep_id
 
     if args.dry_run:
         return 0
     if cfg_changed:
         cfg_path.write_text(json.dumps(cfg_list, ensure_ascii=False, indent=2) + "\n", "utf-8")
         write_series_js(cfg_list)
-    if not added:
-        print("Google Drive 無新集數。")
+    if not added and not updated:
+        print("Google Drive 無新集數或 v2 更新。")
         return 0
 
     ew_sources_path.write_text(json.dumps(ew_sources, ensure_ascii=False, indent=1), "utf-8")
@@ -398,7 +510,12 @@ def main() -> int:
     imported_path.write_text(json.dumps(imported, ensure_ascii=False, indent=2) + "\n", "utf-8")
     (REPO_DIR / "timestamps.json").write_text(json.dumps([r[4] for r in rows]), "utf-8")
     (DIST_DIR / "catalog.js").write_text("const catalog=" + json.dumps(rows, ensure_ascii=False), "utf-8")
-    print(f"Drive 同步完成：新增 {len(added)} 集 ({', '.join(added)})")
+    parts = []
+    if added:
+        parts.append(f"新增 {len(added)} 集 ({', '.join(added)})")
+    if updated:
+        parts.append(f"更新 {len(updated)} 集 ({', '.join(updated)})")
+    print("Drive 同步完成：" + "；".join(parts))
     return 0
 
 

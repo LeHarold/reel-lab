@@ -4,6 +4,10 @@ const ctx={document:{getElementById:id=>elements[id]??={insertAdjacentHTML(){},c
 vm.createContext(ctx)
 vm.runInContext(read('catalog.js')+';'+read('yt-map.js')+';'+read('series.js')+';this.rows=catalog;this.ytMap=ytMap;this.seriesList=seriesList;'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('features.js')+';'+read('app.js'),ctx)
 vm.runInContext("authMgr.setMockUser({uid:'u1',email:'p@test',name:'Plus',role:'plus',allowedSeries:[],enabled:true})",ctx)
+ctx.location.hash='#EW';ctx.route()
+assert(elements.hideLockedBtn.textContent.includes('已隱藏')&&elements.cards.innerHTML.includes('EW001')&&!elements.cards.innerHTML.includes('EW059'))
+elements.hideLockedBtn.onclick()
+assert(elements.cards.innerHTML.includes('EW059'))
 
 const kCount=ctx.rows.filter(x=>x[0].startsWith('K')).length
 const ewCount=ctx.rows.filter(x=>x[0].startsWith('EW')).length
@@ -223,7 +227,10 @@ assert(elements.cards.innerHTML.includes('EW059')&&elements.cards.innerHTML.incl
 elements.progress.value='all';ctx.filter()
 elements.hideLockedBtn.onclick()
 assert(elements.cards.innerHTML.includes('EW001')&&!elements.cards.innerHTML.includes('EW059'))
-elements.hideLockedBtn.onclick()
+elements.progress.value='unpub';ctx.filter()
+assert(elements.cards.innerHTML.includes('EW059')&&elements.cards.innerHTML.includes('待發布'))
+elements.reset.onclick()
+assert(elements.hideLockedBtn.textContent==='隱藏未上映'&&elements.cards.innerHTML.includes('EW059'))
 vm.runInContext("authMgr.setMockUser({uid:'p1',email:'p@test',name:'Plus',role:'plus',allowedSeries:[],enabled:true})",ctx)
 ctx.location.hash='#EW059';ctx.route()
 assert(elements.optUnpub.hidden===true&&!elements.view.innerHTML.includes('待發布'))
@@ -234,6 +241,7 @@ vm.createContext(simCtx)
 const simCatalog=[['K001','測試K','自然科學','','2026-12-09--22'],['EW001','測試EW','電磁與科技','','2026-12-09--22'],['CN001','測試純影片','中國載具科普','','2026-12-18--10','video'],['HDA001','測試純圖解','德國遊學指南','','2026-12-18--11','page']]
 vm.runInContext('const catalog='+JSON.stringify(simCatalog)+';'+read('yt-map.js')+';'+read('series.js')+';'+read('auth-config.js')+';'+read('auth.js')+';'+read('admin.js')+';'+read('features.js')+';'+read('app.js'),simCtx)
 vm.runInContext("authMgr.setMockUser({uid:'s1',email:'s@test',name:'Sim',role:'plus',allowedSeries:[],enabled:true})",simCtx)
+simEl.hideLockedBtn.onclick()
 assert(simEl.seriesNav.innerHTML.includes('href="#CN"')&&simEl.seriesNav.innerHTML.includes('href="#HDA"'))
 simCtx.location.hash='#CN';simCtx.route()
 assert(!simEl.dynHero.hidden&&simEl.dynHero.innerHTML.includes('CN001')&&simEl.cards.innerHTML.includes('▶ 純影片'))
