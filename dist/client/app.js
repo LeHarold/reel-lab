@@ -7,8 +7,12 @@ function activeSeries(){
  const base=typeof seriesList!=='undefined'?seriesList:[]
  const list=base.filter(s=>present.has(s.code))
  for(const c of present)if(!list.some(s=>s.code===c))list.push(seriesCfg(c))
- return list
+ const u=typeof authMgr!=='undefined'?authMgr?.getUser?.():null
+ if(!u)return list
+ const allow=new Set(visibleSeriesCodes(u,list.map(s=>s.code),typeof ytMap!=='undefined'?ytMap:{}))
+ return list.filter(s=>allow.has(s.code))
 }
+function visibleCatalog(){const allow=new Set(activeSeries().map(s=>s.code));return catalog.filter(r=>allow.has(epSeries(r[0])))}
 const store={
  get(k,d){
   if(typeof localStorage==='undefined')return d
@@ -25,9 +29,9 @@ const store={
 const seenSet=new Set(store.json('reel_seen',[])),favSet=new Set(store.json('reel_favs',[]))
 function saveSet(k,set){store.set(k,JSON.stringify([...set]))}
 let series='',cat='全部',lastY=0,globalSearch=false,readTimer=null,curCtx={},backupCtrl=null,dynLatest='',layout=store.get('reel_layout','grid')==='list'?'list':'grid'
-const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:()=>{syncAuthUI();route()}})
+const authMgr=createAuthManager({config:typeof authConfig!=='undefined'?authConfig:{},fetchFn:typeof fetch==='function'?(typeof window!=='undefined'?fetch.bind(window):fetch):null,storage:typeof localStorage!=='undefined'?localStorage:null,sessionStore:typeof sessionStorage!=='undefined'?sessionStorage:null,onChange:()=>{series='';globalSearch=false;syncAuthUI();route()}})
 const epUnlocked=id=>canAccessEpisode(authMgr.getUser(),id,typeof ytMap!=='undefined'?ytMap:{})
-function syncDash(){if(typeof renderDashboard==='function')renderDashboard({el:$('dash'),catalog,series,seenSet,favSet,seriesCfg,epSeries,epNum,canAccess:epUnlocked,onOpenBackup:()=>backupCtrl?.open()})}
+function syncDash(){if(typeof renderDashboard==='function')renderDashboard({el:$('dash'),catalog:visibleCatalog(),series,seenSet,favSet,seriesCfg,epSeries,epNum,canAccess:epUnlocked,onOpenBackup:()=>backupCtrl?.open()})}
 function syncHeroLocks(){
  if(typeof syncHeroCta!=='function')return
  syncHeroCta($('kHero'),'K023',epUnlocked('K023'))
@@ -52,10 +56,7 @@ function renderCats(){
 }
 renderCats()
 $('cats').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;filter()}}
-function art(id){
- const n=epNum(id)
- return '<svg viewBox="0 0 300 180" fill="none" stroke="'+['#136b64','#c46936','#435e92'][n%3]+'">'+Array.from({length:18},(_,i)=>'<ellipse cx="150" cy="90" rx="'+(48+i*3)+'" ry="'+(24+n%20)+'" transform="rotate('+(i*(3+n%6)+n*7)+' 150 90)" opacity=".65"/>').join('')+'</svg>'
-}
+function art(id){const n=epNum(id);return '<svg viewBox="0 0 300 180" fill="none" stroke="'+['#136b64','#c46936','#435e92'][n%3]+'">'+Array.from({length:18},(_,i)=>'<ellipse cx="150" cy="90" rx="'+(48+i*3)+'" ry="'+(24+n%20)+'" transform="rotate('+(i*(3+n%6)+n*7)+' 150 90)" opacity=".65"/>').join('')+'</svg>'}
 function renderTabs(){
  if(!$('seriesNav'))return
  $('seriesNav').innerHTML=activeSeries().map(s=>`<a href="#${s.code}" class="${s.code===series?'active':''}" style="--accent:${s.color}">${s.code}　${s.name}</a>`).join('')
@@ -85,7 +86,10 @@ function matchRow(r,q,m){
 function filter(){
  const rawQ=$('q').value,q=rawQ.normalize('NFKC').toUpperCase().replace(/[ #第集]/g,''),m=q.match(/^([A-Z]+)?0*(\d+)$/)
  const sortBy=($('sort')&&$('sort').value)||'id-asc',prog=($('progress')&&$('progress').value)||'all',cfg=seriesCfg(series)
- const pool=globalSearch?catalog:catalog.filter(r=>epSeries(r[0])===series)
+ const act=activeSeries(),vRows=visibleCatalog()
+ if(act.length<=1)globalSearch=false
+ if($('scopeBtn')){$('scopeBtn').hidden=act.length<=1;$('scopeBtn').textContent=globalSearch?'🌐 全站':'本系列';$('scopeBtn').className=globalSearch?'active':''}
+ const pool=globalSearch?vRows:vRows.filter(r=>epSeries(r[0])===series)
  const showCats=!globalSearch&&($('cats').children.length>1)
  $('cats').hidden=!showCats
  if($('label'))$('label').textContent=globalSearch?'全站搜尋':cfg.name
@@ -148,7 +152,7 @@ $('reset').onclick=()=>{
  if($('sort')){$('sort').value='id-asc';store.set('reel_sort','id-asc')}
  cat='全部';filter()
 }
-$('lucky').onclick=()=>{const pool=catalog.filter(x=>(globalSearch||epSeries(x[0])===series)&&epUnlocked(x[0])&&mediaMode(x)!=='brief'&&mediaMode(x)!=='excerpt'&&location.hash!=='#'+x[0]);if(pool.length)location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
+$('lucky').onclick=()=>{const pool=visibleCatalog().filter(x=>(globalSearch||epSeries(x[0])===series)&&epUnlocked(x[0])&&mediaMode(x)!=='brief'&&mediaMode(x)!=='excerpt'&&location.hash!=='#'+x[0]);if(pool.length)location.hash=pool[Math.floor(Math.random()*pool.length)][0]}
 const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
 function script(name){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=name+'.js';s.onload=resolve;s.onerror=reject;document.head.append(s)})}
 const linkHook=`<style>table{max-width:100%}@media(max-width:600px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}}</style><script>document.addEventListener("click",e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute("href");if(h.startsWith("#")){e.preventDefault();document.getElementById(h.slice(1))?.scrollIntoView();return}if(/^https?:\\/\\//i.test(h)){a.target="_blank";a.rel="noopener noreferrer"}})</script>`
@@ -168,9 +172,9 @@ async function route(){
   document.body.className='';document.title='登入 · 知識放映室';curCtx={};scrollTo(0,0);return
  }
  if($('authGate'))$('authGate').hidden=true
- if(user&&key==='LOGIN'){location.hash='K';return}
- const act=activeSeries()
- const next=r?epSeries(r[0]):act.some(s=>s.code===key)?key:'K'
+ const act=activeSeries(),visCodes=new Set(act.map(s=>s.code)),firstCode=act[0]?.code||'K'
+ if(user&&key==='LOGIN'){location.hash=firstCode;return}
+ const next=r&&visCodes.has(epSeries(r[0]))?epSeries(r[0]):!r&&visCodes.has(key)?key:firstCode
  const cfg=seriesCfg(next),name=cfg.name
  if(user&&series!==next){
   series=next;lastY=0;cat='全部'
@@ -191,7 +195,8 @@ async function route(){
   curCtx={};v.innerHTML=`<div class="detail-nav"><a class="btn primary" href="#login">🔐 登入觀看</a></div><article class="locked-view"><span class="tag">🔒 即將上映</span><h1>${r[1]}</h1><p>本集目前僅開放授權會員與 Plus 會員搶先觀看影片與互動圖解筆記。</p><div class="actions" style="justify-content:center"><a class="btn primary" href="#login">🔐 登入觀看</a></div></article>`;return
  }
  if(!guest&&!epUnlocked(r[0])){
-  curCtx={};v.innerHTML=`<div class="detail-nav"><a class="btn back-link" href="#${series}">☷ 回到${name}</a></div><article class="locked-view"><span class="tag">🔒 即將上映</span><h1>${r[1]}</h1><p>本集目前僅開放 Plus 會員搶先觀看影片與互動圖解筆記。</p><a class="btn primary" href="#${series}">回到${name}</a></article>`;return
+  const inVis=visCodes.has(epSeries(r[0])),backCode=inVis?epSeries(r[0]):firstCode,backName=seriesCfg(backCode).name
+  curCtx={};v.innerHTML=`<div class="detail-nav"><a class="btn back-link" href="#${backCode}">☷ 回到${backName}</a></div><article class="locked-view"><span class="tag">${inVis?'🔒 即將上映':'🔒 尚未開放'}</span><h1>${inVis?r[1]:'此播放清單尚未開放'}</h1><p>${inVis?'本集目前僅開放 Plus 會員搶先觀看影片與互動圖解筆記。':'您的帳號目前僅能瀏覽管理者指定的播放清單。'}</p><a class="btn primary" href="#${backCode}">回到${backName}</a></article>`;return
  }
  const [id,t,c,desc,date,excerpt,live]=r,mMode=mediaMode(r),s=(mMode==='brief'||mMode==='excerpt')?desc:null
  const hasRead=mMode==='full'||mMode==='page'||mMode==='remix',hasVideo=mMode==='full'||mMode==='video'||mMode==='remix'

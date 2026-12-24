@@ -1,9 +1,17 @@
+function visibleSeriesCodes(user,allCodes,ytMap){
+ if(!user||user.enabled===false)return []
+ if(user.role==='admin'||user.role==='plus')return allCodes.slice()
+ if(Array.isArray(user.allowedSeries)&&user.allowedSeries.length>0)return allCodes.filter(c=>user.allowedSeries.includes(c))
+ const ytCodes=new Set(Object.keys(ytMap||{}).map(id=>(String(id).match(/^([A-Z]+)/)||['',''])[1]).filter(Boolean))
+ return ytCodes.size?allCodes.filter(c=>ytCodes.has(c)):allCodes.slice()
+}
+
 function canAccessEpisode(user,epId,ytMap){
  if(!user||user.enabled===false)return false
  if(user.role==='admin'||user.role==='plus')return true
- if(ytMap&&ytMap[epId])return true
  const code=(String(epId||'').match(/^([A-Z]+)/)||['',''])[1]
- return Array.isArray(user.allowedSeries)&&user.allowedSeries.includes(code)
+ if(Array.isArray(user.allowedSeries)&&user.allowedSeries.length>0)return user.allowedSeries.includes(code)
+ return Boolean(ytMap&&ytMap[epId])
 }
 
 function mapAuthError(raw){

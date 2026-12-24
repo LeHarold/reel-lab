@@ -150,32 +150,43 @@ assert(elements.view.innerHTML.includes('即將上映')&&elements.view.innerHTML
 ctx.location.hash='#HDA014/read';ctx.route()
 assert(elements.view.innerHTML.includes('即將上映')&&elements.view.innerHTML.includes('href="#login"')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
 
-// 2. Basic user (YouTube-only)
+// 2. Basic user with no explicit allowedSeries: ONLY YouTube-bearing series (EW) visible
 vm.runInContext("authMgr.setMockUser({uid:'u2',email:'b@test',name:'Basic',role:'basic',allowedSeries:[],enabled:true})",ctx)
+ctx.location.hash='#HDA';ctx.route()
+assert(elements.seriesNav.innerHTML.includes('href="#EW"')&&!elements.seriesNav.innerHTML.includes('href="#HDA"')&&!elements.seriesNav.innerHTML.includes('href="#CN"'))
+assert.equal(elements.label.textContent,'電磁與科技')
 ctx.location.hash='#EW001';ctx.route()
 assert(elements.view.innerHTML.includes('youtube-nocookie.com/embed/'))
 ctx.location.hash='#EW001/read';ctx.route()
 assert(elements.view.innerHTML.includes('<iframe id="frame"'))
-ctx.location.hash='#CN';ctx.route()
-assert(elements.cards.innerHTML.includes('class="card locked')&&elements.cards.innerHTML.includes('即將上映')&&!elements.cards.innerHTML.includes('href="#CN001"'))
+ctx.location.hash='#EW';ctx.route()
+assert(elements.cards.innerHTML.includes('class="card locked')&&elements.cards.innerHTML.includes('即將上映'))
 ctx.location.hash='#CN001';ctx.route()
-assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
+assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML.includes('href="#EW"')&&!elements.view.innerHTML.includes('<video'))
 ctx.location.hash='#CN001/read';ctx.route()
-assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
+assert(elements.view.innerHTML.includes('尚未開放')&&!elements.view.innerHTML.includes('<iframe id="frame"'))
 
-// 3. Basic user with extra allowedSeries:['HDA']
+// 3. Basic user with explicit allowedSeries:['HDA']: strictly isolated to HDA ONLY (even EW001 blocked!)
 vm.runInContext("authMgr.setMockUser({uid:'u3',email:'h@test',name:'Hda',role:'basic',allowedSeries:['HDA'],enabled:true})",ctx)
+ctx.location.hash='#K';ctx.route()
+assert(elements.seriesNav.innerHTML.includes('href="#HDA"')&&!elements.seriesNav.innerHTML.includes('href="#K"')&&!elements.seriesNav.innerHTML.includes('href="#EW"')&&!elements.seriesNav.innerHTML.includes('href="#CN"'))
+assert.equal(elements.label.textContent,'德國遊學指南')
+assert(elements.dash.innerHTML.includes('/ '+ctx.rows.filter(r=>r[0].startsWith('HDA')).length+' 集'))
+assert(elements.scopeBtn.hidden===true)
 ctx.location.hash='#HDA014';ctx.route()
 assert(elements.view.innerHTML.includes('HDA014.mp4'))
 ctx.location.hash='#HDA014/read';ctx.route()
 assert(elements.view.innerHTML.includes('<iframe id="frame"'))
+ctx.location.hash='#EW001';ctx.route()
+assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML.includes('href="#HDA"')&&!elements.view.innerHTML.includes('youtube-nocookie'))
 ctx.location.hash='#CN001';ctx.route()
-assert(elements.view.innerHTML.includes('即將上映')&&!elements.view.innerHTML.includes('<video'))
+assert(elements.view.innerHTML.includes('尚未開放')&&elements.view.innerHTML.includes('href="#HDA"')&&!elements.view.innerHTML.includes('<video'))
 
-// 4. Admin user
+// 4. Admin & Plus users see all active series
 vm.runInContext("authMgr.setMockUser({uid:'adm',email:'a@test',name:'Admin',role:'admin',allowedSeries:[],enabled:true})",ctx)
 ctx.location.hash='#CN001';ctx.route()
 assert(elements.adminBtn.hidden===false&&elements.view.innerHTML.includes('CN001.mp4'))
+assert(elements.seriesNav.innerHTML.includes('href="#K"')&&elements.seriesNav.innerHTML.includes('href="#HDA"')&&elements.seriesNav.innerHTML.includes('href="#EW"'))
 
 // Simulated multi-series + video-only (CN001) & page-only (HDA001) checks
 const simEl={},simCtx={document:{getElementById:id=>simEl[id]??={insertAdjacentHTML(){},children:[],hidden:true,value:'',style:{setProperty(){}},replaceChildren(){this.innerHTML=''},setAttribute(){}},body:{}},history:{},location:{hash:''},scrollTo(){},scrollY:0}
