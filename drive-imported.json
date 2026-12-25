@@ -6714,5 +6714,365 @@
     "ver": 1,
     "html_ver": 1,
     "mp4_ver": 1
+  },
+  "CN177": {
+    "file_id": "1w_bBxdObk3rE26xncvE6zHknlyvhiGyS+1-lgHsjASbOTNzgOZmaVBHlTBipqB856f",
+    "sha256": "7ea6b894f6390f2a626c1cc5fbe72da37309e9c6facec47ca2ab26ee9c122432",
+    "name": "20261225_04_EP177_Harbin_Z5_Hound.html",
+    "stamp": "2026-12-25--04",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN178": {
+    "file_id": "1WER45HHANf4UPZ4DoT8mxbdnk1b-zRMm+1QE2kHWipJTawi-SM8qiJr8DrfdxrNbLF",
+    "sha256": "41e16ad6969358666914ce2066a92eb5b759b29dbadf2e5d34e12a98a6aee4be",
+    "name": "20261225_05_EP178_Type081_Wochi_Minesweeper.html",
+    "stamp": "2026-12-25--05",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN179": {
+    "file_id": "1Aepl1PVNjNioi-3OR5jMMTYHTohwWXIs+1dDsJHg8pffiQus5CHopqanR394l8lS2d",
+    "sha256": "ac260a2a0052162db97de421d00fd6e7a1c572ba7dd8018815e870ceab9fb123",
+    "name": "20261225_06_EP179_PHZ89_MLRS.html",
+    "stamp": "2026-12-25--06",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN180": {
+    "file_id": "1oNvYDVvenmFLHb3XJKXYvNcIA2MCUH4V+1v775sUf6aYJZl_iDFm2zLlTjgDVOcabJ",
+    "sha256": "405f22d640eb95628aa9af8a539f2a0daed02043f29e1fd3e1d4b9c8d11908bf",
+    "name": "20261225_07_EP180_HQ61_CSAN2_SAM.html",
+    "stamp": "2026-12-25--07",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN181": {
+    "file_id": "1FxzJroRV8T3Lgapew8_BZphLRCDQPQAC+159kKq4s6IBcDyQxyTBopVbA4cM-G5Xw7",
+    "sha256": "6ba448c5d6fb0771d53feb091e67a457dde5e414717e104a0d536066654345ec",
+    "name": "20261225_08_EP181_Changhe_Z11WB_Heli.html",
+    "stamp": "2026-12-25--08",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN182": {
+    "file_id": "1-U65BhFffNPXTXP_BHm3HUuiScKKYJS4+13va6WOHNa_E2m_XGn00K4tsoohzsHMtj",
+    "sha256": "6d586695de93e423e2c5b09a3f0c74b9460d05446d4eb3cb1ea93dd56245b6c7",
+    "name": "20261225_09_EP182_Type037_Hainan.html",
+    "stamp": "2026-12-25--09",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN183": {
+    "file_id": "184PdsLMpO0uzpS7bsQ7PpRu9SzbCxdGH+1RRJFxQZe32GzD6z4aQHbhvawY4DC8xle",
+    "sha256": "9b7fc4aade8ea14f83111f4e331c2389cdc392207362c27018d23f4ee06a92fe",
+    "name": "20261225_10_EP183_Type69_MBT.html",
+    "stamp": "2026-12-25--10",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN184": {
+    "file_id": "1mBKx1Tdw0n1Fr9mas1sI5J-FH79ZNjG9+1D9wMfih8TC4TVGKP6j3PI7xdX1TN0Fcg",
+    "sha256": "a4709a1e8181fd08720814796da3301369af5caf773d5ca6921c2a06cf332df3",
+    "name": "20261225_11_EP184_Kuaizhou1A_Rocket.html",
+    "stamp": "2026-12-25--11",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN185": {
+    "file_id": "1V8Wd_qbdxEco9J5YaD7fYXrBS4I-rQWg+1sD8lkYTzo5FhNzOv3IwNXSy13Fau9G9v",
+    "sha256": "ea26457ad44daa5ac76178f81b9caa34708cc5cd211563a2a9f54d88338daaa0",
+    "name": "20261225_12_EP185_Guizhou_JJ7_Mongol.html",
+    "stamp": "2026-12-25--12",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN186": {
+    "file_id": "1tKW6gRmmgBXfw_1HK3at8UEBeELueKmt+1WoKjxCpmzOYFGC1AE-6AMum3c6VfBtje",
+    "sha256": "05bb6cf95ab1260cfb80f097498cd266546601d3b7347618542067c81b5c1828",
+    "name": "20261225_13_EP186_Type021_Huangfeng.html",
+    "stamp": "2026-12-25--13",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "CN187": {
+    "file_id": "1WphmLXx1c8hXVXDGHlYKim059qcFr0VY+1gwoc3Sd8icEFiypPPlEWQJD8xWVOR2o4",
+    "sha256": "e5c752056be0ccc12e504e9ef13119bd7f4e4bc1648ddd74f4cae4bf7fb17251",
+    "name": "20261225_14_EP187_HQ6A_CHSA6_AirDefense.html",
+    "stamp": "2026-12-25--14",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "BASE020": {
+    "file_id": "1lOdoIfHf_KU8DKmNNO0LfvW-1IoQXSly",
+    "sha256": "3a60f2d1e93bdfad2d08d5c1cb8afa2e8c8489fb1580f2c1c559ab70d6239d63",
+    "name": "20261225_blue_angels_homecoming_2027_15s.mp4",
+    "stamp": "2026-12-25--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "BASE021": {
+    "file_id": "1qVeKNCgXbc07NQHQGh0XwBWO8F_PExQn",
+    "sha256": "82a514cab75e64a926080fb176c8ce087db68a73e0748edc29623b4698a0afdb",
+    "name": "20261225_pensacola_beach_airshow_2027_15s.mp4",
+    "stamp": "2026-12-25--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "GEW183": {
+    "file_id": "1Noi_N_pBvpvPivQpAcpQdxJf3H1cPkwy+11TdrBUmz9udgT2feWlD5MwRX-L4tXamC",
+    "sha256": "bd6b566a317a8fc36a8792fd707b39dab7ed9c8e496a73db138a7d4c00cb73ee",
+    "name": "EP183_IAF_A50EI_Phalcon.html",
+    "stamp": "2026-12-25--04",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW184": {
+    "file_id": "1kYF60jWmAVm0KvXvfHlByYeaXY-C6CeT+1f_ufWXbxhxZoxYly64QllNcC_33LS7CO",
+    "sha256": "6276decb0a3875a3438cdf179bbf38e71d885e3a89e1b2cd1696358aec88ddb9",
+    "name": "EP184_USA_NRO_Mentor_Orion.html",
+    "stamp": "2026-12-25--05",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW185": {
+    "file_id": "11emLWhyqLycpDBI0qSp5iASZTBZrtK2e+1Mc3QAGwAtaUAI0L-Dzv5wW5cHz2Nqi9I",
+    "sha256": "4f2bb612df670e639035c0fcb99a40b3cf298656a712947fc6cac544af495428",
+    "name": "EP185_Russia_Il80_Maxdome.html",
+    "stamp": "2026-12-25--06",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW186": {
+    "file_id": "1ETQrjmc_WRaXFPUqVV7GQOj15IgB1rMo+1P_khar2K1qrszvSRZMgn6PPoAWrDAs39",
+    "sha256": "4a736ce469ba3e1418c6f8ff02f0c42019a85b52e7a720f7fec2c1ae3fc645da",
+    "name": "EP186_Israel_IAI_Eitan_HeronTP.html",
+    "stamp": "2026-12-25--07",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW187": {
+    "file_id": "1TrQyg6rYeOqD5WE3A-B2m5TuNTGlg4op+1b9xd2ib7pGShXtdxs9zT4WUyGlJ4qnqM",
+    "sha256": "15c46127651daeb2ffa6de5484e9f5accd99d6dff889e225ed529dc9569017f7",
+    "name": "EP187_Turkey_TCG_Ufuk_A591.html",
+    "stamp": "2026-12-25--08",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW188": {
+    "file_id": "1JBcfBCBPBOzSc8OitwlA16dNNtkmQxex+1H6WHWJUUTqfHzYW1TlQQmECGcZuhi_kV",
+    "sha256": "ed03e13690a2992ea46d47a1573edc1b9d51a8fc19d613fdfaa7d4b77ffde7e6",
+    "name": "EP188_USN_E1B_Tracer.html",
+    "stamp": "2026-12-25--09",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW189": {
+    "file_id": "1ErOHEdns6I1UhN86Smrg14CNlbgWAoVd+1wEQxC62Fs73Syk6o6T6legw_czL7OZbU",
+    "sha256": "4d31645b058761bcf56fee5ee5a69c14b65308a7f729865cacf5ed2c8dc74532",
+    "name": "EP189_France_Mirage_F1CR_ASTAC.html",
+    "stamp": "2026-12-25--10",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW190": {
+    "file_id": "1m2qoaEhPg1Rti5DthFgqZnRTGJ3YZvCn+1tHp3rXbjo8qkinBpBth7kiLDJfFqR43o",
+    "sha256": "c3927f214947835bb604c5f630dde10d3beedebd33621b21c8941c5bf6315e08",
+    "name": "EP190_PLANAF_KJ600.html",
+    "stamp": "2026-12-25--12",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW191": {
+    "file_id": "1ETlsorL54YxdR9jGjloOvURaJW4xrGu5+1KLNcTvcJt2KpPHCO9WCiXL0JReSzgr4f",
+    "sha256": "52db3560aa10c3fda06e738596cf5fc80d1af2a625290250f5b9d087a253bcd1",
+    "name": "EP191_USAF_RQ170_Sentinel.html",
+    "stamp": "2026-12-25--13",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW192": {
+    "file_id": "14AB_UqO_O1OfOwhVh7jVTQAbDO6baaMh+12kLQVgFCHAG4Hj-LZLvxhsBSRM1VaDZh",
+    "sha256": "98223026aa76590582fd57b083f4722f729f2ebef9b671368bb29e87ee00c803",
+    "name": "EP192_RAF_Shackleton_AEW2.html",
+    "stamp": "2026-12-25--15",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "GEW193": {
+    "file_id": "14RlCFopZPBGaTMqdwM5pKPH_yXV_F8fZ+1D52qpj7wDQRPjk18Eaq1bLeGqdvMlGR5",
+    "sha256": "fb201a99d8cbc56033e5eee96762ebb6b3cd814233573b0515d220f53571d07a",
+    "name": "EP193_Russia_MKP_Borshchevik.html",
+    "stamp": "2026-12-25--15",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA139": {
+    "file_id": "1yHAm_LT8GGToemiU8EVsqWplk0uv9ZXy+1K2X15W0cSqxYmquMU0bpEJnBVbmVDFk-",
+    "sha256": "15fb623254b29dffb85e563096b69f895cf45fb7b95ecb052942a5433eec26c9",
+    "name": "EP139_土耳其與北約_黑海土耳其海峽格爾居克因吉爾利克陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--04",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA140": {
+    "file_id": "1lUH4XZVDRQPykmn9XYm1j0sLhnDvNzZP+1uK-wmbbF4O-NqsosJzSqlgcsyR-pyRh_",
+    "sha256": "c78d569d55a73e6c65736a33397e94ba534097da3750cde07bfcf8a210b0c3a9",
+    "name": "EP140_法國與北約_地中海土倫伊斯特爾索倫札拉核威懾與投射陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--05",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA141": {
+    "file_id": "1qQYpXMWwY_xnCKAoavp9mTo4AJSKyPi7+1QHAMM84eNJ66BhqMOzCoacnPSOy-BuCo",
+    "sha256": "454fbe12abde4ed26c577a7343cdce58f4db3200ded1ea3103e428f8765b8c47",
+    "name": "EP141_新加坡_麻六甲海峽樟宜登加巴耶利峇大士陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--06",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA142": {
+    "file_id": "1rBEO_D_rP-jZn5e-HpvDCbqOdboEJ8X3+1Mq0giQFLsSqsV_h2Hla7LS8c3aP-hgX2",
+    "sha256": "3b07b7291b6aebd290749ec1e626175057b1bdfd94b324afc5edd0a2e9bbfdcd",
+    "name": "EP142_埃及_蘇伊士運河紅海貝雷尼斯薩法加亞歷山大陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--07",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA143": {
+    "file_id": "1Wf4WiOsRrzkmd1Iioeas5sCWPK9ecIo_+1cuyW1WI-S6SqxwgXNOm6T5H4e48uk8F1",
+    "sha256": "3b8b0a183a998815e3512a06d91b43c7405d90e26dbca743ffdbb0e325e4f9ab",
+    "name": "EP143_瑞典與芬蘭_波羅的海哥特蘭穆斯科卡爾斯克魯納烏皮尼米羅瓦涅米陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--08",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA144": {
+    "file_id": "1g9hTey_00sVaO_Otq6nXUlVBqx2r8M40+1cqlmIE8yWvU0FUTOY8M7zT0vtv4gXUrJ",
+    "sha256": "6f8da38411d5b700d37719089d459ea61bfd323f83d1ca7de07435d9093fd62d",
+    "name": "EP144_義大利與北約_中地中海塔蘭托阿門多拉西戈內拉格羅塔列陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--09",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA145": {
+    "file_id": "1AmFJl0qcnQsdtiguVpne9GCm7HhGlHs1+1PVjSk12zPkw3zNH-AtnBN7JmYjhEbiFB",
+    "sha256": "2018ae8e4d563ca05a7f0ba766d66f3d5e7687a21a8805a0bd516e38e60ee972",
+    "name": "EP145_希臘與北約_愛琴海蘇達灣斯基羅斯塔納格拉薩拉米斯島鏈陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--10",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA146": {
+    "file_id": "1I4lk-LG1hLVjMBGmwHP-Fb8nDImAve5E+1FHKpjjsRLg4LCxIMd0EX6uOwPfqfRadw",
+    "sha256": "ff8c54bb6d89f36b3e4a7079df9bc498c5ac4fa779afd63fc4194f9eeb803239",
+    "name": "EP146_西班牙與北約_直布羅陀海峽羅塔莫龍卡塔赫納大西洋門戶陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--11",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA147": {
+    "file_id": "1csRZFf5_0AmX9Dm08c4y7rrR7ewwyAzj+1E_tfKu2EULN66gwXRC6z_qWBnPOWNCDC",
+    "sha256": "7ac7796012b9461b99bc0ec11eb803ae21512b1a6b177011a7ec8169e9fad4b3",
+    "name": "EP147_沙烏地阿拉伯_波斯灣紅海蘇爾坦親王達蘭朱拜勒吉達防空陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--12",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA148": {
+    "file_id": "1eyVh5k1Vn5hVa8vjENmK-NLN6H9uBDWh+1RCx0B4C7ese46aBr1oCYSoui8mHFXpoR",
+    "sha256": "7d8e452a4abe22e701886ad404de9e9995af371f2c64ddeea2c19676aa621ff0",
+    "name": "EP148_挪威與北約_高北極地埃文內斯巴杜福斯安島哈康斯文瓦爾德陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--14",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA149": {
+    "file_id": "12NkE9UXJIoWw3-38gEP2DpTlhPaa1QAH+1RjqIDsg34ZcUjivMZ3xJZ34gzePYKfW2",
+    "sha256": "a6f68d23ddfe36eae55636fa80a7107749668bcc5904a1f58d5b15ea0313e9b6",
+    "name": "EP149_德國與北約_北海波羅的海威廉港基爾比歇爾拉姆施泰因霍爾茨多夫陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--14",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TA150": {
+    "file_id": "1s8KOz2Pw1OReeutQ26XPnToIrEa9vJHX+1HzCapHCYe8jZB2OAS0j-j5VegbNEhxXW",
+    "sha256": "4d9f932ec83033c1bee232a9fdcc8a3b40048adbf5a399cd3f5a0a854be6ed3e",
+    "name": "EP150_菲律賓與美菲_呂宋海峽巴薩拉洛卡米洛蘇比克灣EDCA陣地群體系_剖析各國軍隊及陣地.html",
+    "stamp": "2026-12-25--15",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
   }
 }
