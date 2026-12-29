@@ -8974,5 +8974,75 @@
     "ver": 1,
     "html_ver": 1,
     "mp4_ver": 1
+  },
+  "BASE034": {
+    "file_id": "1UhAesGzPrcFItAhRynjoq_WWVt-AWQKA",
+    "sha256": "00cdcd6ec12cfe0e77975a9949ed7a1fe10253f00410fb37fdb22c9f82c36ba9",
+    "name": "20261230_aero_india_2027_15s.mp4",
+    "stamp": "2026-12-30--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "BASE035": {
+    "file_id": "1NqDiTvtf3ko2GQyG1Wn5YvXzS_EBcjuB",
+    "sha256": "10234ce8e53eea2bbe71163deda900a2a2cab49947ea0f31dd7eb080ae48e239",
+    "name": "20261230_lima_langkawi_2027_15s.mp4",
+    "stamp": "2026-12-30--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "BASE036": {
+    "file_id": "1RsK3_aFuJpXycAHVKbUfHmWzsFo5Hbt9",
+    "sha256": "dc2462f62d122ca931d0943f4e0499b3057cbf0142024c67815a15f6da21762f",
+    "name": "20261230_mcas_yuma_2027_15s.mp4",
+    "stamp": "2026-12-30--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "TB010": {
+    "file_id": "1tsUBFYd7O0Ekmi4tnTVgXrR9R3tl378Z+14-7K7L7J13GANq1TGXSIfoOJedHYoD2G",
+    "sha256": "fd66f756fec4c40dd795b6a3d60ded3fb5989df251bfbc14c491ed15d6287b71",
+    "name": "20261230_01_EP10_mt_wufen.html",
+    "stamp": "2026-12-30--01",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB011": {
+    "file_id": "1b8cBhF5oZN51zdbNfwYpTLSDHoFErqi0+1ApZiKx4JwHTkvYX2CIgQMYm5_EbehBj6",
+    "sha256": "ee35c5e48f19c70fda7d81b78082acc4c24c5306b123d42afc50556024f631cb",
+    "name": "20261230_02_EP11_mt_jiangziliao.html",
+    "stamp": "2026-12-30--02",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB012": {
+    "file_id": "1GC9m0S_yw_hcVrcvIdZHcdmPWI5x7IXI+1q0spjw616h0FCW9DHtehBEqkpUmeRQ4S",
+    "sha256": "5c3749450bf937fa2cd4e40078ef1ee86d09083c843c8f690dda4a6ccf97f207",
+    "name": "20261230_04_EP12_mt_dajian.html",
+    "stamp": "2026-12-30--04",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB013": {
+    "file_id": "1Hvg3SZiJqKvpYQMiR1tA3Wd9hfBR028i+1pgmmkbQdTlmLoNA9EMqpf5kTPPvwjrj6",
+    "sha256": "77d9e3a8cebd16c715fa4899120bfaa0588aa10faa33c53e84f326cbe22f6811",
+    "name": "20261230_04_EP13_mt_nangang.html",
+    "stamp": "2026-12-30--04",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
   }
 }
