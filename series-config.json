@@ -82,5 +82,17 @@
     "bg": "#eaedf3",
     "portrait": true,
     "has_categories": false
+  },
+  {
+    "code": "TB",
+    "name": "每小時世界山岳紀行（小百岳→",
+    "drive_folders": [
+      "每小時世界山岳紀行（小百岳→百岳→亞洲→全球）"
+    ],
+    "drive_folder_id": "1bTdZGHAvr68giT5T9kxzktc6DPw4dD-8",
+    "color": "#1e5f74",
+    "bg": "#e5f2f6",
+    "portrait": true,
+    "has_categories": false
   }
 ]
