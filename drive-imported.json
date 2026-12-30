@@ -9154,5 +9154,155 @@
     "ver": 1,
     "html_ver": 1,
     "mp4_ver": 1
+  },
+  "BASE037": {
+    "file_id": "1NYEVR7lSvJlA9FQD-7XYn8dmoQlv3l1i",
+    "sha256": "3ef470684a137d6c40824ae3569e20e8a76c4043fc1a5205a3f705e565ee6fca",
+    "name": "20261231_pacific_goldcoast_2027_15s.mp4",
+    "stamp": "2026-12-31--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "BASE038": {
+    "file_id": "1ubrrZoRtDIAAfAVghJaLNIcLs3sX6CCj",
+    "sha256": "76ccf0f72e7b4d76d16bcb58f2141afbb640ff0e47993bebca01d9e765b3c48d",
+    "name": "20261231_rtaf_90th_2027_15s.mp4",
+    "stamp": "2026-12-31--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "BASE039": {
+    "file_id": "19H2sIAnxKK2IwoDZ1YEIDgwD1-4H32NK",
+    "sha256": "b76000998642e15e08894e6b3057bb70c82a4ed504dff1125aa0d75dbddde478",
+    "name": "20261231_sacheon_airshow_2027_15s.mp4",
+    "stamp": "2026-12-31--03",
+    "mode": "video",
+    "ver": 1,
+    "html_ver": 0,
+    "mp4_ver": 1
+  },
+  "TB025": {
+    "file_id": "1N0cjv4B9X61zb009IYj7VCf7h8OYV3sS+1cuMvcO7MgdVy4wzKAx5m5erwpPge7CJ1",
+    "sha256": "1e0ec14672f27a49658efa1f60272361fb4a41db1267099f5ae98a0130d9e22a",
+    "name": "20261230_16_EP25_mt_shiniu.html",
+    "stamp": "2026-12-30--16",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB026": {
+    "file_id": "18DmqrbvFknXOSv6MQyagVFH5Mu1at0HC+1djqd9NciFo_XwkVp_0pO0wwZXWh4fqiD",
+    "sha256": "044410f05f1fdae2d9eea024994f99276482b8342ea5c440d271a52cf1a271d6",
+    "name": "20261230_17_EP26_mt_shibajian.html",
+    "stamp": "2026-12-30--17",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB027": {
+    "file_id": "1fFKDU5hhQewGuyR31JT-rzZS5BLmTXmH+1gRLDej2wAVOwXzkZs0M_Tng1SpXAOcD0",
+    "sha256": "a1380ed653149dd62729740bf787c9c2b2e11b083026796fc9b604707647144a",
+    "name": "20261230_18_EP27_mt_feifeng.html",
+    "stamp": "2026-12-30--18",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB028": {
+    "file_id": "195oGR3vd4dzXOginuM0gmpqywJBpvy9W+1WZc8gQsMlewqgTpvhp6JsrQKWteccw31",
+    "sha256": "ea85346aabd5bcf396725331453b0fa9a46485ce216df307d7aad4090a98a531",
+    "name": "20261230_19_EP28_mt_lidong.html",
+    "stamp": "2026-12-30--19",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB029": {
+    "file_id": "1x8XogOn4_UH7I_GgfPVgdcgZUT7ZTYiQ+1UIuJjkEnxqSH1emmwyTCBe6qf26Z_N60",
+    "sha256": "aa61b7ee38516a3c791b5238d77449443925d4646a2989fd456cf856a030f5be",
+    "name": "20261230_20_EP29_mt_shitou.html",
+    "stamp": "2026-12-30--20",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB030": {
+    "file_id": "1BLHqlMfDQ5Oox78PFuW-ldLNmMi8E05G+13LKTHTDP9dsgju1CRLs4U35UjDAA6cBp",
+    "sha256": "1469465d19270fe5e8887bce6c6ff191c8611963a0431845e0afa2b7bf4d677a",
+    "name": "20261230_21_EP30_mt_wuzhi.html",
+    "stamp": "2026-12-30--21",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB031": {
+    "file_id": "1ZQlj-BDBJV261j3Ly5eEys7PH0V5ii0-+1wQvINtKEc_STB3um-mmqKJAHs88kSkE5",
+    "sha256": "8d15e17de97d15d977cf7d26442428aba1e8929ae3859e3e3c523b45c06d947c",
+    "name": "20261230_22_EP31_mt_egongji.html",
+    "stamp": "2026-12-30--22",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB032": {
+    "file_id": "1SVZhuMby5q3ay5thOf-K8hRC_KyhvA9c+1Mwb6Nr2cXKHnXNVZT8arV2b0riAcWDPp",
+    "sha256": "5c82e04b4010079d74e7a6eac4fc0185013717a591ea75512b1a26c080a44859",
+    "name": "20261230_23_EP32_mt_xiangtianhu.html",
+    "stamp": "2026-12-30--23",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB033": {
+    "file_id": "12mSQAeYF4eWLTRHEd8AzDzOMFnZWcjrm+1Fkjv9HaOJ_Vph45ED7ABSh1SzZ-0AtaZ",
+    "sha256": "b776424f12e2cbe11baddc19149c34e9da35ba0d3f81965f0064165300078c32",
+    "name": "20261231_00_EP33_mt_xianshan.html",
+    "stamp": "2026-12-31--00",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB034": {
+    "file_id": "1BNJDvrB5Fl1kw-nD2UEJlzG5df3v8YiC+1prtzbpdN4tIv4dCWGh-y-XU2TW0EHd0n",
+    "sha256": "24d190903b79b33083e3e85e3fb40d7ca19fe6bd72ce0004da10f32cd2c1bb0f",
+    "name": "20261231_01_EP34_mt_jiali.html",
+    "stamp": "2026-12-31--01",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB035": {
+    "file_id": "1nxxTO8UX6q9fxSmGHU1f9HacpALQHC8R+19aPlLQKbZPa2rndbcUgQzztjx61rLA_I",
+    "sha256": "e67918e6ff08ca4b39d2ac92d3c54092009c1e55438ccb08903a1078c4c1a154",
+    "name": "20261231_03_EP35_mt_huoyan.html",
+    "stamp": "2026-12-31--03",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB036": {
+    "file_id": "1VeS0ndO2mIGZk8F6A3sRmUBbaNlH1jft+1I5_z117ubLMWNL6pIXEKyPgKj5embBrW",
+    "sha256": "3523a188a2821332cd5069746d55357f5bff1d7ce781011be6a20c7a2cbcd2ea",
+    "name": "20261231_03_EP36_mt_guandao.html",
+    "stamp": "2026-12-31--03",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
   }
 }
