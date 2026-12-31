@@ -9304,5 +9304,125 @@
     "ver": 1,
     "html_ver": 1,
     "mp4_ver": 1
+  },
+  "TB037": {
+    "file_id": "1Smzq9VtqDhy3zC-_etmwg5Wk8niBQ33l+1bzI7bfYLrbnUd3E9fsAFZTQtpoGdhJbe",
+    "sha256": "fbb4e648c8fd8869ac9c9c3296032cf6b361352a2546340e0687cd8252e49385",
+    "name": "20261231_04_EP37_mt_manabang.html",
+    "stamp": "2026-12-31--04",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB038": {
+    "file_id": "1LEN7VsF4dgiry3bL-UDqb2ifaeabed4X+1Zj3z_TcT_W-xM7hu40OMIfeS6WOp3pwJ",
+    "sha256": "63cfcb6538e3f41268b0c8ff7f7781e2104e5929d3322e44072ada06ab52b8a0",
+    "name": "20261231_05_EP38_mt_tiezhen.html",
+    "stamp": "2026-12-31--05",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB039": {
+    "file_id": "1HB3O5frKXEjqC5mbWFBJSN1k_TMqn2Cw+1OvFTZI9mQ7X0px8k2GxdJppKQ3sPO3E2",
+    "sha256": "5ecc98011de56c5987964940ecac103ef45e77978e6c380df15a5f2a618f651c",
+    "name": "20261231_06_EP39_mt_shaolai.html",
+    "stamp": "2026-12-31--06",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB040": {
+    "file_id": "1fyBhCbPaUVtQvtTwp1HxcfMoxNEULfs9+1HRziEQ5ry8NvqxTQrz2IDltOEnmfmFxy",
+    "sha256": "41b5c6f85a1e3f975b9c20c355834fbbdedfb6b25194268d470e74e5c641111f",
+    "name": "20261231_08_EP40_mt_juxing.html",
+    "stamp": "2026-12-31--08",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB041": {
+    "file_id": "1tiuQyn59t18VtSXfAegQ7i8SpB3yFzYe+1Ovr4AFu7oHa7l-tvMn1T7jbFAooT-DlK",
+    "sha256": "db640e98f399ea5416239ab8fcb68282ffd61d562d11ef1d7e7dc0d2a8f94a3b",
+    "name": "20261231_08_EP41_mt_touke.html",
+    "stamp": "2026-12-31--08",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB042": {
+    "file_id": "1zYfWZWPz2lStYzclL1pZPvXnhL9Q-Qat+1L9LQLflim9eBl97_kZQiuY_b1IExKQML",
+    "sha256": "4d600bf0e140612f491f2860ac9985cde68bf2207bfdf59f78eebbd645104cf1",
+    "name": "20261231_09_EP42_mt_nanguanyin.html",
+    "stamp": "2026-12-31--09",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB043": {
+    "file_id": "1Sfhm2uawtzwjDbaCNwDtD0lw4kXj5hCU+1aVv9ZrQxiK6nyzilPjhcFqvgbue6dmXN",
+    "sha256": "540a6b26accda84e87e8795c507fe1085a0be09867e230e7eeb9495e64dce5bd",
+    "name": "20261231_10_EP43_mt_santing.html",
+    "stamp": "2026-12-31--10",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB044": {
+    "file_id": "1ApkGuQt7Xq4vPxvAW7nIYm5TZ-YQjiSq+17ghcJIpyYlZgsxYe5SWAkE61a1G080Kl",
+    "sha256": "81a3fa5ad3d2ea0037eab500843adfc294f77ea739ec3d4a2739f2698474ce84",
+    "name": "20261231_11_EP44_mt_anying.html",
+    "stamp": "2026-12-31--11",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB045": {
+    "file_id": "1KkWjuvmSe0mq9t7tIILRMXS-mTzUPC1y+1qsYfYPMaf79mklV77oqwBrNamDpC0n7p",
+    "sha256": "21a60bb80edf313671ebcf0dffc2b7a995623ef5dfe9205e56921147072ac14f",
+    "name": "20261231_12_EP45_mt_dahengping.html",
+    "stamp": "2026-12-31--12",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB046": {
+    "file_id": "14DdqMKhh4VuxxrBqjez6p0dhzTCpBHc7+1tps4t1LZSuQpB-9u-7ku9ltwE_9FXh8p",
+    "sha256": "e85b7447fc725df22b11fff52a94cb2a1611d5661a58153a752bb56667b4f1b8",
+    "name": "20261231_13_EP46_mt_azhaowu.html",
+    "stamp": "2026-12-31--13",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB047": {
+    "file_id": "1ixWNJ0sIDB34feb3i6zBX2yII2zyk8r-+183L2YC9dW8ysHUrsj4Lb0jooSaXE2-tk",
+    "sha256": "d848810380782c68d69173762a7cf47bb260f2e0f4efd50754f3ab66441c1d2d",
+    "name": "20261231_14_EP47_mt_jiufenershan.html",
+    "stamp": "2026-12-31--14",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
+  },
+  "TB048": {
+    "file_id": "13FguAEZGi6EFfpH21mc97D50N2O_RluW+1xTRZgfpsTWOgZlAwGcEFsOucMHaHz7So",
+    "sha256": "39e2daba13dfe3c8ac2d913d88e1667232d8483aad389685ca40c17dfcb4770a",
+    "name": "20261231_15_EP48_mt_hengshan.html",
+    "stamp": "2026-12-31--15",
+    "mode": "full",
+    "ver": 1,
+    "html_ver": 1,
+    "mp4_ver": 1
   }
 }
